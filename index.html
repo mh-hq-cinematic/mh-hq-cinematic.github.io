@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kyle Keech's Muscle Hero HQ: Paper Hero Club episodes, books, music, workshops for recovery centers, and the tip jar. Hard stories. Paper heroes. Real comebacks.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muscle Hero HQ · Kyle Keech & the Paper Hero Club">
+<meta property="og:description" content="Hard stories. Paper heroes. Real comebacks. Episodes, books, workshops and the tip jar, all in one place.">
+<meta property="og:image" content="https://mh-hq-cinematic.github.io/preview.png">
+<meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260">
+<meta property="og:url" content="https://mh-hq-cinematic.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mh-hq-cinematic.github.io/preview.png">
+<title>Muscle Hero HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, warm, funny comic-book cover; Kyle's own homemade hero world
+   IDEA: a comic page where Muscle Hero HQ bursts in the middle and every project is a panel wired to it
+   PICTURE: the mind map itself: yellow starburst hub, thick ink lines, eight panels
+   COLOUR and TYPE: halftone cream ground, ink black, hero red, panel blue, burst yellow; Bangers + Nunito
+   LAYOUT: map on wide screens, stacked panels under the burst on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8E7,#141A2B);--dot:light-dark(#F2C9A0,#26304A);--ink:light-dark(#111,#F5EEDC);--line:light-dark(#111,#F5EEDC);--panel:light-dark(#fff,#1F2740);--red:#C0392B;--blue:#2F6FD0;--burst:#F3C64A;--shadow:light-dark(#111,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:18px 18px;color:var(--ink);font:16px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.bang{font-family:'Bangers',Impact,sans-serif;letter-spacing:.04em;font-weight:400}
+header{background:#111;color:#FFF8E7;padding:14px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(30px,4vw,44px);line-height:1}
+header h1 span{color:var(--burst)}
+header p{margin:2px 0 0;color:#E9C98F;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--red);color:#FFF8E7;border:4px solid #FFF8E7;text-decoration:none;font-family:'Bangers',Impact,sans-serif;font-size:24px;letter-spacing:.05em;transform:rotate(-2deg);transition:transform .15s}
+.btn:hover,.btn:focus-visible{transform:rotate(0) scale(1.04)}
+a:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.tag{margin:22px max(5vw,16px) 0;font-size:clamp(26px,3.4vw,38px);line-height:1.05;color:var(--red);max-width:760px;text-wrap:balance}
+.map{position:relative;width:1100px;height:860px;margin:0 auto 24px}
+.ln{position:absolute;left:550px;top:427px;height:0;border-top:6px solid var(--line);transform-origin:0 50%}
+.hub{position:absolute;left:380px;top:260px;width:340px;height:340px;display:grid;place-items:center}
+.hub::before,.hub::after{content:"";position:absolute;inset:0;clip-path:var(--star)}
+.hub::before{background:#111}.hub::after{inset:14px;background:var(--burst)}
+.hub div{position:relative;z-index:1;text-align:center;color:#111;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hub h2{margin:0;font-size:52px;line-height:.92}
+.hub small{font-weight:800;color:#7A1F1A;font-size:14px}
+.hub .btn{font-size:22px;min-height:46px;padding:0 18px;border-color:#111}
+.panel{position:absolute;width:250px;padding:12px 16px 14px;background:var(--panel);border:5px solid #111;box-shadow:7px 7px 0 var(--shadow);transition:transform .15s}
+.panel:hover{transform:translate(-2px,-2px)}
+.panel h3{margin:0 0 4px;font-size:30px;line-height:1}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.panel li a{display:inline-block;padding:3px 0;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.panel li a:hover{color:var(--red)}
+.panel .soon{font-size:14px;opacity:.75}
+.red{background:var(--red);color:#FFF8E7}.blue{background:var(--blue);color:#FFF8E7}
+.red a:hover,.blue a:hover{color:var(--burst)!important}
+.wide{width:300px}.wide ul{grid-template-columns:1fr 1fr;column-gap:12px}
+footer{background:#111;color:#FFF8E7;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+footer p{margin:0;font-size:15px}
+footer .bang{font-size:28px;color:var(--burst)}
+.note{font-size:13px;opacity:.8}
+.feature{margin:22px max(5vw,16px) 8px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--panel);border:5px solid #111;box-shadow:8px 8px 0 var(--shadow);padding:16px}
+.feature video{width:100%;aspect-ratio:16/9;background:#111;border:3px solid #111;display:block}
+.feature h2{margin:0 0 6px;font-size:clamp(28px,3vw,40px);line-height:1}
+.feature p{margin:0 0 12px}
+.feature .btn{border-color:#111;font-size:22px}
+@media(max-width:760px){.feature{grid-template-columns:1fr}}
+@media(max-width:1120px){
+ .map{width:auto;height:auto;margin:20px max(4vw,14px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+ .ln{display:none}
+ .hub{position:relative;left:auto;top:auto;width:min(340px,86vw);height:min(340px,86vw);margin:0 auto 6px;grid-column:1/-1}
+ .panel{position:relative;left:auto!important;top:auto!important;width:auto}
+ .wide ul{grid-template-columns:1fr}
+}
+@media(max-width:420px){.hub h2{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.btn,.panel{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1 class="bang">Kyle Keech <span>presents</span></h1>
+<p>Adaptive athlete · Brain injury survivor · Creator of the Paper Hero Club</p>
+</div>
+<a class="btn" href="https://venmo.com/u/Kyle-keech-3">Power up · Venmo</a>
+</header>
+
+<p class="tag bang">Hard stories. Paper heroes. Real comebacks.</p>
+
+<section class="feature" aria-label="Pitch video for recovery centers">
+<video id="pitch" controls playsinline preload="metadata" poster="pitch-poster.jpg" src="pitch.mp4"></video>
+<div>
+<h2 class="bang">For recovery centers &amp; rehab programs</h2>
+<p>Paper Hero Club turns hard recovery moments into funny paper heroes. In the Externalize It workshop, your people build a hero of their own. No art skills needed. It’s not therapy, just a fun way to start the conversation.</p>
+<a class="btn" href="https://mail.google.com/mail/?view=cm&amp;to=kylekeech1@gmail.com&amp;su=Externalize%20It%20workshop">Book a workshop</a> <button type="button" class="btn" id="copyMail" style="background:#2F6FD0;font-size:20px;cursor:pointer">Copy email</button>
+<p class="note" style="margin-top:10px">kylekeech1@gmail.com</p>
+</div>
+</section>
+<main class="map" id="map">
+<div class="ln" style="width:270px;transform:rotate(-90deg)"></div>
+<div class="ln" style="width:330px;transform:rotate(-35.37deg)"></div>
+<div class="ln" style="width:380px;transform:rotate(0deg)"></div>
+<div class="ln" style="width:330px;transform:rotate(35.37deg)"></div>
+<div class="ln" style="width:270px;transform:rotate(90deg)"></div>
+<div class="ln" style="width:330px;transform:rotate(144.63deg)"></div>
+<div class="ln" style="width:380px;transform:rotate(180deg)"></div>
+<div class="ln" style="width:330px;transform:rotate(-144.63deg)"></div>
+
+<section class="hub" aria-label="Muscle Hero HQ">
+<div>
+<h2 class="bang">Muscle<br>Hero HQ!</h2>
+<small>Every project, one place</small>
+<a class="btn" href="https://venmo.com/u/Kyle-keech-3">Support on Venmo</a>
+<small>@Kyle-keech-3</small>
+</div>
+</section>
+
+<section class="panel red" style="left:425px;top:30px">
+<h3 class="bang">Paper Hero Club</h3>
+<ul>
+<li><a href="https://www.youtube.com/@PaperHeroClubkp">Episodes on YouTube</a></li>
+<li><a href="https://claude.ai/artifact/DtXLXt747Qaro2Hw2m29mG">The Club page</a></li>
+</ul>
+</section>
+
+<section class="panel" style="left:694px;top:160px">
+<h3 class="bang">Music</h3>
+<ul>
+<li><a href="https://claude.ai/artifact/SdUBnDU7L4F8mNsaQtYCqi">Lights Out (beat)</a></li>
+<li class="soon">Scissors &amp; Peace · coming soon</li>
+</ul>
+</section>
+
+<section class="panel blue wide" style="left:780px;top:330px">
+<h3 class="bang">Books</h3>
+<ul>
+<li><a href="https://claude.ai/artifact/J5FA5tr8KZqYcL43QVfqTH">Finding Peace</a></li>
+<li><a href="https://claude.ai/artifact/NMVmwUKdu9bepS2p8JUKvm">Slow Your Roll</a></li>
+<li><a href="https://claude.ai/artifact/PioYgPVTZCSABK4Ap9prTA">Lb, Listen Bull</a></li>
+<li><a href="https://claude.ai/artifact/Mx11VpxkxGNifU3E9XQt8C">The Pitch Room</a></li>
+<li><a href="https://claude.ai/artifact/EaXEYmDTGAgFrxbSYtvdN6">Simpler Lines</a></li>
+<li><a href="https://mh-hq-cinematic.github.io/Please-dont-help/">Please “Don’t” Help</a></li>
+</ul>
+</section>
+
+<section class="panel" style="left:694px;top:560px">
+<h3 class="bang">Speaking</h3>
+<ul>
+<li>Externalize It: How I Built a Superhero to Carry What I Couldn’t</li>
+<li><a href="https://mail.google.com/mail/?view=cm&amp;to=kylekeech1@gmail.com&amp;su=Externalize%20It%20workshop">Book a talk: kylekeech1@gmail.com</a></li>
+</ul>
+</section>
+
+<section class="panel red" style="left:425px;top:660px">
+<h3 class="bang">Make Your Hero</h3>
+<ul>
+<li><a href="https://claude.ai/artifact/NoPVvh6GByxKRjDAc3Qqjm">Build your own paper hero</a></li>
+<li><a href="https://claude.ai/artifact/JtF9RCFw6ZqMPSHFuKCpT1">The Paper Hero Toolkit</a></li>
+</ul>
+</section>
+
+<section class="panel" style="left:156px;top:560px">
+<h3 class="bang">Training</h3>
+<ul>
+<li><a href="https://claude.ai/artifact/PSMA9zwsu9cPXwpLEBkoNu">Muscle Hero Workouts</a></li>
+<li><a href="https://claude.ai/artifact/Cw9d2QXeoQ1r7ZiCof4PkD">Train with Spartan Kyle</a></li>
+</ul>
+</section>
+
+<section class="panel blue" style="left:45px;top:355px">
+<h3 class="bang">What I Use</h3>
+<ul>
+<li><a href="https://livegood.com/kylekeech1/creatineHMB">LiveGood Creatine + HMB</a></li>
+<li><a href="https://www.lifewave.com/2380234/store/product/39000.022.009">LifeWave X39 patches</a></li>
+<li><a href="https://www.livegood.com/fundraising/index?enroller=kylekeech1">Fundraise with LiveGood</a></li>
+</ul>
+</section>
+
+<section class="panel" style="left:156px;top:160px">
+<h3 class="bang">Follow Along</h3>
+<ul>
+<li><a href="https://www.instagram.com/keechkyle">Instagram @keechkyle</a></li>
+<li><a href="https://www.tiktok.com/@kylekeech">TikTok @kylekeech</a></li>
+<li><a href="https://www.youtube.com/@PaperHeroClubkp">YouTube @PaperHeroClubkp</a></li>
+</ul>
+</section>
+</main>
+
+<footer>
+<span class="bang">Do it the Muscle Hero way!</span>
+<p>Tips keep the paper flowing: <a href="https://venmo.com/u/Kyle-keech-3">Venmo @Kyle-keech-3</a></p>
+<p class="note">I share what I use and what helps me. Not medical advice.</p>
+</footer>
+<script>
+{
+const pts=[];for(let i=0;i<24;i++){const a=(-90+i*15)*Math.PI/180,r=i%2?38:50;pts.push(`${(50+r*Math.cos(a)).toFixed(1)}% ${(50+r*Math.sin(a)).toFixed(1)}%`)}
+document.documentElement.style.setProperty('--star',`polygon(${pts.join(',')})`);
+}
+</script>
+
+<script>
+{const b=document.getElementById('copyMail');if(b)b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('kylekeech1@gmail.com');b.textContent='Copied!'}catch(e){b.textContent='kylekeech1@gmail.com'}setTimeout(()=>{b.textContent='Copy email'},2500)})}
+</script>
+</body>
+</html>
