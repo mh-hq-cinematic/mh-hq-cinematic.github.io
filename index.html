@@ -63,6 +63,14 @@ footer .bang{font-size:28px;color:var(--burst)}
 .feature h2{margin:0 0 6px;font-size:clamp(28px,3vw,40px);line-height:1}
 .feature p{margin:0 0 12px}
 .feature .btn{border-color:#111;font-size:22px}
+.episodes{margin:26px max(5vw,16px) 8px}
+.episodes h2{margin:0 0 4px;font-size:clamp(28px,3vw,40px);line-height:1}
+.episodes>p{margin:0 0 14px;max-width:720px}
+.eps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.ep{background:var(--panel);border:5px solid #111;box-shadow:7px 7px 0 var(--shadow);padding:12px}
+.ep video{width:100%;aspect-ratio:16/9;background:#111;border:3px solid #111;display:block}
+.ep h3{margin:10px 0 2px;font-size:26px;line-height:1.05}
+.ep p{margin:0;font-size:15px}
 @media(max-width:760px){.feature{grid-template-columns:1fr}}
 @media(max-width:1120px){
  .map{width:auto;height:auto;margin:20px max(4vw,14px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
@@ -93,6 +101,22 @@ footer .bang{font-size:28px;color:var(--burst)}
 <p>Paper Hero Club turns hard recovery moments into funny paper heroes. In the Externalize It workshop, your people build a hero of their own. No art skills needed. It’s not therapy, just a fun way to start the conversation.</p>
 <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;to=kylekeech1@gmail.com&amp;su=Externalize%20It%20workshop">Book a workshop</a> <button type="button" class="btn" id="copyMail" style="background:#2F6FD0;font-size:20px;cursor:pointer">Copy email</button>
 <p class="note" style="margin-top:10px">kylekeech1@gmail.com</p>
+</div>
+</section>
+<section class="episodes" aria-labelledby="eps-h">
+<h2 class="bang" id="eps-h">New episodes: Every Obstacle Needs a Friend</h2>
+<p>Muscle Hero trains on the backyard course, one obstacle and one friend at a time. From the book Please “Don’t” Help.</p>
+<div class="eps">
+<article class="ep">
+<video controls playsinline preload="metadata" poster="clip3-poster.jpg" src="clip3-plank.mp4"></video>
+<h3 class="bang">Clip 3 · “I’m Good!” at the Plank Station</h3>
+<p>He’s good. Totally good. The mice beg to differ, then plank right beside him.</p>
+</article>
+<article class="ep">
+<video controls playsinline preload="metadata" poster="clip5-poster.jpg" src="clip5-crutch-lane.mp4"></video>
+<h3 class="bang">Clip 5 · Crutch Lane with Dot</h3>
+<p>Muscle Hero planned to lap the sloth. The sloth had a better plan.</p>
+</article>
 </div>
 </section>
 <main class="map" id="map">
