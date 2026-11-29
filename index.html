@@ -133,7 +133,7 @@ footer .bang{font-size:28px;color:var(--burst)}
 <div>
 <h2 class="bang">Muscle<br>Hero HQ!</h2>
 <small>Every project, one place</small>
-<a class="btn" href="https://venmo.com/u/Kyle-keech-3">Support on Venmo</a>
+<a class="btn" href="#join">Join the Phalanx</a>
 <small>@Kyle-keech-3</small>
 </div>
 </section>
@@ -208,6 +208,156 @@ footer .bang{font-size:28px;color:var(--burst)}
 </ul>
 </section>
 </main>
+
+<!-- ===== MUSCLE HERO HQ · JOIN THE PHALANX (subscribers + episode sponsors) =====
+     Paste this whole block into index.html where you want the section to appear
+     (a good spot: right after the "Muscle Hero HQ!" section). Everything is scoped
+     with "mhs-" class names so it won't change the rest of the page. -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+.mhs{--bronze:#C08A3E;--bronze-d:#8A5A1E;--crimson:#A3201E;--ink:#15110D;--parch:#F4E7CC;--parch-d:#E6D2A6;
+  background:var(--ink);color:var(--parch);font-family:Inter,system-ui,sans-serif;padding:56px 18px 64px;position:relative;overflow:hidden}
+.mhs *{box-sizing:border-box}
+.mhs-key{height:22px;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 20h40V2H8v12h20V8h-8' fill='none' stroke='%23C08A3E' stroke-width='3'/%3E%3C/svg%3E") repeat-x;opacity:.9}
+.mhs-wrap{max-width:1080px;margin:0 auto}
+.mhs-eyebrow{font-family:Cinzel,serif;letter-spacing:.35em;color:var(--bronze);font-size:14px;text-align:center;margin:28px 0 6px}
+.mhs h2{font-family:Cinzel,serif;font-weight:900;font-size:clamp(34px,6vw,64px);line-height:1.02;text-align:center;margin:0;color:#fff;text-shadow:4px 4px 0 var(--crimson)}
+.mhs-lead{max-width:680px;margin:16px auto 0;text-align:center;font-size:18px;line-height:1.55;color:var(--parch-d)}
+.mhs-h3{font-family:Cinzel,serif;font-size:clamp(22px,3.4vw,32px);color:var(--bronze);text-align:center;margin:56px 0 6px;letter-spacing:.06em}
+.mhs-sub{text-align:center;color:var(--parch-d);margin:0 0 24px;font-size:16px}
+.mhs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.mhs-card{background:linear-gradient(180deg,#221B14,#191410);border:2px solid var(--bronze-d);border-radius:18px;padding:24px 20px 22px;position:relative;display:flex;flex-direction:column;gap:10px}
+.mhs-card.mhs-feat{border-color:var(--bronze);box-shadow:0 0 0 4px rgba(192,138,62,.18),0 18px 40px rgba(0,0,0,.45)}
+.mhs-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--crimson);color:#fff;font-weight:800;font-size:12px;letter-spacing:.14em;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.mhs-shield{width:72px;height:86px;margin:2px auto 4px;display:block}
+.mhs-name{font-family:Cinzel,serif;font-weight:900;font-size:26px;text-align:center;color:#fff;margin:0}
+.mhs-price{text-align:center;font-size:30px;font-weight:800;color:var(--bronze);margin:0}
+.mhs-price small{font-size:15px;color:var(--parch-d);font-weight:600}
+.mhs-card ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px}
+.mhs-card li{padding-left:26px;position:relative;line-height:1.4;font-size:15.5px}
+.mhs-card li:before{content:'';position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--crimson);box-shadow:inset 0 0 0 4px #3a0f0e}
+.mhs-btn{display:block;margin-top:auto;text-align:center;text-decoration:none;font-weight:800;letter-spacing:.06em;padding:14px 16px;border-radius:12px;background:var(--bronze);color:var(--ink);border:2px solid var(--bronze);min-height:48px}
+.mhs-btn:hover,.mhs-btn:focus{background:#D9A458}
+.mhs-btn.mhs-ghost{background:transparent;color:var(--bronze)}
+.mhs-btn.mhs-ghost:hover,.mhs-btn.mhs-ghost:focus{background:rgba(192,138,62,.12)}
+.mhs-how{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--parch);color:var(--ink);border-radius:20px;padding:26px;margin-top:22px}
+.mhs-how h4{font-family:Cinzel,serif;font-size:24px;margin:0 0 10px;color:var(--crimson)}
+.mhs-how ol{margin:0;padding-left:22px;line-height:1.6;font-size:16px}
+.mhs-how b{color:var(--crimson)}
+.mhs-qr{text-align:center}
+.mhs-qr img{width:190px;height:190px;image-rendering:pixelated;background:#fff;padding:10px;border-radius:12px;border:3px solid var(--bronze-d)}
+.mhs-qr p{margin:8px 0 0;font-weight:800}
+.mhs-note{font-size:13.5px;color:var(--parch-d);text-align:center;margin:18px auto 0;max-width:720px;line-height:1.5}
+.mhs-video{margin:28px auto 0;max-width:760px;aspect-ratio:16/9;border:2px dashed var(--bronze-d);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--parch-d);padding:16px;font-size:16px}
+@media (max-width:700px){.mhs-how{grid-template-columns:1fr}}
+</style>
+
+<section class="mhs" id="join" aria-labelledby="mhs-title">
+  <div class="mhs-key" aria-hidden="true"></div>
+  <div class="mhs-wrap">
+    <p class="mhs-eyebrow">MUSCLE HERO HQ · THE AGOGE</p>
+    <h2 id="mhs-title">Join the Phalanx</h2>
+    <p class="mhs-lead">Spartans never fought alone. They locked shields. Every Paper Hero Club episode is made by one adaptive athlete with a pair of forearm crutches and a lot of paper. Lock shields with me and help keep new episodes coming.</p>
+
+    <!-- Swap this box for the YouTube player once the "How to support" video is up -->
+    <div class="mhs-video">▶ “How to Support Muscle Hero” video coming soon</div>
+
+    <h3 class="mhs-h3">Monthly Ranks</h3>
+    <p class="mhs-sub">Set it once on Venmo and it repeats every month. Change or stop it anytime.</p>
+    <div class="mhs-grid">
+      <article class="mhs-card">
+        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#5E4A37" stroke="#C08A3E" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#F4E7CC">MH</text></svg>
+        <p class="mhs-name">Recruit</p>
+        <p class="mhs-price">Free</p>
+        <ul>
+          <li>Subscribe to Paper Hero Club on YouTube</li>
+          <li>Share one episode with a friend who needs it</li>
+          <li>Comment. Muscle Hero reads every one</li>
+        </ul>
+        <a class="mhs-btn mhs-ghost" href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      </article>
+
+      <article class="mhs-card">
+        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#8A5A1E" stroke="#C08A3E" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#F4E7CC">MH</text></svg>
+        <p class="mhs-name">Hoplite</p>
+        <p class="mhs-price">$5 <small>/ month</small></p>
+        <ul>
+          <li>Your name in the end credits of new episodes</li>
+          <li>A thank-you from Muscle Hero when you join</li>
+        </ul>
+        <a class="mhs-btn" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Join as a Hoplite</a>
+      </article>
+
+      <article class="mhs-card mhs-feat">
+        <span class="mhs-badge">SHIELD WALL FAVORITE</span>
+        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#A3201E" stroke="#C08A3E" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#F4E7CC">MH</text></svg>
+        <p class="mhs-name">Spartan</p>
+        <p class="mhs-price">$15 <small>/ month</small></p>
+        <ul>
+          <li>Everything in Hoplite</li>
+          <li>See new episodes before they go public</li>
+          <li>A shout-out from Muscle Hero in an episode</li>
+        </ul>
+        <a class="mhs-btn" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Join as a Spartan</a>
+      </article>
+
+      <article class="mhs-card">
+        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#C08A3E" stroke="#F4E7CC" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#15110D">MH</text></svg>
+        <p class="mhs-name">Champion</p>
+        <p class="mhs-price">$30 <small>/ month</small></p>
+        <ul>
+          <li>Everything in Spartan</li>
+          <li>Pitch a training challenge for Muscle Hero to take on</li>
+          <li>Your name on the Champions wall here at HQ</li>
+        </ul>
+        <a class="mhs-btn" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Join as a Champion</a>
+      </article>
+    </div>
+
+    <h3 class="mhs-h3">Sponsor an Episode</h3>
+    <p class="mhs-sub">One-time. Perfect for a family, a gym, a team or a local business.</p>
+    <div class="mhs-grid">
+      <article class="mhs-card">
+        <p class="mhs-name">Bronze Shield</p>
+        <p class="mhs-price">$25</p>
+        <ul><li>“Thank you” card with your name at the end of one episode</li></ul>
+        <a class="mhs-btn mhs-ghost" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Sponsor with Venmo</a>
+      </article>
+      <article class="mhs-card">
+        <p class="mhs-name">Iron Shield</p>
+        <p class="mhs-price">$50</p>
+        <ul><li>“This episode made possible by…” on the opening title card</li><li>Plus the end-card thank-you</li></ul>
+        <a class="mhs-btn mhs-ghost" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Sponsor with Venmo</a>
+      </article>
+      <article class="mhs-card">
+        <p class="mhs-name">Gold Shield</p>
+        <p class="mhs-price">$100</p>
+        <ul><li>Everything in Iron Shield</li><li>Muscle Hero thanks you by name, out loud, in the episode</li><li>Help choose the episode’s training challenge</li></ul>
+        <a class="mhs-btn mhs-ghost" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Sponsor with Venmo</a>
+      </article>
+    </div>
+
+    <div class="mhs-how">
+      <div>
+        <h4>How to lock shields</h4>
+        <ol>
+          <li>Open Venmo, tap <b>Pay/Request</b>, and find <b>@Kyle-keech-3</b> (or scan the code).</li>
+          <li>Enter your rank’s amount. In the note, write your rank, like <b>“Hoplite”</b> or <b>“Gold Shield.”</b></li>
+          <li>For a monthly rank, set the payment to repeat <b>Monthly</b> before you send it.</li>
+        </ol>
+      </div>
+      <div class="mhs-qr">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAACaUlEQVR42u2bP+6bWBSFv2OIsDTFczcl3kGWgLMyHjvDS5gdQDkd7kACTgp+mSRdNJGRRnNf9Sx/1ZHfvef+scwvnueFXz6BBhpooIH+59CXjvMYb4suSHqM0nGTpDLEejta2bYzvK7FDq27O5V3aG17DrFOQDdJQD2xXXCG2q8S4CndQqzfRcdbtVp0ap83tkuIdQZa/vSpnv4s9gu0X+6JYg2xTkQL2wBp3grLetTjdbsAjT2FWCegiyQpM96WapPlHqoV6CTpGmK9E8U/niF5BTsDoJ++60Osd5r963Y4+2ai2FGmGZK9o8x4e4XZf/8rmCrbpvVAdSSFZjgCEdT2XMQrOCEXlEcSnhZdPuotjspreCmtIda70WQvheXunuZik/M/lZd0Tx+VV4j1/kDkTO0ZcKYZ0lzs2B5IkY5PQbcLcj/qWuxA2zUTW2Fl6inS8WmmFBp7LnZoM6QZsPt6Ogq3eAX/FrV7qJbClvt6qlaQ2iFNVeTY9wd4KOzDVnrHmcZTddxIH+E/ftrvtjmS3Y+6boWh7e5p3gpDM7yirXyOzflodaZvl9pewZl6Cptzxis4JlitPYEMNE+p2pE9hFjnlLxlsWM9eKnagbaHarlA9328FWKd0/6Eo8qyp2qV7R7CaXLirgNpRqbLT92WEnQ4ojClnLjrkFZLmeYYgDkDKRo/nDAQ3kow1AYwMH72Vgqo/1K8As5ciwBZuXvAUoIzYx3tzzPXImD5Y8XwuKdq/bRD079uf4dY/N6uQz2BBV17BHi5H+sxhitn7jooLYXpMrxUWiHWCahM/MMi0EADDfR/jn4FMZKgDEgbFU8AAAAASUVORK5CYII=" alt="QR code for Kyle Keech's Venmo, @Kyle-keech-3">
+        <p>Venmo @Kyle-keech-3</p>
+      </div>
+    </div>
+    <p class="mhs-note">Every bit goes into making more Paper Hero Club episodes. You can change or stop a monthly rank anytime in Venmo.</p>
+  </div>
+  <div class="mhs-key" aria-hidden="true" style="margin-top:40px"></div>
+</section>
+<!-- ===== END JOIN THE PHALANX ===== -->
+
 
 <footer>
 <span class="bang">Do it the Muscle Hero way!</span>
