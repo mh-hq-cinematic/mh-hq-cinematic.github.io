@@ -249,6 +249,7 @@ footer .bang{font-size:28px;color:var(--burst)}
 .mhs-qr img{width:190px;height:190px;image-rendering:pixelated;background:#fff;padding:10px;border-radius:12px;border:3px solid var(--bronze-d)}
 .mhs-qr p{margin:8px 0 0;font-weight:800}
 .mhs-note{font-size:13.5px;color:var(--parch-d);text-align:center;margin:18px auto 0;max-width:720px;line-height:1.5}
+.mhs-player{display:block;width:100%;max-width:760px;margin:28px auto 0;aspect-ratio:16/9;background:#000;border:3px solid var(--bronze);border-radius:16px}
 .mhs-video{margin:28px auto 0;max-width:760px;aspect-ratio:16/9;border:2px dashed var(--bronze-d);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--parch-d);padding:16px;font-size:16px}
 @media (max-width:700px){.mhs-how{grid-template-columns:1fr}}
 </style>
@@ -261,7 +262,7 @@ footer .bang{font-size:28px;color:var(--burst)}
     <p class="mhs-lead">Spartans never fought alone. They locked shields. Every Paper Hero Club episode is made by one adaptive athlete with a pair of forearm crutches and a lot of paper. Lock shields with me and help keep new episodes coming.</p>
 
     <!-- Swap this box for the YouTube player once the "How to support" video is up -->
-    <div class="mhs-video">▶ “How to Support Muscle Hero” video coming soon</div>
+    <video class="mhs-player" controls playsinline preload="metadata" poster="support-poster.jpg" src="support-video.mp4" aria-label="How to Support Muscle Hero video"></video>
 
     <h3 class="mhs-h3">Monthly Ranks</h3>
     <p class="mhs-sub">Set it once on Venmo and it repeats every month. Change or stop it anytime.</p>
