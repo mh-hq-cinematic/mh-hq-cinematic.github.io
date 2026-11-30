@@ -71,6 +71,31 @@ footer .bang{font-size:28px;color:var(--burst)}
 <main>
 <p class="tag bang">It's not a junk drawer. It's a toolbox.</p>
 
+<section class="box" id="trailer" aria-labelledby="trailer-title" style="margin-bottom:28px">
+<h2 class="bang" id="trailer-title" style="margin-top:0">Watch the trailer</h2>
+<video controls playsinline preload="metadata" poster="back-pocket-trailer-poster.jpg" src="back-pocket-trailer.mp4" style="width:100%;aspect-ratio:16/9;background:#111;border:3px solid #111;display:block"></video>
+<p style="margin:12px 0 8px">One minute: Kyle, Muscle Hero, Coach Ken and Louie show you everything on this page.</p>
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<button type="button" class="btn" id="share-btn">Share this trailer</button>
+<a class="btn blue" id="yt-btn" href="#" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+<span id="share-msg" role="status" style="font-weight:bold"></span>
+</p>
+<p style="margin:8px 0 0;font-size:13px">Ken's and Louie's voices are AI, used with their permission.</p>
+</section>
+<script>
+(function(){
+ var YT=""; // YouTube link goes here once the trailer is posted
+ var url=YT||"https://mh-hq-cinematic.github.io/blueprint/#trailer";
+ var yb=document.getElementById('yt-btn'); if(YT){yb.href=YT;yb.hidden=false;}
+ var msg=document.getElementById('share-msg');
+ document.getElementById('share-btn').addEventListener('click',function(){
+  var data={title:"The Back Pocket Blueprint | Muscle Hero Trailer",text:"What's in Kyle's back pocket? Watch the Muscle Hero trailer:",url:url};
+  if(navigator.share){navigator.share(data).catch(function(){});return;}
+  try{navigator.clipboard.writeText(url).then(function(){msg.textContent="Link copied!";},function(){msg.textContent=url;});}catch(e){msg.textContent=url;}
+ });
+})();
+</script>
+
 <section class="box feature" aria-label="Muscle Hero's Back Pocket video">
 <video controls playsinline preload="metadata" poster="back-pocket-poster.jpg" src="back-pocket.mp4"></video>
 <div>
