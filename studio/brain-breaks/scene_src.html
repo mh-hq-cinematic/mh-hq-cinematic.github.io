@@ -1,0 +1,378 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;font-family:'DejaVu Sans',Arial,sans-serif}
+#v{position:absolute;left:0;top:0}
+.bub{position:absolute;background:#fff;border:6px solid #1d1d2b;border-radius:40px;padding:24px 34px;font-size:44px;line-height:1.25;color:#1d1d2b;box-shadow:8px 8px 0 rgba(0,0,0,.35);font-weight:bold;display:none}
+.bub:after{content:'';position:absolute;bottom:-46px;width:0;height:0;border:24px solid transparent;border-top:28px solid #1d1d2b}
+.bub.r:after{right:110px}.bub.l:after{left:90px}
+.nm{display:block;font-size:26px;letter-spacing:3px;margin-bottom:6px}
+</style></head>
+<body>
+<svg id="v" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<div id="cap" style="display:none;position:absolute;left:0;width:1920px;top:940px;text-align:center"><span id="capt" style="display:inline-block;max-width:1560px;background:rgba(10,14,28,.78);color:#fff;font-size:46px;font-weight:bold;line-height:1.25;padding:14px 30px;border-radius:18px"></span></div>
+<div id="bub" class="bub"><span id="bn" class="nm"></span><span id="bt"></span></div>
+<script>
+const TL=__TL__;
+const QR="__QR__";
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const lerp=(a,b,f)=>a+(b-a)*f;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+function P(d,fill,edge,dx=7,dy=7){return (edge?`<path d="${d}" fill="${edge}" transform="translate(${dx},${dy})"/>`:'')+`<path d="${d}" fill="${fill}"/>`;}
+function limb(a,b,w,col,edge){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI;
+ const r=`<rect x="${-w/2}" y="${-w/2}" width="${L+w}" height="${w}" rx="${w*0.35}"`;
+ return `<g transform="translate(${a[0]},${a[1]}) rotate(${ang})">${r} fill="${edge}" transform="translate(6,6)"/>${r} fill="${col}"/><rect x="${-w/2+6}" y="${-w/2+5}" width="${Math.max(0,L+w-12)}" height="${w*0.2}" rx="3" fill="rgba(255,255,255,.25)"/></g>`;}
+const EV=TL.ev;
+function cur(t){let r=null;for(const e of EV){if(['mh','mg','theo','dot','foxy'].includes(e.k)&&t>=e.t0&&t<e.t1)r=e;}return r;}
+function ev(k,i=0){return EV.filter(e=>e.k==k)[i];}
+function mhE(n){return EV.find(e=>e.k=='mh'&&e.n==n);}
+function mouth(t,k){for(const e of EV){if(e.k==k&&t>=e.t0&&t<e.t1&&e.env){return e.env[Math.floor((t-e.t0)*24)]||0;}}return 0;}
+function inE(t,e,pre=0,post=0){return e&&t>=e.t0-pre&&t<e.t1+post;}
+function shadow(x,y,rx){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*0.16}" fill="rgba(60,30,10,.28)"/>`;}
+function star(x,y,r,c){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;p+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1);}return `<path d="${p}Z" fill="${c}"/>`;}
+function heart(x,y,s,c,o=1){return `<path transform="translate(${x},${y}) scale(${s})" d="M0,-6 c-4,-8 -15,-6 -12,3 c2,5 12,12 12,12 c0,0 10,-7 12,-12 c3,-9 -8,-11 -12,-3 z" fill="${c}" opacity="${o}"/>`;}
+
+/* ---------- classroom ---------- */
+function room(t){
+ let s=`<rect x="-500" y="-400" width="2920" height="1300" fill="#FBEBC4"/>`;
+ for(let x=-500;x<2500;x+=120) s+=`<rect x="${x}" y="-400" width="60" height="1300" fill="rgba(255,255,255,.12)"/>`;
+ s+=`<rect x="-500" y="560" width="2920" height="270" fill="#BFE3D6"/><rect x="-500" y="552" width="2920" height="14" fill="#8CC2AE"/>`;
+ // alphabet strip
+ const L='ABCDEFGHIJKLM', cols=['#E63946','#F4A261','#2A9D8F','#3E6FB0','#9B5DE5','#FFC93C'];
+ for(let i=0;i<L.length;i++){const x=-120+i*170; s+=`<rect x="${x+5}" y="45" width="130" height="100" rx="10" fill="rgba(0,0,0,.18)"/><rect x="${x}" y="40" width="130" height="100" rx="10" fill="${cols[i%6]}"/><text x="${x+65}" y="118" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="70" fill="#fff">${L[i]}${L[i].toLowerCase()}</text>`;}
+ // whiteboard
+ s+=`<rect x="648" y="188" width="640" height="320" rx="14" fill="#6B7280"/><rect x="640" y="180" width="640" height="320" rx="14" fill="#9AA3B2"/><rect x="656" y="196" width="608" height="288" rx="6" fill="#FFFFFF"/>`;
+ s+=`<text x="960" y="276" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="62" fill="#3E6FB0">Brain Breaks</text>`;
+ s+=brainDoodle(960,390,0.9,true);
+ s+=`<rect x="700" y="500" width="520" height="14" rx="6" fill="#6B7280"/><rect x="760" y="490" width="40" height="12" rx="4" fill="#E63946"/><rect x="820" y="490" width="40" height="12" rx="4" fill="#3E6FB0"/>`;
+ // window + bull
+ const b=ev('bull'); const pk=b?ease((t-b.t0)/0.5)*(1-ease((t-b.t1+0.5)/0.5)):0;
+ s+=`<rect x="1508" y="178" width="330" height="320" rx="10" fill="#7A4E2C"/><rect x="1500" y="170" width="330" height="320" rx="10" fill="#F7EBD3"/><rect x="1520" y="190" width="290" height="280" fill="#9FD3F2"/><circle cx="1760" cy="240" r="30" fill="#FFE08A"/><path d="M1520,420 C1600,380 1700,400 1810,380 L1810,470 L1520,470 Z" fill="#7BC47F"/>`;
+ if(pk>0) s+=`<g clip-path="url(#win)"><g transform="translate(1660,${500-170*pk}) scale(.9)">`+bullHead(t,b)+`</g></g>`;
+ s+=`<rect x="1659" y="190" width="12" height="280" fill="#F7EBD3"/><rect x="1520" y="324" width="290" height="12" fill="#F7EBD3"/>`;
+ // door
+ s+=`<rect x="58" y="268" width="230" height="570" rx="8" fill="#5B3A22"/><rect x="50" y="260" width="230" height="570" rx="8" fill="#B7794A"/><rect x="80" y="300" width="170" height="200" rx="6" fill="#C98B5A"/><rect x="80" y="540" width="170" height="250" rx="6" fill="#C98B5A"/><circle cx="250" cy="560" r="12" fill="#FFC93C"/>`;
+ // floor + rug
+ s+=`<rect x="-500" y="830" width="2920" height="600" fill="#C9955E"/><rect x="-500" y="822" width="2920" height="14" fill="#8A5A30"/>`;
+ for(let x=-500;x<2500;x+=200) s+=`<rect x="${x}" y="836" width="4" height="500" fill="rgba(0,0,0,.1)"/>`;
+ const rc=['#E63946','#F4A261','#FFC93C','#2A9D8F','#3E6FB0'];
+ for(let i=0;i<5;i++) s+=`<ellipse cx="985" cy="${955+i*0}" rx="${400-i*60}" ry="${88-i*14}" fill="${rc[i]}" ${i==0?'stroke="#8A2A2A" stroke-width="6"':''}/>`;
+ return s;
+}
+function brainDoodle(x,y,sc,band){
+ let s=`<g transform="translate(${x},${y}) scale(${sc})"><path d="M-90,10 C-110,-40 -70,-80 -30,-70 C-10,-100 40,-100 55,-70 C95,-75 115,-30 95,5 C110,40 70,70 40,60 C20,80 -30,80 -45,60 C-85,70 -110,40 -90,10 Z" fill="#F7B6C8" stroke="#C2405A" stroke-width="6"/>`;
+ s+=`<path d="M-50,-30 C-30,-10 -60,10 -30,25 M10,-60 C0,-30 30,-20 15,10 M50,-30 C70,-10 45,15 70,30" stroke="#C2405A" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ s+=`<circle cx="-22" cy="20" r="7" fill="#1d1d2b"/><circle cx="22" cy="20" r="7" fill="#1d1d2b"/><path d="M-14,40 Q0,52 14,40" stroke="#1d1d2b" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ if(band) s+=`<g transform="rotate(-18)"><rect x="-55" y="-78" width="110" height="30" rx="10" fill="#A8D8F0" stroke="#5A9BC0" stroke-width="4"/><circle cx="-30" cy="-63" r="3" fill="#5A9BC0"/><circle cx="30" cy="-63" r="3" fill="#5A9BC0"/>${star(0,-63,12,'#FFC93C')}</g>`;
+ return s+`</g>`;
+}
+function bullHead(t,e){
+ const tap=(t>e.t0+1.4&&t<e.t0+1.7)?-18:0;
+ let s=`<path d="M-120,150 L120,150 L100,40 L-100,40 Z" fill="#2A9D8F"/>`;
+ s+=`<path d="M-70,-60 C-130,-70 -150,-120 -130,-150 C-115,-110 -90,-95 -55,-90 Z" fill="#FFF3E0" stroke="#3D1F14" stroke-width="5"/><path d="M70,-60 C130,-70 150,-120 130,-150 C115,-110 90,-95 55,-90 Z" fill="#FFF3E0" stroke="#3D1F14" stroke-width="5"/>`;
+ s+=`<ellipse cx="6" cy="-10" rx="88" ry="82" fill="#4E2E1C"/><ellipse cx="0" cy="-16" rx="86" ry="80" fill="#8B5A3C"/><ellipse cx="0" cy="30" rx="54" ry="34" fill="#E8B394"/><circle cx="-16" cy="30" r="6" fill="#3D1F14"/><circle cx="16" cy="30" r="6" fill="#3D1F14"/>`;
+ s+=`<circle cx="-30" cy="-30" r="9" fill="#14213D"/><circle cx="30" cy="-30" r="9" fill="#14213D"/><path d="M-50,-52 L-16,-44 M16,-44 L50,-52" stroke="#2B1A10" stroke-width="7" stroke-linecap="round"/>`;
+ s+=`<g transform="translate(120,${110+tap})"><rect x="-26" y="-50" width="52" height="70" rx="12" fill="#8B5A3C" stroke="#4E2E1C" stroke-width="5"/><rect x="-28" y="10" width="56" height="26" rx="8" fill="#2B1A10"/></g>`;
+ return s;
+}
+
+/* ---------- Muscle Hero (standing, forearm crutches) ---------- */
+function mhX(t){const e=ev('enter'); return lerp(-260,520,ease((t-e.t0)/(e.t1-e.t0)));}
+function mh(t){
+ const x=mhX(t), en=ev('enter'), walking=t>=en.t0&&t<en.t1;
+ const m=mouth(t,'mh'); const ce=cur(t); const talking=ce&&ce.k=='mh';
+ const ph=walking?(t-en.t0)*2.7*Math.PI:0;
+ const bob=walking?Math.abs(Math.sin(ph))*-10:(talking?Math.sin(t*7)*3*Math.min(1,m*2):Math.sin(t*1.6)*2);
+ const l1=mhE(1), wave=t>l1.t0&&t<l1.t0+2.4?ease((t-l1.t0)/0.4)*(1-ease((t-l1.t0-2.0)/0.4)):0;
+ const l4=mhE(4), sleepy=(t>l4.caps[1].t0&&t<l4.t1)?1:0;
+ const l10=mhE(10), helmet=t>l10.t0+0.6;
+ const ga=talking&&!wave?Math.sin(t*3.7)*14*Math.min(1,m*2+0.2):0;
+ let s=`<g transform="translate(${x},${850})">`+shadow(0,6,170);
+ const tipL=walking?Math.sin(ph)*34:0, tipR=walking?-Math.sin(ph)*34:0;
+ const fL=walking?Math.max(0,-Math.sin(ph))*14:0, fR=walking?Math.max(0,Math.sin(ph))*14:0;
+ s+=`<g transform="translate(0,${bob})">`;
+ // cape
+ const fl=Math.sin(t*3)*8+(walking?10:0);
+ s+=P(`M-74,-392 C-120,-300 -140,-200 ${-150-fl},-110 L${150+fl*0.6},-110 C140,-200 120,-300 74,-392 Z`,'#E63946','#A4161A');
+ // far crutch (left side)
+ s+=crutch(-110,-300,-150+tipL,-bob, '#7F8899');
+ // legs
+ s+=limb([-24,-215],[-30+tipR*0.3,-110-fL],50,'#353A52','#1B1E2E')+limb([-30+tipR*0.3,-110-fL],[-32+tipR*0.5,-14-fL],44,'#353A52','#1B1E2E');
+ s+=limb([24,-215],[30+tipL*0.3,-110-fR],50,'#454B68','#1B1E2E')+limb([30+tipL*0.3,-110-fR],[32+tipL*0.5,-14-fR],44,'#454B68','#1B1E2E');
+ s+=`<rect x="${-70+tipR*0.5}" y="${-24-fL}" width="72" height="28" rx="10" fill="#111"/><rect x="${-4+tipL*0.5}" y="${-24-fR}" width="72" height="28" rx="10" fill="#151515"/><rect x="${-62+tipR*0.5}" y="${-4-fL}" width="60" height="6" fill="#fff"/><rect x="${4+tipL*0.5}" y="${-4-fR}" width="60" height="6" fill="#fff"/>`;
+ // torso
+ s+=P('M-82,-400 L82,-400 L68,-205 L-68,-205 Z','#2E6FD8','#163E8C')+`<path d="M-70,-392 L-48,-392 L-44,-214 L-58,-214 Z" fill="rgba(255,255,255,.18)"/>`;
+ s+=`<rect x="-70" y="-222" width="140" height="22" fill="#1B1E2E"/>`;
+ s+=`<circle cx="3" cy="-317" r="34" fill="#0B1220"/><circle cx="0" cy="-320" r="34" fill="#FFC93C"/><text x="0" y="-307" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="34" fill="#E63946">MH</text>`;
+ // far arm
+ s+=limb([-84,-384],[-112,-298],40,'#D9AE86','#A87A55')+limb([-112,-298],[-122,-222],36,'#D9AE86','#A87A55');
+ s+=heart(-96,-345,1.1,'#E63946');
+ // near arm + crutch (gestures / wave)
+ const el=[112,-298];
+ let rot=wave?-120*wave+Math.sin(t*12)*12*wave:-ga;
+ s+=limb([84,-384],el,40,'#F2C9A0','#B98A62');
+ s+=`<g transform="rotate(${rot} ${el[0]} ${el[1]})">`+limb(el,[122,-222],36,'#F2C9A0','#B98A62')+crutch(118,-300,150+tipR,-bob-(rot?0:0),'#9AA5B8',rot!=0)+`</g>`;
+ // head
+ const hy=-480;
+ s+=`<g transform="translate(0,${hy}) rotate(${talking?Math.sin(t*3.1)*2:0})">`;
+ s+=`<rect x="-74" y="-80" width="148" height="152" rx="40" fill="#B98A62" transform="translate(8,8)"/><rect x="-74" y="-80" width="148" height="152" rx="40" fill="#F2C9A0"/>`;
+ s+=`<path d="M-74,-40 Q-72,-102 0,-104 Q72,-102 74,-40 Z" fill="#5A3A22"/>`;
+ if(helmet){const hp=ease((t-l10.t0-0.6)/0.4);
+  s+=`<g transform="translate(0,${-60*(1-hp)})" opacity="${hp}"><path d="M-88,-24 Q-86,-128 0,-130 Q86,-128 88,-24 Z" fill="#A4161A" transform="translate(6,6)"/><path d="M-88,-24 Q-86,-128 0,-130 Q86,-128 88,-24 Z" fill="#E63946"/><rect x="-92" y="-32" width="184" height="14" rx="7" fill="#C1121F"/>${star(-44,-74,14,'#FFC93C')}${star(44,-80,12,'#FFC93C')}<circle cx="0" cy="-92" r="20" fill="#FFC93C"/><text x="0" y="-84" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="20" fill="#E63946">MH</text><path d="M-80,-24 L-66,40 M80,-24 L66,40" stroke="#333" stroke-width="5"/></g>`;
+ } else s+=`<path d="M-76,-44 Q0,-74 76,-44 L76,-20 Q0,-50 -76,-20 Z" fill="#E63946"/><path d="M72,-38 L${124+Math.sin(t*4)*6},-58 L114,-26 Z" fill="#E63946"/><path d="M72,-28 L${126+Math.sin(t*4+1)*6},-8 L100,0 Z" fill="#C1121F"/>`;
+ if(sleepy) s+=`<path d="M-36,2 h20 M16,2 h20" stroke="#14213D" stroke-width="6" stroke-linecap="round"/>`;
+ else s+=`<circle cx="-26" cy="2" r="8" fill="#14213D"/><circle cx="26" cy="2" r="8" fill="#14213D"/><circle cx="-23" cy="-1" r="2.5" fill="#fff"/><circle cx="29" cy="-1" r="2.5" fill="#fff"/>`;
+ s+=`<path d="M-40,-22 L-14,-20 M14,-20 L40,-22" stroke="#3a2412" stroke-width="6" stroke-linecap="round"/>`;
+ s+= m>0.05?`<ellipse cx="0" cy="38" rx="${16+m*6}" ry="${3+m*15}" fill="#5B1A1A"/>`:`<path d="M-18,34 Q0,48 18,34" stroke="#5B1A1A" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ s+=`<circle cx="-46" cy="26" r="10" fill="#F4A3A3" opacity=".5"/><circle cx="46" cy="26" r="10" fill="#F4A3A3" opacity=".5"/>`;
+ s+=`</g></g>`;
+ if(sleepy){for(let i=0;i<3;i++){const p=((t*0.6)+i/3)%1; s+=`<text x="${70+p*60}" y="${-560-p*140}" font-family="Impact,Arial Black,sans-serif" font-size="${34+i*10}" fill="#3E6FB0" opacity="${1-p}">Z</text>`;}}
+ s+=`</g>`;
+ return s;
+}
+function crutch(cx,cy,tx,ty,col,lift){
+ // cuff at (cx,cy) on forearm, grip near hand, tip at (tx, 0 + ty)
+ const tipY=lift?-10:ty+(-0);
+ const dx=tx-cx, dy=(lift?120:(-0-cy+ty));
+ const tX=lift?cx+30:tx, tY=lift?cy+300:ty;
+ return `<g stroke-linecap="round"><line x1="${cx}" y1="${cy}" x2="${tX}" y2="${tY}" stroke="#2B2D42" stroke-width="16"/><line x1="${cx}" y1="${cy}" x2="${tX}" y2="${tY}" stroke="${col}" stroke-width="9"/></g><path d="M${cx-22},${cy-8} a22,22 0 0,1 44,0" stroke="#2B2D42" stroke-width="9" fill="none"/><rect x="${cx+(tX-cx)*0.27-16}" y="${cy+(tY-cy)*0.27-6}" width="34" height="14" rx="6" fill="#2B2D42"/><rect x="${tX-9}" y="${tY-14}" width="18" height="16" rx="5" fill="#222"/>`;
+}
+
+/* ---------- Marigold ---------- */
+function marigold(t){
+ const x=1470, m=mouth(t,'mg'); const ce=cur(t); const talking=ce&&ce.k=='mg';
+ const nod=talking?Math.sin(t*5)*3:Math.sin(t*1.2)*1.5;
+ const raise=talking?Math.min(1,m*2):0;
+ let s=`<g transform="translate(${x},850)">`+shadow(0,6,120);
+ s+=limb([-20,-150],[-24,-14],30,'#F2D3B8','#B98A62')+limb([20,-150],[24,-14],30,'#F6D9BF','#B98A62');
+ s+=`<rect x="-56" y="-22" width="50" height="22" rx="10" fill="#E8742A"/><rect x="8" y="-22" width="50" height="22" rx="10" fill="#E8742A"/>`;
+ // hair back
+ s+=`<g transform="translate(0,${-410+nod})"><path d="M-80,-20 C-110,60 -100,150 -115,210 C-60,225 60,225 115,210 C100,150 110,60 80,-20 Z" fill="#C9A23F" transform="translate(7,7)"/><path d="M-80,-20 C-110,60 -100,150 -115,210 C-60,225 60,225 115,210 C100,150 110,60 80,-20 Z" fill="#F2D06B"/></g>`;
+ // dress
+ s+=P('M-64,-330 L64,-330 L120,-130 L-120,-130 Z','#F28C28','#B85C12');
+ for(let i=0;i<6;i++){const px=-110+i*44; s+=`<path d="M${px},-136 q22,40 44,0 z" fill="#FFD23F"/>`;}
+ // arms + book
+ s+=limb([-62,-316],[-96,-230],28,'#F2D3B8','#B98A62')+limb([-96,-230],[-40,-200],26,'#F2D3B8','#B98A62');
+ s+=`<g transform="translate(-30,-215) rotate(-8)"><rect x="-44" y="-34" width="88" height="64" rx="6" fill="#3E6FB0"/><rect x="-38" y="-28" width="76" height="52" fill="#fff"/><text x="0" y="6" text-anchor="middle" font-size="16" font-weight="bold" fill="#3E6FB0">MY BRAIN</text></g>`;
+ const ha=[96-20*raise,-230-110*raise];
+ s+=limb([62,-316],[100,-250-40*raise],28,'#F6D9BF','#B98A62')+limb([100,-250-40*raise],ha,26,'#F6D9BF','#B98A62');
+ // head
+ s+=`<g transform="translate(0,${-410+nod}) rotate(${talking?Math.sin(t*2)*2:-3})">`;
+ s+=`<ellipse cx="7" cy="7" rx="66" ry="76" fill="#C9966E"/><ellipse rx="66" ry="76" fill="#F6D2B6"/>`;
+ s+=`<path d="M-72,10 C-86,-60 -48,-96 0,-96 C48,-96 86,-60 72,10 C64,-24 46,-50 16,-54 C24,-34 6,-30 -12,-48 C-30,-30 -58,-30 -72,10 Z" fill="#F2D06B"/>`;
+ s+=`<g transform="translate(-56,-46)"><circle r="18" fill="#F28C28"/><circle r="9" fill="#FFD23F"/></g>`;
+ s+=`<circle cx="-22" cy="6" r="8" fill="#3A7BD5"/><circle cx="22" cy="6" r="8" fill="#3A7BD5"/><circle cx="-20" cy="3" r="2.5" fill="#fff"/><circle cx="24" cy="3" r="2.5" fill="#fff"/><path d="M-34,-4 l-8,-6 M34,-4 l8,-6" stroke="#1d1d2b" stroke-width="3"/>`;
+ s+= talking&&m>0.05?`<ellipse cx="0" cy="40" rx="13" ry="${3+m*10}" fill="#B23A54"/>`:`<path d="M-14,36 Q0,48 14,36" stroke="#C2405A" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ s+=`<circle cx="-38" cy="26" r="9" fill="#F4A3A3" opacity=".6"/><circle cx="38" cy="26" r="9" fill="#F4A3A3" opacity=".6"/>`;
+ s+=`</g></g>`;
+ return s;
+}
+
+/* ---------- kids ---------- */
+const KIDS=[{x:800,skin:'#F2C9A0',hair:'#C1440E',shirt:'#FFC93C',pig:false,name:'k1'},{x:985,skin:'#8D5A3B',hair:'#2B1A10',shirt:'#2A9D8F',theo:true},{x:1170,skin:'#F6D2B6',hair:'#6B3E1E',shirt:'#F28CB1',pig:true}];
+function kids(t){
+ let s='';
+ const l8=mhE(8), b=breath(t);
+ const mj=ev('mice',1), giggle=inE(t,mj,0,0.5);
+ const l10=mhE(10), hel=t>l10.caps[2].t0;
+ const th=ev('theo'), theoTalk=inE(t,th);
+ for(const k of KIDS){
+  const g=giggle?Math.sin(t*30+k.x)*4:0, rise=-10*b;
+  let lookX=-8; // look toward MH
+  const ce=cur(t); if(ce&&ce.k=='mg') lookX=8;
+  s+=`<g transform="translate(${k.x},${940+g})">`;
+  s+=`<ellipse cx="0" cy="8" rx="90" ry="22" fill="rgba(60,30,10,.22)"/>`;
+  s+=P('M-80,0 C-60,-30 60,-30 80,0 L70,12 L-70,12 Z','#3A3F58','#1B1E2E',5,5);
+  s+=`<g transform="translate(0,${rise})">`;
+  s+=P('M-50,-10 L50,-10 L42,-110 L-42,-110 Z',k.shirt,'rgba(0,0,0,.35)',5,5);
+  s+=limb([-42,-100],[-56,-30],22,k.skin,'rgba(0,0,0,.3)')+limb([42,-100],[56,-30],22,k.skin,'rgba(0,0,0,.3)');
+  if(k.theo&&theoTalk) s+=limb([42,-100],[70,-190],22,k.skin,'rgba(0,0,0,.3)');
+  s+=`<g transform="translate(0,-160)">`;
+  if(k.pig) s+=`<circle cx="-56" cy="-10" r="20" fill="${k.hair}"/><circle cx="56" cy="-10" r="20" fill="${k.hair}"/>`;
+  s+=`<circle cx="5" cy="5" r="52" fill="rgba(0,0,0,.3)"/><circle r="52" fill="${k.skin}"/>`;
+  s+=k.theo?`<path d="M-52,-8 C-56,-60 56,-60 52,-8 C40,-30 20,-36 0,-34 C-20,-36 -40,-30 -52,-8 Z" fill="${k.hair}"/>`+[...Array(7)].map((_,i)=>`<circle cx="${-42+i*14}" cy="${-34-Math.sin(i)*6}" r="12" fill="${k.hair}"/>`).join(''):`<path d="M-54,0 C-58,-62 58,-62 54,0 C40,-34 -40,-34 -54,0 Z" fill="${k.hair}"/>`;
+  s+=`<circle cx="${-16+lookX}" cy="4" r="6" fill="#14213D"/><circle cx="${16+lookX}" cy="4" r="6" fill="#14213D"/>`;
+  if(k.theo) s+=`<g stroke="#1d1d2b" stroke-width="4" fill="none"><circle cx="${-16+lookX}" cy="4" r="14"/><circle cx="${16+lookX}" cy="4" r="14"/><path d="M${-2+lookX},4 h4"/></g>`;
+  const mo=k.theo&&theoTalk?(Math.sin(t*14)>0?1:0.3):0;
+  s+= giggle?`<path d="M-14,22 Q0,40 14,22 Z" fill="#7A1F2B"/>`:(mo?`<ellipse cx="0" cy="26" rx="9" ry="${4+mo*7}" fill="#7A1F2B"/>`:`<path d="M-12,22 Q0,32 12,22" stroke="#7A1F2B" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+  s+=`<circle cx="-30" cy="18" r="7" fill="#F4A3A3" opacity=".5"/><circle cx="30" cy="18" r="7" fill="#F4A3A3" opacity=".5"/>`;
+  if(hel){const hp=ease((t-l10.caps[2].t0-(k.x-800)/700)/0.35); if(hp>0){
+   s+=`<g transform="translate(0,${-40*(1-hp)})" opacity="${hp}"><path d="M-60,-6 Q-58,-78 0,-80 Q58,-78 60,-6 Z" fill="${k.theo?'#3E6FB0':k.pig?'#9B5DE5':'#2A9D8F'}"/><rect x="-62" y="-12" width="124" height="10" rx="5" fill="rgba(0,0,0,.25)"/>${star(-24,-44,12,'#FFC93C')}${heart(22,-50,1.3,'#E63946')}<circle cx="0" cy="-66" r="7" fill="#fff"/></g>`;}}
+  s+=`</g></g></g>`;
+ }
+ return s;
+}
+function breath(t){const l8=mhE(8); if(!inE(t,l8,0,0.4))return 0; const w=l8.wt; const a=w[3],b=w[7]; if(t<a)return 0; if(t<b)return ease((t-a)/(b-a)); return 1-ease((t-b)/(l8.t1-b));}
+
+/* ---------- Dot the Sloth ---------- */
+function dot(t){
+ const di=ev('dotin'); if(t<di.t0)return '';
+ const x=lerp(-60,250,ease((t-di.t0)/(di.t1-di.t0)));
+ const walking=t<di.t1; const step=walking?Math.sin((t-di.t0)*3)*4:0;
+ const sc=ev('score'); const thumb=inE(t,sc,0,1.5)?ease((t-sc.t0)/4):0;
+ const talk=inE(t,ev('dot'));
+ const blink=(t%4)<0.35;
+ let s=`<g transform="translate(${x},850)">`+shadow(0,6,110);
+ s+=limb([-30,-110],[-40,-10],34,'#8B7765','#5A4A3D')+limb([30,-110],[40+step,-10],34,'#9C8775','#5A4A3D');
+ s+=P('M-90,-260 C-100,-160 -90,-110 -70,-90 L70,-90 C90,-110 100,-160 90,-260 C60,-300 -60,-300 -90,-260 Z','#9C8775','#5A4A3D');
+ s+=P('M-80,-250 L-30,-250 L-20,-96 L-74,-96 Z','#8FD3B6','#4E9A7A',4,4)+P('M80,-250 L30,-250 L20,-96 L74,-96 Z','#8FD3B6','#4E9A7A',4,4);
+ s+=`<circle cx="-48" cy="-200" r="6" fill="#fff"/><circle cx="-48" cy="-160" r="6" fill="#fff"/>`;
+ // arms: left down, right does thumbs up
+ s+=limb([-84,-240],[-110,-150],30,'#9C8775','#5A4A3D');
+ s+=`<path d="M-120,-150 l-6,26 M-110,-148 l0,28 M-100,-150 l6,26" stroke="#3B2E24" stroke-width="6" stroke-linecap="round"/>`;
+ const hx=lerp(110,90,thumb), hy=lerp(-150,-330,thumb);
+ s+=limb([84,-240],[hx,hy],30,'#9C8775','#5A4A3D');
+ if(thumb>0.6) s+=`<circle cx="${hx}" cy="${hy}" r="20" fill="#9C8775"/><rect x="${hx-7}" y="${hy-50}" width="14" height="36" rx="7" fill="#9C8775"/><path d="M${hx-4},${hy-50} l0,-10" stroke="#3B2E24" stroke-width="6" stroke-linecap="round"/>`;
+ else s+=`<path d="M${hx-10},${hy} l-6,26 M${hx},${hy+2} l0,28 M${hx+10},${hy} l6,26" stroke="#3B2E24" stroke-width="6" stroke-linecap="round"/>`;
+ // head
+ s+=`<g transform="translate(0,-320) rotate(${Math.sin(t*0.8)*3})"><ellipse cx="6" cy="6" rx="84" ry="72" fill="#5A4A3D"/><ellipse rx="84" ry="72" fill="#B8A38E"/><ellipse cx="0" cy="12" rx="62" ry="48" fill="#EFE2CF"/>`;
+ s+=`<path d="M-58,-6 C-50,-26 -20,-22 -14,4 C-20,24 -50,24 -58,-6 Z" fill="#4A3A2E"/><path d="M58,-6 C50,-26 20,-22 14,4 C20,24 50,24 58,-6 Z" fill="#4A3A2E"/>`;
+ s+= blink?`<path d="M-44,2 h20 M24,2 h20" stroke="#EFE2CF" stroke-width="5"/>`:`<circle cx="-34" cy="2" r="9" fill="#111"/><circle cx="34" cy="2" r="9" fill="#111"/><circle cx="-31" cy="-1" r="3" fill="#fff"/><circle cx="37" cy="-1" r="3" fill="#fff"/>`;
+ s+=`<ellipse cx="0" cy="24" rx="14" ry="9" fill="#3B2E24"/>`;
+ s+= talk?`<ellipse cx="0" cy="46" rx="16" ry="${4+Math.abs(Math.sin(t*3))*8}" fill="#7A3B2E"/>`:`<path d="M-24,40 Q0,58 24,40" stroke="#3B2E24" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ s+=`</g></g>`;
+ return s;
+}
+
+/* ---------- overlays ---------- */
+function thought(t){
+ let s='';
+ const x=mhX(t);
+ const l2=mhE(2), l3=mhE(3);
+ const show=(e,a,b)=>t>a&&t<b?ease((t-a)/0.4)*(1-ease((t-b+0.4)/0.4)):0;
+ const o2=show(l2,l2.caps[1].t0+0.3,l2.t1+0.2), o3=show(l3,l3.t0+0.2,l3.t1+0.2);
+ const o=Math.max(o2,o3); if(o<=0)return '';
+ const cx=x+330, cy=200;
+ s+=`<g opacity="${o}"><circle cx="${x+110}" cy="320" r="14" fill="#fff" stroke="#1d1d2b" stroke-width="5"/><circle cx="${x+160}" cy="280" r="22" fill="#fff" stroke="#1d1d2b" stroke-width="5"/>`;
+ s+=`<path d="M${cx-200},${cy} C${cx-230},${cy-100} ${cx-90},${cy-150} ${cx-30},${cy-110} C${cx+40},${cy-170} ${cx+190},${cy-120} ${cx+180},${cy-30} C${cx+250},${cy+20} ${cx+180},${cy+130} ${cx+90},${cy+110} C${cx+30},${cy+170} ${cx-130},${cy+150} ${cx-140},${cy+90} C${cx-230},${cy+100} ${cx-250},${cy+20} ${cx-200},${cy} Z" fill="#fff" stroke="#1d1d2b" stroke-width="6"/>`;
+ if(o2>0){ // bump: little paper MH head with a bump star
+  s+=`<g transform="translate(${cx-10},${cy+10})"><rect x="-50" y="-50" width="100" height="104" rx="28" fill="#F2C9A0"/><path d="M-50,-24 Q-48,-70 0,-72 Q48,-70 50,-24 Z" fill="#5A3A22"/><circle cx="-18" cy="4" r="6" fill="#14213D"/><circle cx="18" cy="4" r="6" fill="#14213D"/><ellipse cx="0" cy="30" rx="10" ry="8" fill="#5B1A1A"/>${star(46,-60,34+6*Math.sin(t*8),'#FFC93C')}<text x="70" y="40" font-family="Impact,Arial Black,sans-serif" font-size="46" fill="#E63946">BONK!</text></g>`;
+ } else {
+  const hurt=t>l3.caps[1].t0;
+  s+=brainDoodle(cx,cy+10,0.8,hurt);
+  if(!hurt) s+=`<g transform="translate(${cx},${cy-40})"><path d="M-40,0 L-40,-40 L-20,-16 L0,-46 L20,-16 L40,-40 L40,0 Z" fill="#FFC93C" stroke="#B8860B" stroke-width="4"/></g><text x="${cx+120}" y="${cy+100}" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="34" fill="#3E6FB0">THE BOSS</text>`;
+  else s+=`<text x="${cx+120}" y="${cy+100}" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="34" fill="#E63946">OUCH.</text>`;
+ }
+ return s+`</g>`;
+}
+function bbCards(t){
+ const l7=mhE(7), l8=mhE(8); if(t<l7.wt[12]-0.1||t>l8.t1+0.8)return '';
+ const fade=1-ease((t-l8.t1)/0.6);
+ const items=[['STOP','#E63946',l7.wt[12]],['BREATHE','#3E6FB0',l7.wt[14]],['REST','#2A9D8F',l7.wt[16]]];
+ let s=`<g opacity="${fade}">`;
+ items.forEach((c,i)=>{const p=ease((t-c[2]+0.1)/0.45); if(p<=0)return; const x=660+i*300, y=-120+330*p+Math.sin(t*2+i)*4;
+  s+=`<line x1="${x}" y1="-200" x2="${x}" y2="${y-60}" stroke="#7A4E2C" stroke-width="4"/><g transform="translate(${x},${y}) rotate(${(i-1)*4})"><rect x="-112" y="-56" width="232" height="120" rx="16" fill="rgba(0,0,0,.3)"/><rect x="-116" y="-60" width="232" height="120" rx="16" fill="${c[1]}" stroke="#fff" stroke-width="6"/><text y="18" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="${c[0].length>5?50:62}" fill="#fff">${c[0]}</text></g>`;});
+ return s+`</g>`;
+}
+function balloon(t){
+ const b=breath(t); const l8=mhE(8); if(!inE(t,l8,-0.5,0.6))return '';
+ const o=ease((t-l8.t0+0.5)/0.5)*(1-ease((t-l8.t1)/0.6));
+ const r=60+110*b;
+ return `<g opacity="${o}"><path d="M985,${700} C980,${650} 995,${620} 985,${560+ (170-r)*0}" stroke="#555" stroke-width="3" fill="none"/><ellipse cx="993" cy="${560-r+8}" rx="${r*0.85}" ry="${r}" fill="#A4161A"/><ellipse cx="985" cy="${560-r}" rx="${r*0.85}" ry="${r}" fill="#F28CB1"/><ellipse cx="${985-r*0.35}" cy="${560-r*1.4}" rx="${r*0.15}" ry="${r*0.25}" fill="#fff" opacity=".6"/><path d="M975,560 l10,14 l10,-14 z" fill="#F28CB1"/></g>`;
+}
+function ruleCard(t){
+ const l9=mhE(9); const a=l9.wt[9]; if(t<a-0.1||t>l9.t1+0.6)return '';
+ const p=ease((t-a+0.1)/0.4)*(1-ease((t-l9.t1)/0.5));
+ return `<g transform="translate(985,${150}) scale(${0.6+0.4*p})" opacity="${p}"><rect x="-312" y="-62" width="632" height="132" rx="22" fill="rgba(0,0,0,.3)"/><rect x="-320" y="-70" width="640" height="132" rx="22" fill="#FFC93C" stroke="#1d1d2b" stroke-width="7"/><text y="20" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="66" fill="#1d1d2b">TELL A GROWN-UP!</text></g>`;
+}
+function hearts(t){
+ const e=EV.find(e=>e.k=='mg'&&e.hearts); if(!inE(t,e,0,1))return '';
+ const o=1-ease((t-e.t1)/1); let s='';
+ for(let i=0;i<9;i++){const ph=((t-e.t0)*0.35+i*0.11)%1; const x=(i%2?1180:1700)+(i>>1)*40+Math.sin(t*2+i)*24, y=800-ph*520; s+=heart(x,y,2.2,i%2?'#E63946':'#F28CB1',o*(1-ph));}
+ return s;
+}
+function mouse(x,y,s=1){return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="30" rx="60" ry="70" fill="#A7A9B4"/><circle cx="-46" cy="-30" r="30" fill="#A7A9B4"/><circle cx="46" cy="-30" r="30" fill="#A7A9B4"/><circle cx="-46" cy="-30" r="16" fill="#F4B6C2"/><circle cx="46" cy="-30" r="16" fill="#F4B6C2"/><ellipse cx="0" cy="0" rx="46" ry="42" fill="#BFC1CA"/><circle cx="-16" cy="-6" r="6" fill="#111"/><circle cx="16" cy="-6" r="6" fill="#111"/><circle cx="0" cy="12" r="7" fill="#F48FA6"/></g>`;}
+function miceSign(t){
+ let s='';
+ for(const e of EV.filter(e=>e.k=='mice')){
+  if(t<e.t0-0.1||t>e.t1+0.5) continue;
+  const up=ease((t-e.t0)/0.35)*(1-ease((t-e.t1)/0.4)); const y=1180-330*up;
+  s+=`<g transform="translate(1400,${y})"><line x1="-170" y1="-40" x2="-170" y2="60" stroke="#8B5E34" stroke-width="10"/><line x1="170" y1="-40" x2="170" y2="60" stroke="#8B5E34" stroke-width="10"/><rect x="-292" y="-182" width="600" height="160" rx="14" fill="#333"/><rect x="-300" y="-190" width="600" height="160" rx="14" fill="#fff" stroke="#333" stroke-width="6"/><text y="-130" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="40" fill="#3E6FB0" letter-spacing="4">${e.text[0]}</text><text y="-62" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="${e.text[1].length>10?60:76}" fill="#E63946">${e.text[1]}</text>`+mouse(-170,110,0.9)+mouse(170,110,0.9)+`</g>`;
+ }
+ const e=ev('score'); if(t>e.t0-0.2&&t<e.t1+0.6){const cards=['10','10','10'];
+  cards.forEach((c,i)=>{const st=e.t0+0.3+i*0.7, up=ease((t-st)/0.35)*(1-ease((t-e.t1-0.1)/0.4)); if(up<=0)return; const x=1240+i*190, y=1100-260*up, sc=i==2?0.6:1;
+  s+=`<g transform="translate(${x},${y}) scale(${sc})"><rect x="-54" y="-170" width="108" height="86" rx="8" fill="#333" transform="translate(5,5)"/><rect x="-54" y="-170" width="108" height="86" rx="8" fill="${i==2?'#FFC93C':'#fff'}" stroke="#333" stroke-width="5"/><text x="0" y="-104" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="58" fill="#E63946">${c}</text><line x1="0" y1="-84" x2="0" y2="-30" stroke="#8B5E34" stroke-width="8"/></g>`+`<g transform="translate(${x},${y}) scale(${sc})">`+mouse(0,0,1)+`</g>`;});}
+ return s;
+}
+function sfxText(t){
+ let s=''; const b=ev('bull');
+ if(t>b.t0+1.4&&t<b.t0+2.3){const k=(t-b.t0-1.4)/0.9; s+=`<text x="1700" y="${330-40*k}" font-family="Impact,Arial Black,sans-serif" font-size="66" fill="#FFC93C" stroke="#1d1d2b" stroke-width="4" opacity="${1-k}" transform="rotate(-8 1700 330)">tap.</text>`;}
+ return s;
+}
+function foxy(x,y,sc,m=0){return `<g transform="translate(${x},${y}) scale(${sc})"><path d="M-80,-60 L-50,-150 L-10,-80 Z" fill="#E07A2E"/><path d="M80,-60 L50,-150 L10,-80 Z" fill="#E07A2E"/><path d="M-62,-80 L-50,-130 L-28,-88 Z" fill="#3B2314"/><path d="M62,-80 L50,-130 L28,-88 Z" fill="#3B2314"/><ellipse cx="6" cy="6" rx="100" ry="86" fill="#8A3F10"/><ellipse rx="100" ry="86" fill="#E07A2E"/><path d="M-100,0 C-60,40 -20,70 0,80 C20,70 60,40 100,0 C80,70 40,90 0,92 C-40,90 -80,70 -100,0 Z" fill="#FFF3E6"/><circle cx="-36" cy="-14" r="10" fill="#1d1d2b"/><circle cx="36" cy="-14" r="10" fill="#1d1d2b"/><ellipse cx="0" cy="30" rx="14" ry="10" fill="#1d1d2b"/>${m>0.05?`<ellipse cx="0" cy="56" rx="16" ry="${3+m*12}" fill="#7A1F2B"/>`:''}<path d="M-130,120 L130,120 L100,60 L-100,60 Z" fill="#3E6FB0"/></g>`;}
+function titleCard(t){
+ const e=ev('title'); const a=1-ease((t-e.t1+0.5)/0.5); if(a<=0)return '';
+ const z=1+0.04*(t/e.t1);
+ let s=`<g opacity="${a}"><rect width="1920" height="1080" fill="#BFE3D6"/>`;
+ for(let i=0;i<14;i++) s+=`<circle cx="${(i*163)%1920}" cy="${(i*271)%1080}" r="${30+(i%4)*14}" fill="${['#FFC93C','#F28CB1','#3E6FB0','#E63946'][i%4]}" opacity=".25"/>`;
+ s+=`<g transform="translate(960,440) scale(${z})"><rect x="-660" y="-260" width="1320" height="460" rx="40" fill="#fff" stroke="#1d1d2b" stroke-width="10"/>`;
+ s+=`<text y="-150" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="46" fill="#E07A2E" letter-spacing="4">PAPER HERO CLUB PRESENTS</text>`;
+ s+=`<text y="10" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="170" fill="#3E6FB0">BRAIN BREAKS</text>`;
+ s+=`<text y="110" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="40" fill="#1d1d2b" letter-spacing="6">EPISODE 1 · STARRING MUSCLE HERO</text>`+brainDoodle(560,-160,0.7,true)+`</g>`;
+ s+=foxy(220,950,1,mouth(t,'foxy'))+`</g>`;
+ return s;
+}
+function endCard(t){
+ const e=ev('end'); const a=ease((t-e.t0)/0.6); if(a<=0)return '';
+ let s=`<g opacity="${a}"><rect width="1920" height="1080" fill="#14213D"/>`;
+ s+=`<text x="760" y="190" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="110" fill="#FFC93C">BRAIN BREAKS</text>`;
+ const rows=[['STOP','#E63946'],['BREATHE','#3E6FB0'],['REST','#2A9D8F'],['TELL A GROWN-UP','#F28C28']];
+ rows.forEach((r,i)=>{const p=ease((t-e.t0-0.4-i*0.35)/0.4); s+=`<g opacity="${p}" transform="translate(${200+ (1-p)*-60},${270+i*120})"><rect width="${r[0].length*44+120}" height="96" rx="48" fill="${r[1]}"/><text x="60" y="68" font-family="Impact,Arial Black,sans-serif" font-size="60" fill="#fff">${r[0]}</text></g>`;});
+ s+=`<text x="200" y="800" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="44" fill="#fff">Slow is still moving forward.</text>`;
+ s+=`<rect x="1420" y="560" width="400" height="460" rx="24" fill="#fff"/><text x="1620" y="608" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="30" fill="#14213D">FOR GROWN-UPS</text><image href="${QR}" x="1470" y="620" width="300" height="300"/><text x="1620" y="960" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="30" fill="#3D95CE">Venmo @Kyle-keech-3</text><text x="1620" y="1000" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="26" fill="#555">Scan to tip</text>`;
+ s+=`<g transform="translate(1590,370) scale(.55)">`+mhEndHead()+`</g>`;
+ s+=foxy(200,960,0.9,mouth(t,'foxy'))+`</g>`;
+ return s;
+}
+function mhEndHead(){return `<rect x="-74" y="-80" width="148" height="152" rx="40" fill="#B98A62" transform="translate(8,8)"/><rect x="-74" y="-80" width="148" height="152" rx="40" fill="#F2C9A0"/><path d="M-88,-24 Q-86,-128 0,-130 Q86,-128 88,-24 Z" fill="#E63946"/>${star(-44,-74,14,'#FFC93C')}${star(44,-80,12,'#FFC93C')}<circle cx="-26" cy="2" r="8" fill="#14213D"/><circle cx="26" cy="2" r="8" fill="#14213D"/><path d="M-22,30 Q0,52 22,30" stroke="#5B1A1A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-160,120 L160,120 L130,300 L-130,300 Z" fill="#2E6FD8"/><circle cx="0" cy="190" r="40" fill="#FFC93C"/><text x="0" y="204" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="40" fill="#E63946">MH</text>`;}
+
+/* ---------- camera ---------- */
+const FOCI={wide:[960,540,1],mh:[640,500,1.16],mg:[1300,520,1.16],kids:[985,700,1.22],dot:[480,560,1.12],bull:[1640,360,1.45],cards:[960,470,1.0]};
+function focusAt(t){
+ // pick by the latest event start <= t
+ let f=FOCI.wide,t0=0;
+ const shots=[];
+ for(const e of EV){
+  if(e.k=='mh'){ let k='mh'; if([7,8,11].includes(e.n))k='wide'; if(e.n==6)k='dot'; if(e.n==9)k='wide'; shots.push([e.t0,FOCI[k]]);
+   if(e.n==10) shots.push([e.caps[2].t0,FOCI.kids]);}
+  else if(e.k=='mg') shots.push([e.t0,FOCI.mg]);
+  else if(e.k=='theo') shots.push([e.t0,FOCI.kids]);
+  else if(e.k=='dot') shots.push([e.t0,FOCI.dot]);
+  else if(e.k=='bull') shots.push([e.t0,FOCI.bull]);
+  else if(e.k=='mice') shots.push([e.t0,FOCI.wide]);
+  else if(e.k=='score') shots.push([e.t0,FOCI.wide]);
+  else if(e.k=='enter') shots.push([e.t0,FOCI.wide]);
+ }
+ shots.sort((a,b)=>a[0]-b[0]);
+ let prev=FOCI.wide,tgt=FOCI.wide;
+ for(const [s0,fc] of shots){ if(s0<=t){prev=tgt;tgt=fc;t0=s0;} }
+ const k=ease((t-t0)/0.9);
+ return [lerp(prev[0],tgt[0],k),lerp(prev[1],tgt[1],k),lerp(prev[2],tgt[2],k)];
+}
+
+function bubble(t){
+ const b=document.getElementById('bub'); const e=cur(t);
+ const show=(name,col,text,left,top,w,side)=>{b.style.display='block';b.style.left=left+'px';b.style.top=top+'px';b.style.width=w+'px';b.className='bub '+side;const n=document.getElementById('bn');n.textContent=name;n.style.color=col;document.getElementById('bt').textContent=text;};
+ if(e&&e.k=='mg') show('MARIGOLD','#E8742A',e.text,260,60,720,'r');
+ else if(e&&e.k=='theo') show('TINY THEO','#2A9D8F',e.text,640,300,420,'r');
+ else if(e&&e.k=='dot'){const k=(t-e.t0)/(e.t1-e.t0); const parts=['Brains…','Brains… heal…','Brains… heal… slow.']; show('DOT THE SLOTH','#4E9A7A',parts[Math.min(2,Math.floor(k*3.2))],1020,90,640,'l');}
+ else if(e&&e.k=='foxy'&&t<ev('title').t1) show('FOXY FAX','#d2691e',e.text,420,760,780,'l');
+ else if(e&&e.k=='foxy') show('FOXY FAX','#d2691e',e.text,400,860,700,'l');
+ else b.style.display='none';
+}
+
+function render(t){
+ const c=focusAt(t);
+ let s=`<defs><clipPath id="win"><rect x="1520" y="190" width="290" height="280"/></clipPath><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0"/></filter></defs>`;
+ s+=`<g transform="translate(960,540) scale(${c[2]}) translate(${-c[0]},${-c[1]})">`+room(t)+balloon(t)+dot(t)+marigold(t)+mh(t)+kids(t)+thought(t)+hearts(t)+sfxText(t)+`</g>`;
+ s+=bbCards(t)+ruleCard(t);
+ s+=`<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient><rect width="1920" height="1080" fill="url(#vig)"/><rect width="1920" height="1080" filter="url(#grain)"/>`;
+ s+=miceSign(t)+titleCard(t)+endCard(t);
+ document.getElementById('v').innerHTML=s;
+ bubble(t);
+ const e=cur(t); let ct=null;
+ if(e&&e.k=='mh'){for(const cc of e.caps){if(t>=cc.t0&&t<cc.t1)ct=cc.text;}}
+ const cp=document.getElementById('cap'); if(ct){cp.style.display='block';document.getElementById('capt').textContent=ct;} else cp.style.display='none';
+}
+window.DUR=TL.dur;
+</script></body></html>
