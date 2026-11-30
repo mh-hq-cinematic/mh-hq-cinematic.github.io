@@ -1,0 +1,235 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+#v{position:absolute;left:0;top:0}
+</style></head>
+<body>
+<svg id="v" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const TL=__TL__;
+const QR="__QR__";
+const ROPE="__ROPE__";
+__PARTS__
+const CH="'Comic Relief','DejaVu Sans',sans-serif", IMP="Anton,'Archivo Black',Impact,sans-serif";
+const RT=(n,f)=>{const e=mhE(n);return e.t0+(e.t1-e.t0)*f;};
+const S=(n)=>mhE(n).t0, E=(n)=>mhE(n).t1;
+
+/* ---------- walking / gestures ---------- */
+let WALKS=null;
+function walks(){ if(WALKS) return WALKS; const en=ev('enter');
+ WALKS=[[en.t0,en.t1,-260,330],[S(6)+0.2,S(6)+2.2,330,760],[S(7)+0.1,S(7)+2.1,760,330]]; return WALKS;}
+function walkState(t){for(const w of walks()){if(t>=w[0]&&t<w[1])return {x:lerp(w[2],w[3],ease((t-w[0])/(w[1]-w[0]))),walking:true,ph:(t-w[0])*2.7*Math.PI};}
+ let x=-260; for(const w of walks()){if(t>=w[1])x=w[3];} return {x,walking:false,ph:0};}
+function win(t,a,d,r=0.35){return ease((t-a)/r)*(1-ease((t-a-d)/r));}
+function waveAt(t){return Math.max(win(t,S(1),2.2,0.4),win(t,S(14),2.0,0.3));}
+let PTS=null;
+function pointAt(t){ if(!PTS) PTS=[[RT(1,0.55),3],[RT(2,0.1),4],[RT(3,0.25),5],[RT(4,0.05),3],[RT(5,0.0),3],[RT(5,0.42),3],[RT(7,0.25),3.5],[RT(8,0.05),4],[RT(9,0.05),3.5],[RT(10,0.2),3],[RT(13,0.2),4]];
+ let p=0; for(const [a,d] of PTS) p=Math.max(p,win(t,a,d)); return p;}
+
+/* ---------- set ---------- */
+function room(t){
+ let s=`<rect x="-500" y="-400" width="2920" height="1300" fill="#F3E3C3"/>`;
+ for(let x=-500;x<2500;x+=120) s+=`<rect x="${x}" y="-400" width="60" height="1300" fill="rgba(255,255,255,.12)"/>`;
+ // bunting
+ const L='PAPERHEROCLUB', cols=['#E63946','#F4A261','#3E6FB0','#2A9D8F','#FFC93C'];
+ s+=`<path d="M-40,40 Q960,90 1960,40" stroke="#7A4E2C" stroke-width="4" fill="none"/>`;
+ for(let i=0;i<13;i++){const x=40+i*150, y=40+50*Math.sin(Math.PI*(x+40)/2000)*0.9; s+=`<path d="M${x-26},${y} L${x+26},${y} L${x},${y+56} Z" fill="${cols[i%5]}"/><text x="${x}" y="${y+28}" text-anchor="middle" font-family="${IMP}" font-size="24" fill="#fff">${L[i]}</text>`;}
+ // chalkboard
+ s+=`<rect x="694" y="124" width="1180" height="590" rx="16" fill="#4A2E16"/><rect x="680" y="110" width="1180" height="590" rx="16" fill="#8B5A2B"/><rect x="684" y="114" width="1172" height="8" rx="4" fill="rgba(255,255,255,.2)"/>`;
+ s+=`<rect x="706" y="136" width="1128" height="538" rx="6" fill="#2F4A3A"/>`;
+ for(let i=0;i<7;i++) s+=`<ellipse cx="${780+i*160}" cy="${200+((i*97)%400)}" rx="${120+i%3*40}" ry="${40+i%2*30}" fill="rgba(255,255,255,.035)"/>`;
+ s+=`<rect x="700" y="690" width="1140" height="22" rx="6" fill="#6E4420"/><rect x="760" y="680" width="44" height="12" rx="5" fill="#F4F1E8"/><rect x="830" y="682" width="30" height="10" rx="4" fill="#F7B6C8"/><rect x="1700" y="672" width="90" height="22" rx="6" fill="#3E6FB0"/><rect x="1700" y="672" width="90" height="10" rx="5" fill="#C9C2B2"/>`;
+ // floor
+ s+=`<rect x="-500" y="830" width="2920" height="600" fill="#C9955E"/><rect x="-500" y="822" width="2920" height="14" fill="#8A5A30"/>`;
+ for(let x=-500;x<2500;x+=200) s+=`<rect x="${x}" y="836" width="4" height="500" fill="rgba(0,0,0,.1)"/>`;
+ return s;
+}
+
+/* ---------- chalk ---------- */
+let CID=0;
+function chalk(x,y,txt,size,t,ts,dur=1.2,o={}){
+ const p=cl((t-ts)/dur,0,1); if(p<=0) return '';
+ const anchor=o.anchor||'start', col=o.col||'#F4F1E8', W=o.w||txt.length*size*0.56;
+ const left=anchor=='middle'?x-W/2:x; const id='c'+(CID++);
+ return `<clipPath id="${id}"><rect x="${left-20}" y="${y-size*1.2}" width="${(W+40)*p}" height="${size*1.7}"/></clipPath><text clip-path="url(#${id})" x="${x}" y="${y}" text-anchor="${anchor}" font-family="${o.font||CH}" font-weight="bold" font-size="${size}" fill="${col}" opacity="${o.op||0.94}" ${o.rot?`transform="rotate(${o.rot} ${x} ${y})"`:''}>${txt}</text>`;
+}
+function chalkLine(x1,y1,x2,y2,t,ts,dur=0.6,col='#F4F1E8',w=6){const p=cl((t-ts)/dur,0,1); if(p<=0)return '';
+ return `<line x1="${x1}" y1="${y1}" x2="${lerp(x1,x2,p)}" y2="${lerp(y1,y2,p)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity=".9"/>`;}
+function pop(t,ts,d=0.35){const k=cl((t-ts)/d,0,1); if(k<=0) return 0; return k<1?1.18*Math.sin(k*Math.PI/2)-(k>0.7?(k-0.7)*0.6:0):1;}
+function chalkStar(x,y,r,t,ts){const k=pop(t,ts); if(k<=0)return ''; return `<g transform="translate(${x},${y}) scale(${k}) rotate(${(t-ts)*20})">`+star(0,0,r,'#FFD95A')+`</g>`;}
+
+/* pages: [firstLine, lastLine] */
+const PAGES=[[1,2],[3,3],[4,6],[7,8],[9,9],[10,10],[11,12],[13,14]];
+function pageAt(t){let pi=0; for(let i=0;i<PAGES.length;i++){ if(t>=S(PAGES[i][0])-0.2) pi=i; } return pi;}
+function board(t){
+ CID=0; const pi=pageAt(t); const st=S(PAGES[pi][0])-0.2; const fade=ease((t-st)/0.4);
+ let s=`<g opacity="${pi==0?1:fade}">`;
+ if(pi==0){
+  s+=chalk(1270,230,'WHAT IS NARRATIVE THERAPY?',66,t,RT(1,0.55),1.6,{anchor:'middle',font:IMP,col:'#FFE9A8'});
+  s+=chalkLine(880,262,1660,262,t,RT(1,0.55)+1.6,0.5,'#FFE9A8');
+  s+=chalk(800,380,'Michael White',58,t,RT(2,0.3),1.0);
+  s+=chalk(1240,380,'— Australia',48,t,RT(2,0.45),0.8,{col:'#BFE3D6'});
+  s+=chalk(800,490,'David Epston',58,t,RT(2,0.6),1.0);
+  s+=chalk(1210,490,'— New Zealand',48,t,RT(2,0.78),0.8,{col:'#BFE3D6'});
+  s+=chalk(800,600,'two counselors with one big idea...',38,t,RT(2,0.9),1.0,{col:'#F7B6C8'});
+ } else if(pi==1){
+  s+=chalk(1270,250,'THE BIG IDEA',54,t,S(3)+0.1,0.8,{anchor:'middle',font:IMP,col:'#FFE9A8'});
+  s+=chalk(1270,380,'The PERSON is not the problem.',62,t,RT(3,0.35),1.4,{anchor:'middle'});
+  s+=chalk(1270,500,'The PROBLEM is the problem.',62,t,RT(3,0.68),1.4,{anchor:'middle',col:'#FFD95A'});
+  s+=chalkLine(880,530,1660,530,t,RT(3,0.68)+1.5,0.5,'#FFD95A',7);
+  s+=chalkLine(880,545,1660,545,t,RT(3,0.68)+1.8,0.5,'#FFD95A',5);
+ } else if(pi==2){
+  s+=chalk(760,220,'STEP 1: NAME IT',64,t,S(4)+0.1,1.0,{font:IMP,col:'#FFE9A8'});
+  s+=chalk(780,290,'(externalizing)',42,t,RT(4,0.65),1.0,{col:'#BFE3D6'});
+  // blob with a name tag
+  const bk=pop(t,RT(4,0.35))*(1-ease((t-S(6)-0.2)/0.4)); if(bk>0) s+=`<g transform="translate(1560,250) scale(${bk})"><path d="M-70,10 C-80,-50 -20,-70 10,-60 C60,-70 90,-20 70,20 C80,60 20,80 -10,70 C-60,80 -85,50 -70,10 Z" fill="none" stroke="#F4F1E8" stroke-width="6"/><circle cx="-18" cy="0" r="6" fill="#F4F1E8"/><circle cx="18" cy="0" r="6" fill="#F4F1E8"/><path d="M-16,28 Q0,18 16,28" stroke="#F4F1E8" stroke-width="5" fill="none"/></g>`;
+  if(t<S(6)+0.2) s+=chalk(1560,360,'"Hi, problem. Your name is..."',30,t,RT(4,0.5),1.0,{anchor:'middle',col:'#F7B6C8'});
+  if(t>=S(6)){ s+=chalk(1330,250,'What is this thing',42,t,RT(6,0.6),0.9,{col:'#FFD95A'}); s+=chalk(1330,310,'trying to do to me?',42,t,RT(6,0.6)+0.9,0.9,{col:'#FFD95A'}); }
+ } else if(pi==3){
+  s+=chalk(760,220,'STEP 2: FIND HERO MOMENTS',58,t,RT(7,0.15),1.2,{font:IMP,col:'#FFE9A8'});
+  s+=chalk(780,290,'counselors call them "unique outcomes"',38,t,RT(7,0.5),1.2,{col:'#BFE3D6'});
+  s+=chalkStar(1700,200,34,t,RT(7,0.8));s+=chalkStar(1770,270,24,t,RT(7,0.85));
+  if(t>=S(8)-0.2){
+   const pk=pop(t,S(8)+0.1,0.45);
+   if(pk>0) s+=`<g transform="translate(1000,480) rotate(-3) scale(${pk})"><rect x="-226" y="-166" width="460" height="356" fill="rgba(0,0,0,.35)" transform="translate(10,10)"/><rect x="-230" y="-170" width="460" height="356" fill="#FFFDF6"/><image href="${ROPE}" x="-212" y="-152" width="424" height="282" preserveAspectRatio="xMidYMid slice"/><text y="168" text-anchor="middle" font-family="${CH}" font-weight="bold" font-size="34" fill="#14213D">Kyle at the rope climb</text><circle cx="0" cy="-160" r="12" fill="#E63946"/></g>`;
+   s+=chalk(1290,420,'Scared?',48,t,RT(8,0.25),0.6,{col:'#F7B6C8'});
+   s+=chalk(1290,490,'Climbed anyway!',48,t,RT(8,0.35),0.8,{col:'#FFD95A'});
+   s+=chalk(1290,580,'Fear story: "never happens"',36,t,RT(8,0.55),1.0);
+   const xk=cl((t-RT(8,0.8))/0.4,0,1); if(xk>0) s+=`<path d="M1280,${595-30} L${lerp(1280,1760,xk)},${595-30+ (0)}" stroke="#E63946" stroke-width="9" stroke-linecap="round"/>`;
+   s+=chalk(1420,650,'BUT IT DID.',48,t,RT(8,0.86),0.7,{font:IMP,col:'#FFD95A'});
+  }
+ } else if(pi==4){
+  s+=chalk(760,220,'STEP 3: REWRITE THE STORY',58,t,S(9)+0.1,1.2,{font:IMP,col:'#FFE9A8'});
+  const bk=pop(t,RT(9,0.3),0.5);
+  if(bk>0){ s+=`<g transform="translate(1270,470) scale(${bk})"><path d="M-300,-120 Q-150,-150 0,-110 L0,150 Q-150,110 -300,140 Z" fill="none" stroke="#F4F1E8" stroke-width="7"/><path d="M300,-120 Q150,-150 0,-110 L0,150 Q150,110 300,140 Z" fill="none" stroke="#F4F1E8" stroke-width="7"/>`;
+   s+=`<text x="-150" y="-40" text-anchor="middle" font-family="${IMP}" font-size="40" fill="#FFE9A8">MY NEW</text><text x="-150" y="10" text-anchor="middle" font-family="${IMP}" font-size="40" fill="#FFE9A8">STORY</text>`;
+   for(let i=0;i<4;i++) s+=`<line x1="40" y1="${-50+i*45}" x2="250" y2="${-46+i*45}" stroke="#F4F1E8" stroke-width="4" opacity=".6"/>`;
+   s+=`</g>`;
+   // stars flying into the book
+   for(let i=0;i<5;i++){const a=RT(9,0.45)+i*0.5, k=cl((t-a)/1.2,0,1); if(k<=0)continue; const sx=lerp(800+i*200,1270+ (i-2)*40,ease(k)), sy=lerp(640,470,ease(k))-Math.sin(k*Math.PI)*120; s+=`<g opacity="${k<1?1:0.85}">`+star(sx,sy,k<1?24:16,'#FFD95A')+`</g>`;}
+  }
+  s+=chalk(1270,660,'one you actually want to live in',40,t,RT(9,0.78),1.2,{anchor:'middle',col:'#BFE3D6'});
+ } else if(pi==5){
+  s+=chalk(1270,220,'WHY PAPER HEROES?',62,t,S(10)+0.1,1.0,{anchor:'middle',font:IMP,col:'#FFE9A8'});
+  // scissors, tape, mic
+  const k1=pop(t,RT(10,0.4)),k2=pop(t,RT(10,0.48)),k3=pop(t,RT(10,0.56));
+  if(k1>0) s+=`<g transform="translate(960,410) scale(${k1}) rotate(-20)"><circle cx="-40" cy="60" r="34" fill="none" stroke="#E63946" stroke-width="12"/><circle cx="40" cy="60" r="34" fill="none" stroke="#E63946" stroke-width="12"/><path d="M-20,32 L60,-110 M20,32 L-60,-110" stroke="#D7DCE3" stroke-width="14" stroke-linecap="round"/><circle cx="0" cy="0" r="7" fill="#555"/></g><text x="960" y="560" text-anchor="middle" font-family="${CH}" font-weight="bold" font-size="40" fill="#F4F1E8" opacity="${k1>0.5?1:0}">scissors</text>`;
+  if(k2>0) s+=`<g transform="translate(1270,420) scale(${k2})"><circle r="78" fill="#BFC7D5"/><circle r="40" fill="#2F4A3A"/><path d="M60,50 L170,70 L170,110 L50,80 Z" fill="#E8EDF3" opacity=".9"/></g><text x="1270" y="560" text-anchor="middle" font-family="${CH}" font-weight="bold" font-size="40" fill="#F4F1E8" opacity="${k2>0.5?1:0}">tape</text>`;
+  if(k3>0) s+=`<g transform="translate(1580,410) scale(${k3})"><rect x="-34" y="-100" width="68" height="120" rx="34" fill="#3E6FB0"/><path d="M-56,-10 Q-56,60 0,60 Q56,60 56,-10" fill="none" stroke="#D7DCE3" stroke-width="10"/><rect x="-6" y="60" width="12" height="40" fill="#D7DCE3"/><rect x="-40" y="98" width="80" height="12" rx="6" fill="#D7DCE3"/></g><text x="1580" y="560" text-anchor="middle" font-family="${CH}" font-weight="bold" font-size="40" fill="#F4F1E8" opacity="${k3>0.5?1:0}">a voice</text>`;
+  s+=chalk(1270,650,'= somewhere for the hard stuff to go',44,t,RT(10,0.7),1.4,{anchor:'middle',col:'#FFD95A'});
+ } else if(pi==6){
+  s+=chalk(1270,230,'STRAIGHT TALK',60,t,S(11)+0.1,0.9,{anchor:'middle',font:IMP,col:'#FFE9A8'});
+  s+=chalk(1270,340,'Kyle is not a therapist.',52,t,RT(11,0.25),1.1,{anchor:'middle'});
+  s+=chalk(1270,420,'These videos are his story.',52,t,RT(11,0.65),1.1,{anchor:'middle',col:'#BFE3D6'});
+  if(t>=S(12)-0.1){
+   s+=chalk(1270,520,'Weighed down? Talk to a real counselor.',46,t,RT(12,0.15),1.4,{anchor:'middle',col:'#F7B6C8'});
+   const k=pop(t,RT(12,0.72),0.45);
+   if(k>0) s+=`<g transform="translate(1270,620) scale(${k})"><rect x="-372" y="-50" width="744" height="96" rx="48" fill="#1d1d2b" transform="translate(6,6)"/><rect x="-372" y="-50" width="744" height="96" rx="48" fill="#FFC93C"/><text y="18" text-anchor="middle" font-family="${IMP}" font-size="50" fill="#14213D">ASKING FOR HELP = HERO MOVE</text></g>`;
+  }
+ } else if(pi==7){
+  s+=chalk(1270,240,'HOMEWORK',72,t,S(13)+0.1,0.9,{anchor:'middle',font:IMP,col:'#FFE9A8'});
+  s+=chalkLine(1090,270,1450,270,t,S(13)+1.0,0.4,'#FFE9A8');
+  s+=chalk(820,400,'1. Give your problem a name.',56,t,RT(13,0.38),1.2);
+  s+=chalk(820,520,'2. Remember one time you beat it.',56,t,RT(13,0.65),1.4,{col:'#FFD95A'});
+  s+=chalkStar(1730,520,30,t,RT(13,0.9));
+ }
+ return s+`</g>`;
+}
+
+/* ---------- Kindle the dragon ---------- */
+function kindle(t,x,y,sc,talk){
+ const b=Math.sin(t*2.2)*4;
+ let s=`<g transform="translate(${x},${y+b}) scale(${sc})">`+shadow(0,6,120);
+ s+=P('M60,-90 C150,-80 190,-20 170,-10 C150,-20 120,-40 70,-40 Z','#2E8B57','#1B5E3A');
+ s+=P('M-90,-10 L-70,-150 L70,-150 L90,-10 Z','#3FA34D','#1E5E28');
+ s+=`<path d="M-50,-20 L-40,-130 L40,-130 L50,-20 Z" fill="#F6D365"/>`;
+ for(let i=0;i<4;i++) s+=`<path d="M-40,${-40-i*24} L40,${-40-i*24}" stroke="#E0B84A" stroke-width="4"/>`;
+ // wings
+ const fl=Math.sin(t*5)*10;
+ s+=P(`M-70,-130 L${-170},${-210-fl} L-150,-150 L${-190},${-160-fl} L-90,-100 Z`,'#E76F51','#9C3D25',5,5);
+ s+=P(`M70,-130 L${170},${-210-fl} L150,-150 L${190},${-160-fl} L90,-100 Z`,'#E76F51','#9C3D25',5,5);
+ // legs
+ s+=`<rect x="-70" y="-20" width="44" height="26" rx="10" fill="#1E5E28"/><rect x="26" y="-20" width="44" height="26" rx="10" fill="#1E5E28"/>`;
+ // head
+ s+=P('M-70,-150 C-90,-250 90,-250 70,-150 Z','#3FA34D','#1E5E28');
+ s+=`<path d="M-50,-232 L-66,-290 L-24,-246 Z" fill="#F6D365"/><path d="M50,-232 L66,-290 L24,-246 Z" fill="#F6D365"/>`;
+ s+=`<ellipse cx="0" cy="-160" rx="54" ry="30" fill="#6CC17A"/><circle cx="-16" cy="-166" r="5" fill="#1E5E28"/><circle cx="16" cy="-166" r="5" fill="#1E5E28"/>`;
+ s+=`<circle cx="-30" cy="-205" r="13" fill="#fff"/><circle cx="30" cy="-205" r="13" fill="#fff"/><circle cx="-27" cy="-203" r="7" fill="#14213D"/><circle cx="33" cy="-203" r="7" fill="#14213D"/><path d="M-48,-226 L-14,-218 M14,-218 L48,-226" stroke="#14213D" stroke-width="6" stroke-linecap="round"/>`;
+ // smoke puffs (doubt talk)
+ for(let i=0;i<3;i++){const p=((t*0.5)+i/3)%1; s+=`<circle cx="${60+p*70}" cy="${-190-p*90}" r="${10+p*22}" fill="#B8BCC6" opacity="${(1-p)*0.6}"/>`;}
+ return s+`</g>`;
+}
+function tag(x,y,txt,col,k,rot=-4){ if(k<=0)return ''; const w=txt.length*30+60;
+ return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${k})"><line x1="0" y1="-60" x2="0" y2="-26" stroke="#555" stroke-width="3"/><rect x="${-w/2+6}" y="-26" width="${w}" height="68" rx="10" fill="rgba(0,0,0,.35)" transform="translate(6,6)"/><rect x="${-w/2}" y="-26" width="${w}" height="68" rx="10" fill="${col}" stroke="#1d1d2b" stroke-width="4"/><text y="22" text-anchor="middle" font-family="${IMP}" font-size="44" fill="#1d1d2b">${txt}</text></g>`;}
+function cast(t){
+ let s=''; const a=RT(5,0.0)+0.2, out=S(7)+0.1;
+ if(t>a-0.1&&t<out+1){
+  const up=ease((t-a)/0.6)*(1-ease((t-out)/0.6));
+  s+=kindle(t,1220,840+320*(1-up),1.15,0);
+  s+=tag(1170,840-430+320*(1-up),'DOUBT = KINDLE','#9FE0A8',pop(t,a+0.5),-3);
+  const b0=RT(5,0.42), bu=ease((t-b0)/0.6)*(1-ease((t-out)/0.6));
+  if(bu>0){ s+=`<g transform="translate(1620,${880-170*1.15+300*(1-bu)}) scale(1.15)">`+bullHead(t,{t0:b0+0.6})+`</g>`;
+   s+=tag(1690,880-470+300*(1-bu),'FEAR = THE BULL','#F7C59F',pop(t,b0+0.6),4);}
+ }
+ return s;
+}
+function mhTag(t){ const a=RT(5,0.74); const k=pop(t,a)*(1-ease((t-E(5)-0.4)/0.4)); if(k<=0)return '';
+ const x=walkState(t).x; return tag(x,180,'KYLE = ME!','#FFC93C',k,-5);}
+function sfxText(t){let s=''; const a=RT(5,0.42)+2.0; if(t>a&&t<a+0.9){const k=(t-a)/0.9; s+=`<text x="1760" y="${560-40*k}" font-family="${IMP}" font-size="60" fill="#FFC93C" stroke="#1d1d2b" stroke-width="4" opacity="${1-k}">tap.</text>`;} return s;}
+
+/* ---------- mice sign (straight talk) ---------- */
+function miceSign(t){
+ const a=RT(11,0.05), d=E(11)-a-0.4; const up=win(t,a,d,0.4); if(up<=0) return '';
+ const y=1180-300*up;
+ return `<g transform="translate(380,${y})"><line x1="-150" y1="-40" x2="-150" y2="60" stroke="#8B5E34" stroke-width="10"/><line x1="150" y1="-40" x2="150" y2="60" stroke="#8B5E34" stroke-width="10"/><rect x="-272" y="-182" width="560" height="150" rx="14" fill="#333"/><rect x="-280" y="-190" width="560" height="150" rx="14" fill="#fff" stroke="#333" stroke-width="6"/><text y="-132" text-anchor="middle" font-family="${IMP}" font-size="38" fill="#3E6FB0" letter-spacing="3">TRANSLATION:</text><text y="-70" text-anchor="middle" font-family="${IMP}" font-size="50" fill="#E63946">HIS STORY. NOT THERAPY.</text>`+mouse(-150,110,0.85)+mouse(150,110,0.85)+`</g>`;
+}
+
+/* ---------- title + end ---------- */
+function titleCard(t){
+ const e=ev('title'); const a=1-ease((t-e.t1+0.5)/0.5); if(a<=0)return '';
+ const z=1+0.04*(t/e.t1);
+ let s=`<g opacity="${a}"><rect width="1920" height="1080" fill="#2F4A3A"/>`;
+ for(let i=0;i<14;i++) s+=`<circle cx="${(i*163)%1920}" cy="${(i*271)%1080}" r="${30+(i%4)*14}" fill="${['#FFC93C','#F28CB1','#BFE3D6','#E63946'][i%4]}" opacity=".18"/>`;
+ s+=`<g transform="translate(960,470) scale(${z})"><rect x="-720" y="-250" width="1440" height="440" rx="40" fill="#FFFDF6" stroke="#1d1d2b" stroke-width="10"/>`;
+ s+=`<text y="-150" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="44" fill="#E07A2E" letter-spacing="4">PAPER HERO CLUB PRESENTS</text>`;
+ s+=`<text y="0" text-anchor="middle" font-family="${IMP}" font-size="112" fill="#3E6FB0">WHAT IS NARRATIVE THERAPY?</text>`;
+ s+=`<text y="100" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="40" fill="#1d1d2b" letter-spacing="6">MUSCLE HERO AT THE CHALKBOARD</text></g>`;
+ s+=foxy(220,960,1,0)+`</g>`;
+ return s;
+}
+function endCard(t){
+ const e=ev('end'); const a=ease((t-e.t0)/0.6); if(a<=0)return '';
+ let s=`<g opacity="${a}"><rect width="1920" height="1080" fill="#14213D"/>`;
+ s+=`<text x="150" y="170" font-family="${IMP}" font-size="84" fill="#FFC93C">NARRATIVE THERAPY IN 3 STEPS</text>`;
+ const rows=[['1  NAME IT','#E63946'],['2  FIND HERO MOMENTS','#3E6FB0'],['3  REWRITE THE STORY','#2A9D8F']];
+ rows.forEach((r,i)=>{const p=ease((t-e.t0-0.4-i*0.35)/0.4); s+=`<g opacity="${p}" transform="translate(${150+(1-p)*-60},${240+i*130})"><rect width="${r[0].length*40+110}" height="100" rx="50" fill="${r[1]}"/><text x="55" y="70" font-family="${IMP}" font-size="62" fill="#fff">${r[0]}</text></g>`;});
+ s+=`<text x="150" y="700" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="40" fill="#fff">The person is not the problem.</text><text x="150" y="756" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="40" fill="#FFC93C">The problem is the problem.</text>`;
+ s+=`<text x="150" y="870" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" fill="#BFE3D6">More Muscle Hero: @PaperHeroClubkp</text>`;
+ s+=`<text x="150" y="980" font-family="${IMP}" font-size="70" fill="#fff">DO IT THE MUSCLE HERO WAY!</text>`;
+ s+=`<rect x="1420" y="520" width="400" height="460" rx="24" fill="#fff"/><text x="1620" y="568" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="30" fill="#14213D">SUPPORT THE CREW</text><image href="${QR}" x="1470" y="580" width="300" height="300"/><text x="1620" y="920" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="30" fill="#3D95CE">Venmo @Kyle-keech-3</text><text x="1620" y="960" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="26" fill="#555">Scan to tip</text>`;
+ s+=`<g transform="translate(1590,250) scale(.55)">`+mhEndHead()+`</g>`;
+ return s+`</g>`;
+}
+
+/* ---------- camera ---------- */
+function focusAt(t){
+ const W=[960,540,1], B=[1250,420,1.18], PH=[1180,450,1.22], C=[1300,560,1.08];
+ const shots=[[0,W],[RT(3,0.3),B],[E(3)+1.0,W],[RT(5,0.0),C],[S(7)+0.5,W],[S(8)+0.4,PH],[E(8)+0.4,W],[RT(12,0.7),B],[E(12),W],[S(13)+0.3,B],[S(14)-0.2,W]];
+ let prev=W,tgt=W,t0=0;
+ for(const [s0,fc] of shots){ if(s0<=t){prev=tgt;tgt=fc;t0=s0;} }
+ const k=ease((t-t0)/1.1);
+ return [lerp(prev[0],tgt[0],k),lerp(prev[1],tgt[1],k),lerp(prev[2],tgt[2],k)];
+}
+function cur(t){let r=null;for(const e of EV){if(e.k=='mh'&&t>=e.t0&&t<e.t1)r=e;}return r;}
+
+function render(t){
+ const c=focusAt(t);
+ let s=`<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0"/></filter></defs>`;
+ s+=`<g transform="translate(960,540) scale(${c[2]}) translate(${-c[0]},${-c[1]})">`+room(t)+board(t)+cast(t)+mh(t)+mhTag(t)+sfxText(t)+`</g>`;
+ s+=`<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient><rect width="1920" height="1080" fill="url(#vig)"/><rect width="1920" height="1080" filter="url(#grain)"/>`;
+ s+=miceSign(t)+titleCard(t)+endCard(t);
+ document.getElementById('v').innerHTML=s;
+}
+window.DUR=TL.dur;
+</script></body></html>
