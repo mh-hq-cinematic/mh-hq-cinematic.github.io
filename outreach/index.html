@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Hero Outreach Kit: pick a mission, add up to 5 people, and send warm, honest messages one hero at a time from your own email or phone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hero Outreach Kit · Muscle Hero HQ">
+<meta property="og:description" content="Reaching out is the hardest rep. This kit breaks it into small steps.">
+<meta property="og:url" content="https://mh-hq-cinematic.github.io/outreach/">
+<title>Hero Outreach Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF8E7,#141A2B);--dot:light-dark(#F2C9A0,#26304A);--ink:light-dark(#111,#F5EEDC);--panel:light-dark(#fff,#1F2740);--red:#C0392B;--blue:#2F6FD0;--burst:#F3C64A;--green:#2E7D32;--shadow:light-dark(#111,#000)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:18px 18px;color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.bang{font-family:'Bangers',Impact,sans-serif;letter-spacing:.04em;font-weight:400}
+header{background:#111;color:#FFF8E7;padding:14px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(30px,4vw,44px);line-height:1}
+header h1 span{color:var(--burst)}
+header a.home{color:#E9C98F;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--red);color:#FFF8E7;border:4px solid #111;text-decoration:none;font-family:'Bangers',Impact,sans-serif;font-size:23px;letter-spacing:.05em;transform:rotate(-2deg);transition:transform .15s;cursor:pointer}
+.btn:hover,.btn:focus-visible{transform:rotate(0) scale(1.04)}
+.btn.green{background:var(--green)}.btn.blue{background:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+main{max-width:1120px;margin:0 auto;padding:0 max(4vw,14px) 30px}
+.tag{margin:24px 0 0;font-size:clamp(28px,3.6vw,42px);line-height:1.05;color:var(--red);text-wrap:balance}
+.box{background:var(--panel);border:5px solid #111;box-shadow:8px 8px 0 var(--shadow);padding:18px;margin:22px 0}
+.feature{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:center}
+.feature video{width:100%;aspect-ratio:16/9;background:#111;border:3px solid #111;display:block}
+h2{margin:0 0 8px;font-size:clamp(30px,3.2vw,42px);line-height:1}
+.feature p{margin:0 0 10px}
+.gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.gear .box{margin:0;display:flex;flex-direction:column;gap:8px}
+.gear h3{margin:0;font-size:34px;line-height:1}
+.gear .kicker{font-weight:800;color:var(--red);margin:0}
+.gear p{margin:0}
+.gear .btn{align-self:flex-start;margin-top:6px}
+.icon{width:86px;height:86px;flex:none}
+.gear-top{display:flex;gap:14px;align-items:center}
+.roster{background:var(--burst);color:#111}
+.roster h2{color:#111}
+form{display:grid;gap:12px;max-width:640px}
+label{font-weight:800}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:10px 12px;border:3px solid #111;background:#fffdf6;color:#111}
+fieldset{border:3px solid #111;padding:10px 14px;background:#fffdf6;color:#111}
+legend{font-weight:800;padding:0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:700;padding:4px 0}
+.check input{width:22px;height:22px;margin-top:3px;flex:none}
+.small{font-size:14px}
+.grade{display:inline-block;color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border:2px solid #111;margin:0 4px 4px 0}
+.honey{position:absolute;left:-5000px}
+.disclose{font-size:15px;border-style:dashed}
+.disclose h2{font-size:28px}
+footer{background:#111;color:#FFF8E7;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+footer p{margin:0;font-size:15px}
+footer .bang{font-size:28px;color:var(--burst)}
+@media(max-width:760px){.feature{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style><style>
+.steps{counter-reset:s}
+.step h2{display:flex;gap:12px;align-items:center}
+.step h2::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#FFF8E7;border:3px solid #111;font-size:28px;flex:none}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.mission{position:relative}
+.mission input{position:absolute;opacity:0}
+.mission label{display:block;height:100%;padding:12px;border:4px solid #111;background:#fffdf6;color:#111;cursor:pointer;box-shadow:4px 4px 0 #111}
+.mission label b{display:block;font-family:'Bangers',Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.04em;color:var(--red)}
+.mission label span{font-weight:600;font-size:15px}
+.mission input:checked+label{background:var(--burst);transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
+.mission input:focus-visible+label{outline:4px solid var(--blue);outline-offset:3px}
+.people{display:grid;gap:10px}
+.person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+@media(max-width:560px){.person{grid-template-columns:1fr}}
+input[type=tel]{width:100%;font:inherit;padding:10px 12px;border:3px solid #111;background:#fffdf6;color:#111}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.chips span{border:2px solid #111;background:#fffdf6;color:#111;padding:3px 10px;font-weight:700;font-size:14px}
+.locked{border:3px dashed #111;background:#FFF1C9;color:#111;padding:10px 12px;font-size:15px}
+.sendlist{display:grid;gap:12px}
+.send{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:4px solid #111;background:#fffdf6;color:#111;padding:10px 12px}
+.send.done{background:#DFF3E0}
+.send .who{font-weight:800;font-size:19px}
+.send .acts{display:flex;flex-wrap:wrap;gap:8px}
+.send button,.send a{font-family:'Bangers',Impact,sans-serif;font-size:20px;letter-spacing:.05em;min-height:44px;padding:0 14px;border:3px solid #111;background:var(--blue);color:#FFF8E7;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.send .txt{background:var(--green)}
+.send .cp{background:#555}
+.send .mk{background:var(--red)}
+.meter{height:30px;border:4px solid #111;background:#fffdf6;position:relative;margin:10px 0}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--green);transition:width .4s}
+.cheer{font-family:'Bangers',Impact,sans-serif;font-size:30px;color:var(--red);min-height:38px;margin:0}
+.preview{white-space:pre-wrap;border:3px solid #111;background:#fffdf6;color:#111;padding:12px;font-size:15px}
+.err{color:var(--red);font-weight:800}
+</style>
+</head>
+<body>
+<header>
+<h1 class="bang">Hero <span>Outreach Kit</span></h1>
+<a class="home" href="../">← Back to Muscle Hero HQ</a>
+</header>
+<main class="steps">
+<p class="tag bang">Reaching out is the hardest rep. Let's do it one hero at a time.</p>
+<p>Pick a mission, add up to 5 people, and send each message from <b>your own</b> email or phone. Nothing you type is saved or sent anywhere by this page. It stays on your device.</p>
+
+<section class="box step" aria-labelledby="s1"><h2 class="bang" id="s1">Pick your mission</h2>
+<div class="missions" role="radiogroup" aria-labelledby="s1">
+<div class="mission"><input type="radio" name="m" id="m-imable" value="imable" checked><label for="m-imable"><b>IM ABLE fundraiser</b><span>Raise money for adaptive athletes</span></label></div>
+<div class="mission"><input type="radio" name="m" id="m-rep" value="rep"><label for="m-rep"><b>Sponsor a rep</b><span>Ask friends to back your challenge</span></label></div>
+<div class="mission"><input type="radio" name="m" id="m-livegood" value="livegood"><label for="m-livegood"><b>Share LiveGood</b><span>The creatine + HMB you use</span></label></div>
+<div class="mission"><input type="radio" name="m" id="m-lifewave" value="lifewave"><label for="m-lifewave"><b>Share LifeWave</b><span>The X39 patches you use</span></label></div>
+<div class="mission"><input type="radio" name="m" id="m-hi" value="hi"><label for="m-hi"><b>Just say hi</b><span>No pitch. Thinking of you.</span></label></div>
+</div>
+</section>
+
+<section class="box step" aria-labelledby="s2"><h2 class="bang" id="s2">Add up to 5 people</h2>
+<p>A name plus an email <i>or</i> a phone number for each. Stuck? Think about these:</p>
+<div class="chips" aria-label="People you might know"><span>Family</span><span>College friends</span><span>Gym or team</span><span>Church</span><span>Coworkers</span><span>Neighbors</span><span>Old coaches</span></div>
+<div class="people" id="people" style="margin-top:14px"></div>
+</section>
+
+<section class="box step" aria-labelledby="s3"><h2 class="bang" id="s3">Write it in your words</h2>
+<form onsubmit="return false">
+<label for="me">Your first name</label><input type="text" id="me" autocomplete="given-name" placeholder="Kyle">
+<label for="link">Your link <span class="small" id="linkhint">(your fundraiser page)</span></label><input type="text" id="link" inputmode="url" placeholder="https://">
+<label for="subj">Email subject</label><input type="text" id="subj">
+<label for="msg">Message <span class="small">({name} becomes each person's name)</span></label><textarea id="msg" rows="8"></textarea>
+<div class="locked" id="disc" hidden></div>
+</form>
+<p class="small">Keep it honest: no promises about health or money. Real stories beat hype.</p>
+</section>
+
+<section class="box step" aria-labelledby="s4"><h2 class="bang" id="s4">Send, one hero at a time</h2>
+<p>Tap <b>Email</b> or <b>Text</b>. Your own app opens with everything filled in. You just hit send, then come back and mark it done.</p>
+<div class="meter" aria-hidden="true"><i id="bar" style="width:0"></i></div>
+<p class="cheer" id="cheer" role="status" aria-live="polite"></p>
+<div class="sendlist" id="sendlist"></div>
+</section>
+</main>
+<footer>
+<span class="bang">Do it the Muscle Hero way!</span>
+<p>Tips keep the paper flowing: <a href="https://venmo.com/u/Kyle-keech-3">Venmo @Kyle-keech-3</a></p>
+<p><a href="../">Muscle Hero HQ</a></p>
+</footer>
+<script>
+const T={
+ imable:{s:"Quick favor for a good cause",hint:"(your fundraiser page)",m:"Hi {name}!\n\nI'm raising money for IM ABLE, a foundation that helps people with disabilities get active and stay active. Every bit helps, even $5.\n\nHere's my page: {link}\n\nThanks for being in my corner!\n{me}",d:""},
+ rep:{s:"Will you sponsor a rep?",hint:"(your challenge page)",m:"Hi {name}!\n\nI'm doing a rep challenge for a cause I care about. Would you sponsor a rep? Any amount counts.\n\nDetails: {link}\n\nEven a \"go get 'em\" text back helps!\n{me}",d:""},
+ livegood:{s:"Something I've been using",hint:"(your LiveGood member link)",m:"Hi {name}!\n\nI've been taking LiveGood's creatine as part of my training, and I joined as a member. I thought of you because ____.\n\nNo pressure at all. If you're curious, here's my link: {link}\n\n{me}",d:"Full disclosure: I'm a LiveGood member and may earn if you buy or join through my link. This is my experience, not a promise of results or medical advice."},
+ lifewave:{s:"Something I've been trying",hint:"(your LifeWave member link)",m:"Hi {name}!\n\nI've been wearing LifeWave X39 patches as part of my routine, and I joined as a member. I thought of you because ____.\n\nNo pressure at all. If you're curious, here's my link: {link}\n\n{me}",d:"Full disclosure: I'm a LifeWave member and may earn if you buy or join through my link. This is my experience, not a promise of results or medical advice."},
+ hi:{s:"Thinking of you",hint:"(optional)",m:"Hi {name}!\n\nJust thinking of you and wanted to say hi. No reason, no pitch. How are you doing?\n\n{me}",d:""}
+};
+const $=id=>document.getElementById(id);
+const P=[]; const done=new Set();
+const pp=$('people');
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='person';
+ d.innerHTML=`<div><label for="n${i}">Name ${i+1}</label><input type="text" id="n${i}" autocomplete="off"></div><div><label for="c${i}">Email or phone</label><input type="text" id="c${i}" autocomplete="off" inputmode="email"></div>`;pp.appendChild(d);}
+function mission(){return document.querySelector('input[name=m]:checked').value;}
+function load(){const t=T[mission()];$('subj').value=t.s;$('msg').value=t.m;$('linkhint').textContent=t.hint;const dc=$('disc');if(t.d){dc.hidden=false;dc.textContent=t.d+' (This line is added to every message automatically.)';}else dc.hidden=true;render();}
+document.querySelectorAll('input[name=m]').forEach(r=>r.addEventListener('change',()=>{done.clear();load();}));
+function body(name){const t=T[mission()];let b=$('msg').value.split('{name}').join(name).split('{me}').join($('me').value.trim()||'').split('{link}').join($('link').value.trim()||'');if(t.d)b+='\n\n'+t.d;return b;}
+const isPhone=v=>/^[+()\-\s\d]{7,}$/.test(v)&&!v.includes('@');
+const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function render(){
+ const L=$('sendlist');L.innerHTML='';let n=0;
+ for(let i=0;i<5;i++){const name=$('n'+i).value.trim(),c=$('c'+i).value.trim();if(!name&&!c)continue;n++;
+  const row=document.createElement('div');row.className='send'+(done.has(i)?' done':'');
+  const who=document.createElement('div');who.className='who';who.textContent=(done.has(i)?'✓ ':'')+(name||'(no name)');
+  const acts=document.createElement('div');acts.className='acts';
+  const b=body(name||'friend');
+  if(isEmail(c)){const a=document.createElement('a');a.href='mailto:'+encodeURIComponent(c)+'?subject='+encodeURIComponent($('subj').value)+'&body='+encodeURIComponent(b);a.textContent='Email';acts.appendChild(a);}
+  else if(isPhone(c)){const a=document.createElement('a');a.className='txt';a.href='sms:'+c.replace(/[^+\d]/g,'')+(ios?'&':'?')+'body='+encodeURIComponent(b);a.textContent='Text';acts.appendChild(a);}
+  else if(c){const e=document.createElement('span');e.className='err';e.textContent='Check the email or phone';acts.appendChild(e);}
+  const cp=document.createElement('button');cp.type='button';cp.className='cp';cp.textContent='Copy';cp.onclick=()=>{try{navigator.clipboard.writeText(b).then(()=>{cp.textContent='Copied!';},()=>{cp.textContent='Copy failed';});}catch(e){cp.textContent='Copy failed';}};acts.appendChild(cp);
+  const mk=document.createElement('button');mk.type='button';mk.className='mk';mk.textContent=done.has(i)?'Undo':'Mark sent';mk.onclick=()=>{done.has(i)?done.delete(i):done.add(i);render();cheer();};acts.appendChild(mk);
+  row.append(who,acts);L.appendChild(row);}
+ if(!n){L.innerHTML='<p>Add a name and an email or phone in step 2, and your send list shows up here.</p>';}
+ const tot=Math.max(n,1);$('bar').style.width=(100*Math.min(done.size,n)/tot)+'%';
+}
+const CHEERS=['One rep down!','The Text Ghost just got smaller!','Look at you go!','Four heroes reached!','FIVE! Mission complete. Do it the Muscle Hero way!'];
+function cheer(){const k=done.size;$('cheer').textContent=k?CHEERS[Math.min(k,5)-1]:'';}
+['me','link','subj','msg'].forEach(id=>$(id).addEventListener('input',render));
+for(let i=0;i<5;i++){$('n'+i).addEventListener('input',render);$('c'+i).addEventListener('input',render);}
+load();
+</script>
+</body>
+</html>
