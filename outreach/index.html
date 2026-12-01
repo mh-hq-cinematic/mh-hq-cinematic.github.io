@@ -86,6 +86,7 @@ input[type=tel]{width:100%;font:inherit;padding:10px 12px;border:3px solid #111;
 .send button,.send a{font-family:'Bangers',Impact,sans-serif;font-size:20px;letter-spacing:.05em;min-height:44px;padding:0 14px;border:3px solid #111;background:var(--blue);color:#FFF8E7;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 .send .txt{background:var(--green)}
 .send .cp{background:#555}
+.send .sh{background:#1877f2}
 .send .mk{background:var(--red)}
 .meter{height:30px;border:4px solid #111;background:#fffdf6;position:relative;margin:10px 0}
 .meter i{position:absolute;inset:0 auto 0 0;background:var(--green);transition:width .4s}
@@ -118,7 +119,7 @@ input[type=tel]{width:100%;font:inherit;padding:10px 12px;border:3px solid #111;
 </section>
 
 <section class="box step" aria-labelledby="s2"><h2 class="bang" id="s2">Add up to 5 people</h2>
-<p>A name plus an email <i>or</i> a phone number for each. Stuck? Think about these:</p>
+<p>A name plus an email <i>or</i> a phone number for each. Only know them on Facebook? Just add the name, then use the <b>Share</b> button in step 4 to send it in Messenger. Stuck? Think about these:</p>
 <div class="chips" aria-label="People you might know"><span>Family</span><span>College friends</span><span>Gym or team</span><span>Church</span><span>Coworkers</span><span>Neighbors</span><span>Old coaches</span></div>
 <div class="import" style="margin-top:14px">
 <p style="margin:0 0 8px"><b>Faster: bring in your contacts.</b> They're read right here on your device and never uploaded or saved.</p>
@@ -191,10 +192,11 @@ function render(){
   if(isEmail(c)){const a=document.createElement('a');a.href='mailto:'+encodeURIComponent(c)+'?subject='+encodeURIComponent($('subj').value)+'&body='+encodeURIComponent(b);a.textContent='Email';acts.appendChild(a);}
   else if(isPhone(c)){const a=document.createElement('a');a.className='txt';a.href='sms:'+c.replace(/[^+\d]/g,'')+(ios?'&':'?')+'body='+encodeURIComponent(b);a.textContent='Text';acts.appendChild(a);}
   else if(c){const e=document.createElement('span');e.className='err';e.textContent='Check the email or phone';acts.appendChild(e);}
+  const sh=document.createElement('button');sh.type='button';sh.className='sh';sh.textContent='Share (Messenger, Facebook…)';sh.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(b);ok=true;}catch(e){}if(navigator.share){try{await navigator.share({text:b});return;}catch(e){if(e&&e.name==='AbortError')return;}}sh.textContent=ok?'Copied! Paste it in Messenger':'Use Copy, then paste in Messenger';};acts.appendChild(sh);
   const cp=document.createElement('button');cp.type='button';cp.className='cp';cp.textContent='Copy';cp.onclick=()=>{try{navigator.clipboard.writeText(b).then(()=>{cp.textContent='Copied!';},()=>{cp.textContent='Copy failed';});}catch(e){cp.textContent='Copy failed';}};acts.appendChild(cp);
   const mk=document.createElement('button');mk.type='button';mk.className='mk';mk.textContent=done.has(i)?'Undo':'Mark sent';mk.onclick=()=>{done.has(i)?done.delete(i):done.add(i);render();cheer();};acts.appendChild(mk);
   row.append(who,acts);L.appendChild(row);}
- if(!n){L.innerHTML='<p>Add a name and an email or phone in step 2, and your send list shows up here.</p>';}
+ if(!n){L.innerHTML='<p>Add a name (plus an email or phone, if you have one) in step 2, and your send list shows up here.</p>';}
  const tot=Math.max(n,1);$('bar').style.width=(100*Math.min(done.size,n)/tot)+'%';
 }
 const CHEERS=['One rep down!','The Text Ghost just got smaller!','Look at you go!','Four heroes reached!','FIVE! Mission complete. Do it the Muscle Hero way!'];
