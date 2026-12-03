@@ -80,6 +80,18 @@ footer .bang{font-size:28px;color:var(--burst)}
  .wide ul{grid-template-columns:1fr}
 }
 @media(max-width:420px){.hub h2{font-size:40px}}
+.shelf{max-width:1180px;margin:18px auto 0;padding:0 max(4vw,14px)}
+.shelf h2{margin:0 0 8px;font-size:clamp(26px,3vw,36px);line-height:1}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;-webkit-overflow-scrolling:touch}
+.track a{flex:0 0 auto;width:128px;scroll-snap-align:start;text-decoration:none;color:inherit;text-align:center;font-weight:800;font-size:14px;line-height:1.2}
+.track img{width:128px;height:192px;object-fit:cover;border:3px solid #111;box-shadow:5px 5px 0 #111;display:block;margin-bottom:8px;transition:transform .15s}
+.track a:hover img,.track a:focus-visible img{transform:rotate(-2deg) scale(1.04)}
+.track .soon img{filter:grayscale(.6);opacity:.8}
+.shops{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:3px solid #111;background:#FFF8E7;color:#111;text-decoration:none;font-weight:800;font-size:15px;box-shadow:3px 3px 0 #111}
+.chip small{font-size:11px;font-weight:800;background:#F3C64A;border:2px solid #111;padding:0 5px;text-transform:uppercase;letter-spacing:.04em}
+.chip.allies{background:#2E7D32;color:#fff}
+.chip:hover,.chip:focus-visible{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.btn,.panel{transition:none}}
 </style>
 </head>
@@ -93,6 +105,20 @@ footer .bang{font-size:28px;color:var(--burst)}
 </header>
 
 <p class="tag bang">Hard stories. Paper heroes. Real comebacks.</p>
+
+<section class="shelf" aria-labelledby="shelf-h">
+<h2 class="bang" id="shelf-h">The Bookshelf <span style="font-size:.6em;opacity:.7">swipe →</span></h2>
+<div class="track"><a href="paper-heroes/"><img src="books/paper-heroes.jpg" alt="Paper Heroes cover" loading="lazy">Paper Heroes</a><a href="https://claude.ai/artifact/J5FA5tr8KZqYcL43QVfqTH" target="_blank" rel="noopener"><img src="books/finding-peace.jpg" alt="Finding Peace cover" loading="lazy">Finding Peace</a><a href="https://claude.ai/artifact/NMVmwUKdu9bepS2p8JUKvm" target="_blank" rel="noopener"><img src="books/slow-your-roll.jpg" alt="Slow Your Roll cover" loading="lazy">Slow Your Roll</a><a href="https://claude.ai/artifact/PioYgPVTZCSABK4Ap9prTA" target="_blank" rel="noopener"><img src="books/listen-bull.jpg" alt="Lb, Listen Bull cover" loading="lazy">Lb, Listen Bull</a><a href="https://claude.ai/artifact/Mx11VpxkxGNifU3E9XQt8C" target="_blank" rel="noopener"><img src="books/pitch-room.jpg" alt="The Pitch Room cover" loading="lazy">The Pitch Room</a><a href="https://claude.ai/artifact/EaXEYmDTGAgFrxbSYtvdN6" target="_blank" rel="noopener"><img src="books/simpler-lines.jpg" alt="Simpler Lines cover" loading="lazy">Simpler Lines</a><a class="soon" aria-disabled="true"><img src="books/tmpc.jpg" alt="TMPC · coming soon cover" loading="lazy">TMPC · coming soon</a></div>
+<h2 class="bang" style="margin-top:6px">Shops &amp; Allies</h2>
+<div class="shops">
+<a class="chip" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">🛍️ Paper Hero Shop</a>
+<a class="chip" href="https://paperheroclub-shop.fourthwall.com/collections/rens-corner" target="_blank" rel="noopener">🌸 Ren's Corner</a>
+<a class="chip" href="https://paperheroclub-shop.fourthwall.com/products/paper-hero-cutout-pack-vol-1" target="_blank" rel="noopener">✂️ Cutout Pack</a>
+<a class="chip" href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener">💪 LiveGood <small>member link</small></a>
+<a class="chip" href="https://www.lifewave.com/2380234" target="_blank" rel="noopener">⚡ LifeWave <small>member link</small></a>
+<a class="chip allies" href="allies/">🤝 Hero Allies</a>
+</div>
+</section>
 
 <section class="feature" aria-label="Meet Kyle video">
 <video id="meetKyle" controls playsinline preload="metadata" poster="meet-kyle-poster.jpg" src="meet-kyle.mp4"></video>
