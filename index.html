@@ -93,6 +93,11 @@ footer .bang{font-size:28px;color:var(--burst)}
 .chip.allies{background:#2E7D32;color:#fff}
 .chip:hover,.chip:focus-visible{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.btn,.panel{transition:none}}
+.fuel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.fuel a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:4px solid #111;box-shadow:6px 6px 0 #111;transition:transform .15s}
+.fuel a:hover,.fuel a:focus-visible{transform:rotate(-1deg) scale(1.02)}
+.fuel img{display:block;width:100%;height:auto;border-bottom:4px solid #111}
+.fuel span{display:block;padding:8px 12px;font-family:'Bangers',Impact,sans-serif;font-size:22px;letter-spacing:.05em}
 /* top ticker: scrolling announcement bar */
 .ticker{display:block;background:var(--burst);color:#111;border-bottom:4px solid #111;overflow:hidden;white-space:nowrap;text-decoration:none}
 .ticker-run{display:inline-flex;animation:tick 28s linear infinite}
@@ -128,7 +133,15 @@ footer .bang{font-size:28px;color:var(--burst)}
 <a class="chip" href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener">💪 LiveGood <small>member link</small></a>
 <a class="chip" href="https://www.lifewave.com/2380234" target="_blank" rel="noopener">⚡ LifeWave <small>member link</small></a>
 <a class="chip allies" href="allies/">🤝 Hero Allies</a>
+<a class="chip" href="https://paperheroclub-shop.fourthwall.com/collections/ddophc" target="_blank" rel="noopener">📰 DDoPHC Gear</a>
 </div>
+<h2 class="bang" id="hero-fuel" style="margin-top:18px">Hero Fuel</h2>
+<p style="margin:0 0 10px;max-width:760px">What's in my training routine. Tap a card to see it.</p>
+<div class="fuel">
+<a href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener"><img src="herofuel/livegood-creatine.jpg" alt="Hero Fuel card: Muscle Hero with a cheering creatine tub sidekick. Kyle is a LiveGood member." loading="lazy" width="1200" height="900"><span>LiveGood Creatine + HMB →</span></a>
+<a href="https://www.lifewave.com/2380234/store/product/39000.022.009" target="_blank" rel="noopener"><img src="herofuel/lifewave-patch.jpg" alt="Hero Fuel card: Muscle Hero with a smiling white patch sidekick. Kyle is a LifeWave member." loading="lazy" width="1200" height="900"><span>LifeWave X39 Patches →</span></a>
+</div>
+<p class="note" style="margin:10px 0 0;max-width:760px">I'm a member of both LiveGood and LifeWave. I haven't earned a dime yet. If you join through me, that could change. This is my own experience only, not medical advice. Talk with your care team about what fits you.</p>
 </section>
 
 <section class="feature" aria-label="Meet Kyle video">
