@@ -4,8 +4,10 @@
 <meta name="description" content="DDoPHC: a satirical daily comic. Kit, a Spartan competitor built like a cartoon He-Man, would rather lift 400 lbs than ask for help. The Pen-Holders say no. Who holds the pen?">
 <meta property="og:title" content="DDoPHC · Who Holds the Pen?">
 <meta property="og:description" content="A satirical daily comic about asking for help, accommodations and approvals, starring Kit vs the Pen-Holders.">
-<meta property="og:image" content="https://mh-hq-cinematic.github.io/ddophc/preview.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://mh-hq-cinematic.github.io/ddophc/preview2.jpg">
+<meta property="og:image:width" content="1000"><meta property="og:image:height" content="1240">
+<meta property="og:image:alt" content="DDoPHC Issue #1 cover: Who Holds the Pen?">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mh-hq-cinematic.github.io/ddophc/preview2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800&family=Bowlby+One&family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +21,15 @@ header a{color:#E9C98F;font-weight:800}
 main{max-width:960px;margin:0 auto;padding:0 max(4vw,14px) 40px}
 .cover{margin:24px auto;max-width:620px;border:6px solid #111;box-shadow:10px 10px 0 #111;background:#fff}
 .cover img{width:100%;display:block}
+.cover-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px) minmax(0,1fr);gap:26px;align-items:start;width:min(1320px,100%);margin:0 auto;padding:0 max(2vw,14px)}
+.cover-wrap .cover{margin:24px 0}
+.notes{display:flex;flex-direction:column;gap:26px;padding-top:60px}
+.notes.left{align-items:flex-end}.notes.right{align-items:flex-start;padding-top:110px}
+.sticky{position:relative;width:min(250px,100%);padding:20px 16px 16px;font-family:'Caveat','Patrick Hand',cursive;font-weight:700;font-size:25px;line-height:1.15;color:#1d2a52;background:var(--c,#fff59d);box-shadow:4px 6px 0 rgba(0,0,0,.18);transform:rotate(var(--r,-2deg))}
+.sticky::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08);transform:rotate(-3deg)}
+.sticky .to{display:block;font-size:21px;color:#c0392b;margin-bottom:2px}
+.sticky .sig{display:block;text-align:right;font-size:21px;margin-top:4px}
+@media(max-width:1060px){.cover-wrap{grid-template-columns:1fr;gap:0}.cover-wrap .cover{order:-1;max-width:620px;width:100%;justify-self:center}.notes,.notes.right{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;padding:6px 0 10px;gap:22px}.sticky{width:min(240px,45%);font-size:19px;padding:16px 12px 12px}.sticky .to,.sticky .sig{font-size:17px}}
 .card{background:#fff;border:5px solid #111;box-shadow:8px 8px 0 #111;padding:18px 22px;margin:30px 0}
 .card h1{margin:0 0 6px;font-size:clamp(34px,6vw,56px);line-height:1;color:var(--red)}
 .card h2{margin:0 0 8px;font-size:clamp(30px,5vw,42px);line-height:1.05}
@@ -58,8 +69,20 @@ ol.workout li{margin:6px 0}
 .endwrap{background:#14213D;padding:24px 14px 34px;margin-top:30px}
 </style></head><body>
 <header><span class="bang" style="font-size:30px">DD<span style="color:#F3C64A">o</span>PHC</span><a href="../">← Muscle Hero HQ</a></header>
-<main>
+<div class="cover-wrap">
+<div class="notes left" aria-label="Handwritten notes">
+<div class="sticky" style="--c:#ffe58a;--r:-4deg"><span class="to">Dear Bull,</span>Iron sharpens iron. Still saving you a spot on the bench. Kit calls you a Nancy. Respectfully. 🐂<span class="sig">one hoof tap = got it</span></div>
+<div class="sticky" style="--c:#c8f2d8;--r:3deg"><span class="to">Note to self:</span>Send it BEFORE the burpees.</div>
+<div class="sticky" style="--c:#cfe3ff;--r:-2deg"><span class="to">Note to self:</span>Draft #47 is a draft. #48 is a send. ✉️</div>
+</div>
 <div class="cover"><img src="cover.jpg" alt="DDoPHC Issue #1 cover: Kit, a muscle-bound hero in a green headband with a bandolier of unsent envelopes, lifts a giant pen over his head while two tiny Pen-Holders tumble off it. Headline: Who Holds the Pen?"></div>
+<div class="notes right" aria-label="More handwritten notes">
+<div class="sticky" style="--c:#ffd0e0;--r:3deg"><span class="to">Dear Marigold,</span>Saved you a seat on the cover. Kit calls everybody Nancy. Not you. You're Marigold. 🌼<span class="sig">♡ MH</span></div>
+<div class="sticky" style="--c:#fff59d;--r:-3deg"><span class="to">Note to self:</span>Asking counts as a rep. Count it. 10/10, say the mice.</div>
+<div class="sticky" style="--c:#e6d6ff;--r:2deg"><span class="to">Note to self:</span>God first. Then the pen. ✝️</div>
+</div>
+</div>
+<main>
 
 <section class="card">
 <h1 class="bang">Daily Dose of Paper Hero Club</h1>
