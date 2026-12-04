@@ -98,6 +98,12 @@ footer .bang{font-size:28px;color:var(--burst)}
 .fuel a:hover,.fuel a:focus-visible{transform:rotate(-1deg) scale(1.02)}
 .fuel img{display:block;width:100%;height:auto;border-bottom:4px solid #111}
 .fuel span{display:block;padding:8px 12px;font-family:'Bangers',Impact,sans-serif;font-size:22px;letter-spacing:.05em}
+.realfuel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.realfuel a{text-decoration:none;color:inherit}
+.realfuel figure{margin:0;background:#fff;padding:8px 8px 4px;border:3px solid #111;box-shadow:5px 5px 0 #111;transform:rotate(-1deg)}
+.realfuel a:nth-child(2) figure{transform:rotate(1.2deg)}
+.realfuel figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.realfuel figcaption{font-family:'Caveat',cursive;font-size:22px;font-weight:700;padding:4px 2px;color:#1d2a52}
 /* top ticker: scrolling announcement bar */
 .ticker{display:block;background:var(--burst);color:#111;border-bottom:4px solid #111;overflow:hidden;white-space:nowrap;text-decoration:none}
 .ticker-run{display:inline-flex;animation:tick 28s linear infinite}
@@ -140,6 +146,12 @@ footer .bang{font-size:28px;color:var(--burst)}
 <div class="fuel">
 <a href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener"><img src="herofuel/livegood-creatine.jpg" alt="Hero Fuel card: Muscle Hero with a cheering creatine tub sidekick. Kyle is a LiveGood member." loading="lazy" width="1200" height="900"><span>LiveGood Creatine + HMB →</span></a>
 <a href="https://www.lifewave.com/2380234/store/product/39000.022.009" target="_blank" rel="noopener"><img src="herofuel/lifewave-patch.jpg" alt="Hero Fuel card: Muscle Hero with a smiling white patch sidekick. Kyle is a LifeWave member." loading="lazy" width="1200" height="900"><span>LifeWave X39 Patches →</span></a>
+</div>
+<h3 class="bang" style="margin:16px 0 8px;font-size:26px">The real stuff, on my real desk</h3>
+<div class="realfuel">
+<figure><img src="herofuel/real-desk-both.jpg" alt="Kyle's desk: his iPad showing the Paper Hero Shop, a tub of LiveGood Creatine + HMB and a pack of LifeWave X39 patches" loading="lazy"><figcaption>My desk: the shop on screen, my fuel on the table.</figcaption></figure>
+<a href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener"><figure><img src="herofuel/real-livegood-creatine.jpg" alt="Kyle holding a tub of LiveGood Creatine + HMB" loading="lazy"><figcaption>My daily scoop · LiveGood →</figcaption></figure></a>
+<a href="https://www.lifewave.com/2380234/store/product/39000.022.009" target="_blank" rel="noopener"><figure><img src="herofuel/real-lifewave-x39.jpg" alt="Kyle holding a pack of LifeWave X39 patches" loading="lazy"><figcaption>My patches · LifeWave →</figcaption></figure></a>
 </div>
 <p class="note" style="margin:10px 0 0;max-width:760px">I'm a member of both LiveGood and LifeWave. I haven't earned a dime yet. If you join through me, that could change. This is my own experience only, not medical advice. Talk with your care team about what fits you.</p>
 </section>
