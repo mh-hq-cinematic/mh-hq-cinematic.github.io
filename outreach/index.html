@@ -127,8 +127,9 @@ input[type=tel]{width:100%;font:inherit;padding:10px 12px;border:3px solid #111;
 <button type="button" class="ibtn" id="pick" hidden>Pick from my phone</button>
 <label class="ibtn" for="cfile">Open a contacts file (.vcf or .csv)</label>
 <input type="file" id="cfile" accept=".vcf,.vcard,.csv,text/vcard,text/csv" style="position:absolute;left:-9999px">
+<p class="small" id="pickmsg" role="status" aria-live="polite" style="margin:6px 0 0;font-weight:800;color:#c0392b"></p>
 </div>
-<details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:800">How do I get a contacts file?</summary>
+<details id="howfile" style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:800">How do I get a contacts file?</summary>
 <p class="small"><b>iPhone or iPad:</b> open Contacts, tap Lists, press and hold a list (like All Contacts), then Export, and save the file. Come back here and open it.<br><b>Gmail:</b> go to contacts.google.com, tap Export, choose "Google CSV" or "vCard," and save the file.<br><b>Outlook or Yahoo:</b> open your contacts, choose Export, and save the CSV file.</p></details>
 <div id="cpicker" hidden style="margin-top:12px">
 <input type="text" id="csearch" placeholder="Search your contacts" aria-label="Search your contacts">
@@ -232,7 +233,18 @@ function listC(){const q=$('csearch').value.toLowerCase();const L=$('clist');L.i
  const used=chosen().filter(Boolean).length;$('ccount').textContent=C.length+' contacts loaded. Pick up to 5 ('+used+' of 5 picked).';}
 $('csearch').addEventListener('input',listC);
 $('cfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const t=String(r.result);const list=/BEGIN:VCARD/i.test(t)?parseVCF(t):parseCSV(t);if(!list.length){$('cpicker').hidden=false;$('ccount').textContent="I couldn't find names with emails or phone numbers in that file.";return;}showContacts(list);};r.readAsText(f);e.target.value='';});
-if('contacts' in navigator&&'select' in navigator.contacts){const b=$('pick');b.hidden=false;b.onclick=async()=>{try{const r=await navigator.contacts.select(['name','email','tel'],{multiple:true});showContacts(r.map(c=>({n:(c.name&&c.name[0])||(c.email&&c.email[0])||(c.tel&&c.tel[0])||'',e:(c.email&&c.email[0])||'',ph:(c.tel&&c.tel[0])||''})));}catch(err){}};}
+if('contacts' in navigator&&'select' in navigator.contacts){const b=$('pick');b.hidden=false;
+ const say=t=>{const m=$('pickmsg');if(m)m.textContent=t;};
+ const fallback=why=>{say(why+' Tap "Open a contacts file" instead. The steps are under "How do I get a contacts file?"');const d=$('howfile');if(d)d.open=true;const l=document.querySelector('label[for="cfile"]');if(l){l.style.outline='4px solid #f3c64a';l.scrollIntoView({block:'center',behavior:'smooth'});}};
+ b.onclick=async()=>{say('Opening your contacts…');
+  try{let want=['name','email','tel'];
+   if(navigator.contacts.getProperties){try{const sup=await navigator.contacts.getProperties();want=want.filter(x=>sup.includes(x));}catch(e){}}
+   const r=await navigator.contacts.select(want.length?want:['name'],{multiple:true});
+   if(!r||!r.length){say('No contacts picked. Tap the button again to try, or open a contacts file.');return;}
+   say('');showContacts(r.map(c=>({n:(c.name&&c.name[0])||(c.email&&c.email[0])||(c.tel&&c.tel[0])||'',e:(c.email&&c.email[0])||'',ph:(c.tel&&c.tel[0])||''})));
+  }catch(err){fallback('This browser won\'t open your phone\'s contacts here.');}};
+ const ua=navigator.userAgent;if(/iPhone|iPad|Macintosh/.test(ua)&&!/Android/.test(ua)&&('ontouchend' in document)){b.title='May not work in Safari on iPhone/iPad';}
+}
 load();
 </script>
 </body>
