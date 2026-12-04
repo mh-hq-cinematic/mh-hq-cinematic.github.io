@@ -93,9 +93,19 @@ footer .bang{font-size:28px;color:var(--burst)}
 .chip.allies{background:#2E7D32;color:#fff}
 .chip:hover,.chip:focus-visible{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.btn,.panel{transition:none}}
+/* top ticker: scrolling announcement bar */
+.ticker{display:block;background:var(--burst);color:#111;border-bottom:4px solid #111;overflow:hidden;white-space:nowrap;text-decoration:none}
+.ticker-run{display:inline-flex;animation:tick 28s linear infinite}
+.ticker-run span{font-family:'Bangers',Impact,sans-serif;letter-spacing:.06em;font-size:21px;line-height:40px;padding:0 28px}
+.ticker-run b{color:var(--red);font-weight:400}
+.ticker:hover .ticker-run,.ticker:focus-visible .ticker-run{animation-play-state:paused}
+.ticker:hover span{text-decoration:underline}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-run{animation:none}}
 </style>
 </head>
 <body>
+<a class="ticker" href="ddophc/" aria-label="New: DDoPHC Issue 1, Who Holds the Pen? Read the Daily Dose of Paper Hero Club"><div class="ticker-run" aria-hidden="true"><span>★ <b>NEW</b> · DDoPHC Issue #1: Who Holds the Pen? · Read today's Daily Dose of Paper Hero Club →</span><span>★ <b>NEW</b> · DDoPHC Issue #1: Who Holds the Pen? · Read today's Daily Dose of Paper Hero Club →</span><span>★ <b>NEW</b> · DDoPHC Issue #1: Who Holds the Pen? · Read today's Daily Dose of Paper Hero Club →</span><span>★ <b>NEW</b> · DDoPHC Issue #1: Who Holds the Pen? · Read today's Daily Dose of Paper Hero Club →</span><span>★ <b>NEW</b> · DDoPHC Issue #1: Who Holds the Pen? · Read today's Daily Dose of Paper Hero Club →</span><span>★ <b>NEW</b> · DDoPHC Issue #1: Who Holds the Pen? · Read today's Daily Dose of Paper Hero Club →</span><span>★ <b>NEW</b> · DDoPHC Issue #1: Who Holds the Pen? · Read today's Daily Dose of Paper Hero Club →</span><span>★ <b>NEW</b> · DDoPHC Issue #1: Who Holds the Pen? · Read today's Daily Dose of Paper Hero Club →</span></div></a>
 <header>
 <div>
 <h1 class="bang">Kyle Keech <span>presents</span></h1>
@@ -108,7 +118,7 @@ footer .bang{font-size:28px;color:var(--burst)}
 
 <section class="shelf" aria-labelledby="shelf-h">
 <h2 class="bang" id="shelf-h">The Bookshelf <span style="font-size:.6em;opacity:.7">swipe →</span></h2>
-<div class="track"><a href="paper-heroes/"><img src="books/paper-heroes.jpg" alt="Paper Heroes cover" loading="lazy">Paper Heroes</a><a href="https://claude.ai/artifact/J5FA5tr8KZqYcL43QVfqTH" target="_blank" rel="noopener"><img src="books/finding-peace.jpg" alt="Finding Peace cover" loading="lazy">Finding Peace</a><a href="https://claude.ai/artifact/NMVmwUKdu9bepS2p8JUKvm" target="_blank" rel="noopener"><img src="books/slow-your-roll.jpg" alt="Slow Your Roll cover" loading="lazy">Slow Your Roll</a><a href="https://claude.ai/artifact/PioYgPVTZCSABK4Ap9prTA" target="_blank" rel="noopener"><img src="books/listen-bull.jpg" alt="Lb, Listen Bull cover" loading="lazy">Lb, Listen Bull</a><a href="https://claude.ai/artifact/Mx11VpxkxGNifU3E9XQt8C" target="_blank" rel="noopener"><img src="books/pitch-room.jpg" alt="The Pitch Room cover" loading="lazy">The Pitch Room</a><a href="https://claude.ai/artifact/EaXEYmDTGAgFrxbSYtvdN6" target="_blank" rel="noopener"><img src="books/simpler-lines.jpg" alt="Simpler Lines cover" loading="lazy">Simpler Lines</a><a class="soon" aria-disabled="true"><img src="books/tmpc.jpg" alt="TMPC · coming soon cover" loading="lazy">TMPC · coming soon</a></div>
+<div class="track"><a href="ddophc/"><img src="books/ddophc.jpg" alt="DDoPHC Issue #1 cover" loading="lazy">DDoPHC · NEW</a><a href="paper-heroes/"><img src="books/paper-heroes.jpg" alt="Paper Heroes cover" loading="lazy">Paper Heroes</a><a href="https://claude.ai/artifact/J5FA5tr8KZqYcL43QVfqTH" target="_blank" rel="noopener"><img src="books/finding-peace.jpg" alt="Finding Peace cover" loading="lazy">Finding Peace</a><a href="https://claude.ai/artifact/NMVmwUKdu9bepS2p8JUKvm" target="_blank" rel="noopener"><img src="books/slow-your-roll.jpg" alt="Slow Your Roll cover" loading="lazy">Slow Your Roll</a><a href="https://claude.ai/artifact/PioYgPVTZCSABK4Ap9prTA" target="_blank" rel="noopener"><img src="books/listen-bull.jpg" alt="Lb, Listen Bull cover" loading="lazy">Lb, Listen Bull</a><a href="https://claude.ai/artifact/Mx11VpxkxGNifU3E9XQt8C" target="_blank" rel="noopener"><img src="books/pitch-room.jpg" alt="The Pitch Room cover" loading="lazy">The Pitch Room</a><a href="https://claude.ai/artifact/EaXEYmDTGAgFrxbSYtvdN6" target="_blank" rel="noopener"><img src="books/simpler-lines.jpg" alt="Simpler Lines cover" loading="lazy">Simpler Lines</a><a class="soon" aria-disabled="true"><img src="books/tmpc.jpg" alt="TMPC · coming soon cover" loading="lazy">TMPC · coming soon</a></div>
 <h2 class="bang" style="margin-top:6px">Shops &amp; Allies</h2>
 <div class="shops">
 <a class="chip" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">🛍️ Paper Hero Shop</a>
