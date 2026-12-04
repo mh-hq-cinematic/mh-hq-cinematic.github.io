@@ -27,7 +27,9 @@ main{max-width:960px;margin:0 auto;padding:0 max(4vw,14px) 40px}
 .toc a{display:inline-block;font-family:'Bangers',Impact,sans-serif;font-size:19px;letter-spacing:.05em;padding:6px 12px;border:3px solid #111;background:#fffdf6;color:#111;text-decoration:none}
 .villains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
 .villain{border:3px solid #111;padding:10px 14px;background:#fffdf6;position:relative}
-.villain img{display:block;width:100%;height:auto;border:3px solid #111;margin:0 0 8px}
+.villain img,.villain video{display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid #111;margin:0 0 8px;background:#1a1020}
+.villain video+img{display:none}
+@media(prefers-reduced-motion:reduce){.villain video{display:none}.villain video+img{display:block}}
 .villain h3{margin:0;font-size:26px;line-height:1.1}
 .villain q{font-family:'Patrick Hand',sans-serif;font-size:20px;color:var(--red)}
 .villain p{margin:4px 0 0;font-size:16px}
@@ -80,11 +82,11 @@ ol.workout li{margin:6px 0}
 <h2 class="bang">The Pen-Holders</h2>
 <p>They don't have superpowers. They have pens. That's worse.</p>
 <div class="villains">
-<div class="villain"><img src="villains/lord-red-tape.jpg" alt="Lord Red Tape: a lanky pink vulture in a suit, wrapped in red tape, with a monocle, paperclip crown and giant fountain pen" loading="lazy" width="600" height="600"><h3 class="bang">Lord Red Tape</h3><q>Per policy…</q><p>Has never read the policy. Nobody has. It might be blank.</p></div>
-<div class="villain"><img src="villains/triplicate-twins.jpg" alt="The Triplicate Twins: two identical sleepy toads in matching sweater vests, each holding forms and three pens" loading="lazy" width="600" height="600"><h3 class="bang">The Triplicate Twins</h3><q>Resubmit with documentation.</q><p>Want the same form three times, signed in three colors of ink.</p></div>
-<div class="villain"><img src="villains/captain-next-quarter.jpg" alt="Captain Next Quarter: a walrus sea captain holding a cracked empty piggy bank while Q1 to Q4 calendar pages fly around" loading="lazy" width="600" height="600"><h3 class="bang">Captain Next Quarter</h3><q>No budget right now.</q><p>It has been "next quarter" for six years.</p></div>
-<div class="villain"><img src="villains/the-ghoster.jpg" alt="The Ghoster: a floating sheet ghost with blue double-checkmark eyes holding a phone that says Seen" loading="lazy" width="600" height="600"><h3 class="bang">The Ghoster</h3><q>Seen.</q><p>Reads every request. Answers none. Lives in your inbox rent-free.</p></div>
-<div class="villain"><img src="villains/signature-phantom.jpg" alt="The Signature Phantom: a fading chameleon in a trench coat pointing at an Upstairs sign above a one-story house" loading="lazy" width="600" height="600"><h3 class="bang">The Signature Phantom</h3><q>Needs sign-off from upstairs.</q><p>There is no upstairs. It's a one-story building.</p></div>
+<div class="villain"><video src="villains/lord-red-tape.mp4" poster="villains/lord-red-tape.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><img src="villains/lord-red-tape.jpg" alt="Lord Red Tape: a lanky pink vulture in a suit, wrapped in red tape, with a monocle, paperclip crown and giant fountain pen" loading="lazy" width="600" height="600"><h3 class="bang">Lord Red Tape</h3><q>Per policy…</q><p>Has never read the policy. Nobody has. It might be blank.</p></div>
+<div class="villain"><video src="villains/triplicate-twins.mp4" poster="villains/triplicate-twins.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><img src="villains/triplicate-twins.jpg" alt="The Triplicate Twins: two identical sleepy toads in matching sweater vests, each holding forms and three pens" loading="lazy" width="600" height="600"><h3 class="bang">The Triplicate Twins</h3><q>Resubmit with documentation.</q><p>Want the same form three times, signed in three colors of ink.</p></div>
+<div class="villain"><video src="villains/captain-next-quarter.mp4" poster="villains/captain-next-quarter.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><img src="villains/captain-next-quarter.jpg" alt="Captain Next Quarter: a walrus sea captain holding a cracked empty piggy bank while Q1 to Q4 calendar pages fly around" loading="lazy" width="600" height="600"><h3 class="bang">Captain Next Quarter</h3><q>No budget right now.</q><p>It has been "next quarter" for six years.</p></div>
+<div class="villain"><video src="villains/the-ghoster.mp4" poster="villains/the-ghoster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><img src="villains/the-ghoster.jpg" alt="The Ghoster: a floating sheet ghost with blue double-checkmark eyes holding a phone that says Seen" loading="lazy" width="600" height="600"><h3 class="bang">The Ghoster</h3><q>Seen.</q><p>Reads every request. Answers none. Lives in your inbox rent-free.</p></div>
+<div class="villain"><video src="villains/signature-phantom.mp4" poster="villains/signature-phantom.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><img src="villains/signature-phantom.jpg" alt="The Signature Phantom: a fading chameleon in a trench coat pointing at an Upstairs sign above a one-story house" loading="lazy" width="600" height="600"><h3 class="bang">The Signature Phantom</h3><q>Needs sign-off from upstairs.</q><p>There is no upstairs. It's a one-story building.</p></div>
 </div>
 </section>
 
