@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lb, Listen Bull</title>
+<meta name="description" content="Lb, Listen Bull: a Muscle Hero book by Kyle Keech. Notes to my P-A (Personal Antagonist).">
+<meta property="og:title" content="Lb, Listen Bull">
+<meta property="og:description" content="A Muscle Hero book by Kyle Keech. Notes to my P-A (Personal Antagonist).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+.chapter{scroll-margin-top:16px}
+.simpler+.simpler{margin-top:12px}
+:root{--paper:#f7f1e3;--paper-2:#efe6d0;--ink:#1b1f2a;--muted:#5b5f6b;--red:#d63a2f;--yellow:#f2b81f;--teal:#1f9e8f;--line:#cfd8e6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.6;background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px),var(--paper)}
+.marker{font-family:"Permanent Marker",cursive;font-weight:400}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.cut{background:#fffdf7;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink)}
+header{border-bottom:3px solid var(--ink);background:rgba(247,241,227,.95)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.badge{width:36px;height:36px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:13px}
+.hero{padding:44px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:48px;align-items:center}
+.cover{width:100%;aspect-ratio:2/3;position:relative;overflow:hidden;border:3px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-1.5deg);background:#f6dfb0}
+.cover-inner{position:absolute;left:0;top:0;width:800px;height:1200px;transform-origin:0 0;background:#f6dfb0;font-family:"Nunito",sans-serif;color:var(--ink)}
+.kicker{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 14px;border-radius:8px;font-weight:900;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(46px,7vw,84px);line-height:1;margin:14px 0 6px}
+h1 .r{color:var(--red)}
+.sub{font-weight:900;font-size:21px;margin:0 0 18px}
+.lead{font-size:19px;margin:0 0 14px}
+.by{font-family:"Permanent Marker",cursive;font-size:24px;color:var(--red);margin:0}
+section{padding:30px 0}
+h2{font-size:clamp(30px,4vw,42px);margin:0 0 18px;line-height:1.05}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{padding:22px}
+.card h3{margin:0 0 6px;font-size:22px}
+.card p{margin:0;color:var(--muted)}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.chapters li{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.chapters .n{font-family:"Permanent Marker",cursive;color:var(--red);font-size:22px;margin-right:10px}
+.chapters h3{margin:0;font-size:21px;display:inline}
+.tag{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--yellow)}
+.tag.later{background:#fff}
+.intro{padding:30px 34px;max-width:760px;margin:0 auto;font-size:19px;transform:rotate(.6deg)}
+.intro p{margin:0 0 14px}
+.intro-open{font-size:clamp(30px,4.4vw,44px);line-height:1.1;color:var(--red)}
+.intro-close{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin-top:20px!important}
+.sig{font-weight:900;color:var(--muted);text-align:right;margin:0!important}
+.chapter{padding:34px 38px;max-width:820px;margin:0 auto;font-size:19px;line-height:1.7}
+.chapter p{margin:0 0 16px}
+.chapter h2{margin:0 0 20px}
+.ch-num{font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-size:14px;margin:0 0 4px!important}
+.beat{font-family:"Permanent Marker",cursive;font-size:26px;line-height:1.2}
+.simpler{background:var(--paper-2);border-left:6px solid var(--teal);padding:14px 16px;border-radius:6px;margin-top:22px;font-weight:700}
+.simpler b{display:block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+@media(max-width:600px){.chapter{padding:24px 20px}}
+.scene{padding:16px;max-width:900px;margin:0 auto}
+.scene .player{border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.scene video{width:100%;height:100%;display:block;object-fit:contain;background:#111}
+.scene p{margin:14px 4px 2px;color:var(--muted);font-size:17px}
+.chapters li:has(.ch-link){padding:0}
+.ch-link{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;text-decoration:none;color:inherit;border-radius:12px}
+.ch-link:hover h3,.ch-link:focus-visible h3{color:var(--red);text-decoration:underline}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+footer{border-top:3px solid var(--ink);padding:30px 0 44px;margin-top:30px}
+.stain{font-family:"Permanent Marker",cursive;color:var(--red)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.cover{max-width:360px;margin:0 auto}.cast{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="badge">MH</div><span class="marker" style="font-size:21px">Paper Hero Club Books</span></div></header>
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="cover" id="cover" role="img" aria-label="Book cover for Lb, Listen Bull"><div class="cover-inner"><svg width="800" height="1200" viewBox="0 0 800 1200" style="position: absolute; left: 0; top: 0" role="img" aria-label="Muscle Hero, on forearm crutches and wearing a matador hat, holds a red scarf out on his crutch while a bull in a pink tutu, with a tiny flag on his tail and a bazooka strapped to his back, paws the sand, eager to charge">
+<defs>
+<filter id="cut" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="5" dy="6" stdDeviation="0" flood-color="#1b1f2a" flood-opacity="0.28"></feDropShadow></filter>
+<filter id="cutsm" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#1b1f2a" flood-opacity="0.25"></feDropShadow></filter>
+</defs>
+
+<circle cx="400" cy="610" r="235" fill="#f4c95d"></circle>
+<circle cx="400" cy="610" r="190" fill="#f7d77e"></circle>
+
+<g>
+<circle cx="20" cy="592" r="10" fill="#2a5bd7"></circle><circle cx="48" cy="588" r="10" fill="#1f9e8f"></circle><circle cx="76" cy="590" r="10" fill="#ea6a1f"></circle><circle cx="104" cy="586" r="10" fill="#5b5f6b"></circle><circle cx="132" cy="588" r="10" fill="#3c9a3f"></circle><circle cx="160" cy="585" r="10" fill="#2a5bd7"></circle><circle cx="188" cy="587" r="10" fill="#d63a2f"></circle><circle cx="216" cy="584" r="10" fill="#1f9e8f"></circle><circle cx="244" cy="586" r="10" fill="#5b5f6b"></circle><circle cx="272" cy="583" r="10" fill="#ea6a1f"></circle><circle cx="300" cy="585" r="10" fill="#2a5bd7"></circle><circle cx="328" cy="582" r="10" fill="#3c9a3f"></circle><circle cx="356" cy="584" r="10" fill="#d63a2f"></circle><circle cx="384" cy="582" r="10" fill="#1f9e8f"></circle><circle cx="412" cy="583" r="10" fill="#5b5f6b"></circle><circle cx="440" cy="581" r="10" fill="#2a5bd7"></circle><circle cx="468" cy="583" r="10" fill="#ea6a1f"></circle><circle cx="496" cy="582" r="10" fill="#3c9a3f"></circle><circle cx="524" cy="584" r="10" fill="#1f9e8f"></circle><circle cx="552" cy="583" r="10" fill="#d63a2f"></circle><circle cx="580" cy="585" r="10" fill="#2a5bd7"></circle><circle cx="608" cy="584" r="10" fill="#5b5f6b"></circle><circle cx="636" cy="586" r="10" fill="#ea6a1f"></circle><circle cx="664" cy="585" r="10" fill="#1f9e8f"></circle><circle cx="692" cy="588" r="10" fill="#3c9a3f"></circle><circle cx="720" cy="587" r="10" fill="#2a5bd7"></circle><circle cx="748" cy="590" r="10" fill="#d63a2f"></circle><circle cx="776" cy="589" r="10" fill="#5b5f6b"></circle>
+</g>
+<path d="M0 604 Q400 584 800 604 L800 704 L0 704 Z" fill="#b8322a" filter="url(#cutsm)"></path>
+<path d="M0 604 Q400 584 800 604" fill="none" stroke="#1b1f2a" stroke-width="5"></path>
+<rect x="0" y="686" width="800" height="16" fill="#f2b81f"></rect>
+<g stroke="#8f261f" stroke-width="3">
+<line x1="100" y1="610" x2="100" y2="686"></line><line x1="250" y1="603" x2="250" y2="686"></line><line x1="400" y1="600" x2="400" y2="686"></line><line x1="550" y1="603" x2="550" y2="686"></line><line x1="700" y1="610" x2="700" y2="686"></line>
+</g>
+
+<rect x="0" y="702" width="800" height="380" fill="#e9c88e"></rect>
+<g fill="#d8b276">
+<ellipse cx="80" cy="760" rx="14" ry="4"></ellipse><ellipse cx="360" cy="745" rx="10" ry="3"></ellipse><ellipse cx="620" cy="1050" rx="16" ry="4"></ellipse><ellipse cx="120" cy="1040" rx="12" ry="3"></ellipse><ellipse cx="420" cy="1060" rx="10" ry="3"></ellipse><ellipse cx="740" cy="760" rx="12" ry="3"></ellipse><ellipse cx="300" cy="1030" rx="9" ry="3"></ellipse>
+</g>
+
+<ellipse cx="225" cy="1016" rx="95" ry="14" fill="#cfa66a"></ellipse>
+<ellipse cx="610" cy="1012" rx="150" ry="16" fill="#cfa66a"></ellipse>
+
+<!-- BULL -->
+<g filter="url(#cut)">
+<path d="M738 852 C772 832 770 790 752 770" fill="none" stroke="#3b2a20" stroke-width="7" stroke-linecap="round"></path>
+<line x1="752" y1="772" x2="756" y2="716" stroke="#1b1f2a" stroke-width="4" stroke-linecap="round"></line>
+<path d="M756 718 C736 708 720 728 698 716 L704 740 C724 750 738 734 756 744 Z" fill="#f2b81f" stroke="#1b1f2a" stroke-width="3" stroke-linejoin="round"></path>
+<text x="727" y="737" font-family="Permanent Marker, cursive" font-size="15" fill="#1b1f2a" text-anchor="middle">P-A</text>
+
+<rect x="650" y="905" width="30" height="92" rx="10" fill="#3b2a20"></rect>
+<rect x="690" y="905" width="30" height="92" rx="10" fill="#4a3428"></rect>
+<rect x="648" y="988" width="34" height="18" rx="5" fill="#1b1f2a"></rect>
+<rect x="688" y="988" width="34" height="18" rx="5" fill="#1b1f2a"></rect>
+
+<path d="M548 912 L540 960 L512 992" fill="none" stroke="#3b2a20" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="490" y="984" width="34" height="18" rx="5" fill="#1b1f2a" transform="rotate(-24 507 993)"></rect>
+<rect x="566" y="905" width="30" height="94" rx="10" fill="#4a3428"></rect>
+<rect x="563" y="990" width="36" height="18" rx="5" fill="#1b1f2a"></rect>
+
+<ellipse cx="636" cy="868" rx="132" ry="76" fill="#4a3428"></ellipse>
+<ellipse cx="590" cy="850" rx="70" ry="50" fill="#5a4032"></ellipse>
+
+<path d="M676 900 L688 936 L700 902 L712 938 L724 902 L734 930 L742 894 Q700 914 650 896 L640 934 L652 932 L664 936 Z" fill="#f7b6cf" stroke="#1b1f2a" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M650 880 Q700 900 748 874 L756 900 L744 920 L732 902 L720 924 L708 902 L696 926 L684 902 L672 924 L660 900 L646 918 L640 896 Z" fill="#f48fb1" stroke="#1b1f2a" stroke-width="3" stroke-linejoin="round"></path>
+
+<g transform="rotate(-9 650 785)">
+<rect x="598" y="770" width="118" height="26" rx="6" fill="#5b6b3a" stroke="#1b1f2a" stroke-width="3"></rect>
+<rect x="590" y="766" width="16" height="34" rx="3" fill="#46552c" stroke="#1b1f2a" stroke-width="3"></rect>
+<rect x="640" y="796" width="12" height="16" fill="#46552c" stroke="#1b1f2a" stroke-width="2"></rect>
+<text x="672" y="788" font-family="Nunito, sans-serif" font-weight="900" font-size="12" fill="#f2b81f" text-anchor="middle">BOOM</text>
+</g>
+<path d="M622 796 Q636 830 618 876" fill="none" stroke="#1b1f2a" stroke-width="3"></path>
+
+<path d="M548 822 C500 818 456 846 446 892 C440 920 452 950 486 958 C520 966 556 944 566 910 C574 880 572 840 548 822 Z" fill="#4a3428"></path>
+<ellipse cx="470" cy="930" rx="34" ry="28" fill="#8a6a55"></ellipse>
+<ellipse cx="459" cy="932" rx="5" ry="7" fill="#1b1f2a"></ellipse>
+<ellipse cx="480" cy="936" rx="5" ry="7" fill="#1b1f2a"></ellipse>
+<path d="M460 952 Q470 960 482 952" fill="none" stroke="#f2b81f" stroke-width="5" stroke-linecap="round"></path>
+<path d="M500 846 C478 838 458 812 470 784 C476 806 492 820 512 828 Z" fill="#fff6e2" stroke="#1b1f2a" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M546 834 C562 818 566 790 552 768 C570 784 576 812 564 840 Z" fill="#fff6e2" stroke="#1b1f2a" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M556 860 C574 852 590 856 596 868 C584 874 568 872 556 860 Z" fill="#3b2a20"></path>
+<ellipse cx="508" cy="880" rx="14" ry="12" fill="#ffffff" stroke="#1b1f2a" stroke-width="2"></ellipse>
+<circle cx="503" cy="883" r="6" fill="#1b1f2a"></circle>
+<path d="M490 862 L524 872" stroke="#1b1f2a" stroke-width="6" stroke-linecap="round"></path>
+</g>
+<g fill="#ffffff" opacity="0.9">
+<circle cx="420" cy="928" r="11"></circle><circle cx="404" cy="920" r="8"></circle><circle cx="392" cy="932" r="6"></circle>
+<circle cx="424" cy="948" r="8"></circle><circle cx="408" cy="954" r="6"></circle>
+</g>
+<g fill="#d8b276">
+<circle cx="478" cy="1002" r="9"></circle><circle cx="462" cy="994" r="7"></circle><circle cx="450" cy="1006" r="6"></circle><circle cx="470" cy="986" r="5"></circle>
+</g>
+
+<!-- MUSCLE HERO -->
+<g filter="url(#cut)">
+<path d="M222 778 L250 778 L206 940 L162 920 Z" fill="#d63a2f"></path>
+<line x1="230" y1="890" x2="204" y2="1008" stroke="#1b1f2a" stroke-width="12" stroke-linecap="round"></line>
+<line x1="230" y1="890" x2="258" y2="1008" stroke="#1b1f2a" stroke-width="12" stroke-linecap="round"></line>
+<line x1="204" y1="1008" x2="180" y2="1010" stroke="#1b1f2a" stroke-width="12" stroke-linecap="round"></line>
+<line x1="258" y1="1008" x2="282" y2="1010" stroke="#1b1f2a" stroke-width="12" stroke-linecap="round"></line>
+<line x1="230" y1="778" x2="230" y2="892" stroke="#1b1f2a" stroke-width="13" stroke-linecap="round"></line>
+<circle cx="230" cy="822" r="17" fill="#f2b81f" stroke="#1b1f2a" stroke-width="3"></circle>
+<text x="230" y="827" font-family="Nunito, sans-serif" font-weight="900" font-size="13" fill="#1b1f2a" text-anchor="middle">MH</text>
+
+<line x1="188" y1="836" x2="158" y2="1010" stroke="#8b8f99" stroke-width="7" stroke-linecap="round"></line>
+<path d="M178 828 Q186 812 200 824" fill="none" stroke="#8b8f99" stroke-width="6" stroke-linecap="round"></path>
+<polyline points="230,786 196,830 182,868" fill="none" stroke="#1b1f2a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<line x1="174" y1="866" x2="194" y2="868" stroke="#8b8f99" stroke-width="7" stroke-linecap="round"></line>
+
+<line x1="300" y1="806" x2="430" y2="846" stroke="#8b8f99" stroke-width="7" stroke-linecap="round"></line>
+<path d="M286 792 Q284 778 298 778" fill="none" stroke="#8b8f99" stroke-width="6" stroke-linecap="round"></path>
+<polyline points="230,786 272,790 312,812" fill="none" stroke="#1b1f2a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<path d="M258 784 c-4 -6 -12 -2 -8 4 l8 8 l8 -8 c4 -6 -4 -10 -8 -4 z" fill="#d63a2f"></path>
+<path d="M326 808 C370 818 400 828 432 842 C440 880 446 924 438 968 C414 958 396 972 372 960 C350 974 334 962 318 968 C322 920 326 860 326 808 Z" fill="#d63a2f" stroke="#1b1f2a" stroke-width="4" stroke-linejoin="round"></path>
+<path d="M344 830 C346 870 344 920 340 956" fill="none" stroke="#a52a22" stroke-width="3"></path>
+<path d="M386 838 C392 880 392 924 388 962" fill="none" stroke="#a52a22" stroke-width="3"></path>
+
+<circle cx="230" cy="732" r="46" fill="#fffdf7" stroke="#1b1f2a" stroke-width="7"></circle>
+<rect x="186" y="712" width="88" height="14" fill="#d63a2f"></rect>
+<path d="M186 718 L160 708 L166 732 Z" fill="#d63a2f"></path>
+<path d="M176 708 C178 678 204 664 230 676 C256 664 282 678 284 708 C268 698 248 700 230 704 C212 700 192 698 176 708 Z" fill="#1b1f2a"></path>
+<circle cx="200" cy="682" r="9" fill="#1b1f2a"></circle>
+<circle cx="260" cy="682" r="9" fill="#1b1f2a"></circle>
+<g transform="rotate(32 286 724)">
+<rect x="262" y="718" width="48" height="11" rx="2" fill="#f2b81f" stroke="#1b1f2a" stroke-width="2"></rect>
+<polygon points="310,718 324,723.5 310,729" fill="#f3d7a6" stroke="#1b1f2a" stroke-width="2"></polygon>
+<rect x="256" y="718" width="8" height="11" fill="#f48fb1" stroke="#1b1f2a" stroke-width="2"></rect>
+</g>
+<ellipse cx="246" cy="740" rx="6" ry="7" fill="#1b1f2a"></ellipse>
+<ellipse cx="216" cy="740" rx="6" ry="7" fill="#1b1f2a"></ellipse>
+<path d="M210 728 L224 732" stroke="#1b1f2a" stroke-width="4" stroke-linecap="round"></path>
+<path d="M254 728 L240 732" stroke="#1b1f2a" stroke-width="4" stroke-linecap="round"></path>
+<path d="M214 758 Q232 768 252 756" fill="none" stroke="#1b1f2a" stroke-width="5" stroke-linecap="round"></path>
+</g>
+
+<rect x="0" y="1082" width="800" height="118" fill="#1b1f2a"></rect>
+<rect x="0" y="1082" width="800" height="8" fill="#f2b81f"></rect>
+</svg><div style="position: absolute; left: 0; top: 46px; width: 800px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0; display: inline-block; background: #1b1f2a; color: #f2b81f; padding: 6px 16px; border-radius: 8px; font-weight: 900; font-size: 16px; letter-spacing: 3px">A MUSCLE HERO BOOK</p>
+<h1 style="margin: 6px 0 0; font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: 200px; line-height: 1; color: #1b1f2a; transform: rotate(-3deg)">Lb,</h1>
+<p style="margin: -10px 0 0; font-family: 'Permanent Marker', cursive; font-size: 82px; line-height: 1; color: #d63a2f; transform: rotate(-3deg)">Listen Bull</p>
+<p style="margin: 22px 0 0; font-weight: 900; font-size: 24px; color: #1b1f2a">Notes to My P-A (Personal Antagonist)</p>
+</div><div style="position: absolute; left: 0; top: 1098px; width: 800px; height: 102px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<p style="margin: 0; font-family: 'Permanent Marker', cursive; font-size: 40px; color: #f2b81f">Kyle Keech</p>
+<p style="margin: 0; font-size: 16px; font-weight: 700; color: #e9e3d3; letter-spacing: 1px">Sharpening my pencil on his horns since day one</p>
+</div></div></div>
+<div>
+<span class="kicker">A Muscle Hero book · Draft in progress</span>
+<h1 class="marker">Lb,<br><span class="r">Listen Bull</span></h1>
+<p class="sub">Notes to My P-A (Personal Antagonist)</p>
+<p class="lead">Every hero has a Bull. Mine wears a tutu, raises a bazooka, and waves a little flag before he charges.</p>
+<p class="lead">This time Muscle Hero isn't running from him. He's playing matador, red scarf out, and using those horns to sharpen his pencil while he writes the next draft.</p>
+<p class="by">by Kyle Keech</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<article class="cut intro">
+<p class="intro-open marker">Don't worry about it, BUD!</p>
+<p>Yeah, you heard me. Bud. Not Bull. Not boss. Bud.</p>
+<p>I remember the way you grit your teeth. I used to read it as a warning. Now it's fuel. Every soccer ball I see, I kick it HARD.</p>
+<p>So go ahead. Paw the sand. Wave your little flag. I'll hold out the red scarf and sharpen my pencil on your horns while I write the next page.</p>
+<p class="intro-close marker">It's an honor just to... NOT GET CAUGHT!</p>
+<p class="sig">— Muscle Hero</p>
+</article>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<article class="cut chapter" id="chapter-1">
+<p class="ch-num">Chapter 1</p>
+<h2 class="marker">Lb, Listen Bull</h2>
+<p>My memory plays tricks on me. Ask me what I had for lunch yesterday, and I'll get back to you. Ask me about one conversation that never happened fifteen years ago, and I'll give you the director's cut, with commentary.</p>
+<p class="beat">That's Bull.</p>
+<p>Bull isn't creative. He doesn't charge anywhere new. He runs the same lap every time: the words that never got said, the affection that never got welcomed, the “what if” with the little flag on it. Head injuries make his hoofbeats louder. The doctors call it ruminating. I call it Tuesday.</p>
+<p>I used to stand in the middle of the ring and take every hit. Now I play matador. I don't fight Bull, and I don't run from him. I hold out the red scarf, step aside, and let him thunder past. Olé.</p>
+<p>On my good days, I wake up drafting poetry. Fifteen years later, it's still affectionate. Those are Jacked Muscle Hero days: cape out, crowd cheering.</p>
+<p>Then there are the other days. The output is tired. The lines wobble. One stanza, if I'm lucky. Those are Stickman days.</p>
+<p class="beat">But remember who stood there first.</p>
+<div class="simpler"><b>Simpler line</b>You don't have to beat Bull. Just step aside and keep writing.</div>
+</article>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2 class="marker">Scene 1: Tag Team Matador</h2>
+<article class="cut scene">
+<div class="player"><video controls playsinline preload="none" poster="img/poster-tag-team-matador.jpg" src="video/tag-team-matador.mp4" aria-label="Tag Team Matador scene"></video></div>
+<p>Stickman Muscle Hero, the first draft, stands his ground with the red scarf until the last second. Then he tags in Jacked Muscle Hero for the OLÉ. Turns out the rough draft did the brave part.</p>
+</article>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<article class="cut chapter" id="chapter-2">
+<p class="ch-num">Chapter 2</p>
+<h2 class="marker">Sharpen the Pencil</h2>
+<p>Here's the thing about Bull: he's predictable. Same lap. Same corner. Same snort before he charges.</p>
+<p class="beat">For years that was the problem. Now it's the plan.</p>
+<p>A thought that shows up every single morning is a writing prompt that's never late. Bull doesn't miss a day. Honestly, he's more reliable than my alarm clock.</p>
+<p>So when he charges now, I don't just step aside. I hold out my pencil. One pass on those horns, and I've got a fresh point. The memory that used to wreck my morning becomes the first line of a poem. The conversation that never happened becomes a scene where it finally does.</p>
+<p>Ruminating says: replay it. Writing says: rewrite it.</p>
+<p class="beat">Same memory. New ending.</p>
+<div class="simpler"><b>Try it yourself</b>Name your Bull. Draw him with one silly accessory: a tutu, a bow tie, a tiny party hat. Write down one line from his latest lap. Then write a different ending.</div>
+<div class="simpler"><b>Simpler line</b>Same lap, new page.</div>
+</article>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2 class="marker">Scene 2: Sharpen the Pencil</h2>
+<article class="cut scene">
+<div class="player"><video controls playsinline preload="none" poster="img/poster-sharpen-the-pencil.jpg" src="video/sharpen-the-pencil.mp4" aria-label="Sharpen the Pencil scene"></video></div>
+<p>Jacked Muscle Hero's pencil is dull. Stickman pops off the page with a plan, plays bait, and Bull's horns do the rest. Same lap, new page.</p>
+</article>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2 class="marker">Meet the Cast</h2>
+<div class="cast">
+<article class="card cut"><h3>Muscle Hero</h3><p>Red headband, cape, forearm crutches, and a pencil behind his ear. Today he's the matador, and the story is his to draft.</p></article>
+<article class="card cut"><h3>Bull, My P-A</h3><p>The Personal Antagonist. Tutu on, bazooka up, little flag waving, always eager to charge. Loud, but Muscle Hero is learning to listen without getting gored.</p></article>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2 class="marker">Chapters</h2>
+<ol class="chapters">
+<li class="cut"><a class="ch-link" href="#chapter-1"><div><span class="n">1</span><h3>Lb, Listen Bull</h3></div><span class="tag">Read now ↑</span></a></li>
+<li class="cut"><a class="ch-link" href="#chapter-2"><div><span class="n">2</span><h3>Sharpen the Pencil</h3></div><span class="tag">Read now ↑</span></a></li>
+<li class="cut"><div><span class="n">?</span><h3>Serenading Marigold</h3></div><span class="tag later">Coming later</span></li>
+</ol>
+<p class="note">New chapters get added here as they're written.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><div class="marker" style="font-size:22px">Paper Hero Club</div><small>Embrace the <span class="stain">stain</span>. Keep pushing. Do it the Muscle Hero way!</small></div></footer>
+<script>
+(function(){
+  var c=document.getElementById('cover'), inner=c.querySelector('.cover-inner');
+  function fit(){ inner.style.transform='scale('+(c.clientWidth/800)+')'; }
+  fit(); window.addEventListener('resize',fit);
+  if(window.ResizeObserver){ new ResizeObserver(fit).observe(c); }
+})();
+</script>
+</body>
+</html>
