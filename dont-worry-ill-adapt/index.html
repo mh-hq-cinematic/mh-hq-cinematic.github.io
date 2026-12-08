@@ -141,13 +141,31 @@
 </script>
 
 <section class="page" id="ch4">
-  <p class="label">Chapter 4</p>
+  <p class="label">Chapter 4 · read by Kyle</p>
   <h2>Weave</h2>
-  <p>Weaving is the move forward. You don't charge straight at the scary thing. You come at it sideways.</p>
-  <p>Can't ask for a phone call? Send a voice memo. Can't say "I miss you"? Draw them as a bull and mail the drawing. Can't walk into the party? Walk in wearing a cape (metaphorical, mostly).</p>
-  <p>That's what adapting really means. It isn't shrinking yourself so nobody's bothered. It's finding the side door when the front door feels locked.</p>
-  <p class="samepage">Pick one side door this week. Just one.</p>
+  <div class="reader">
+    <span class="mic" aria-hidden="true">🎙️</span>
+    <div style="flex:1"><div>Press play and read along with Kyle. Tap any part to jump to it.</div>
+    <button id="ch4play" type="button" style="font:inherit;font-size:20px;background:#E8743B;color:#fff;border:0;border-radius:999px;padding:8px 18px;margin:6px 0;cursor:pointer">▶ Play Chapter 4</button>
+    <audio id="ch4audio" controls preload="metadata" src="ch4-kyle.mp3"></audio></div>
+  </div>
+  <ol class="lines" id="ch4lines">
+    <li>Weaving is the move forward. You don't charge straight at the scary thing. You come at it sideways.</li>
+    <li>Can't ask for a phone call? Send a voice memo. Can't say "I miss you"? Draw them as a bull and mail the drawing. Can't walk into the party? Walk in wearing a cape. Metaphorical, mostly.</li>
+    <li>That's what adapting really means. It isn't shrinking yourself so nobody's bothered. It's finding the side door when the front door feels locked.</li>
+    <li class="bubble">Pick one side door this week. Just one.</li>
+  </ol>
 </section>
+<script>
+(function(){
+  var TIMES=[[0,13.6],[13.6,42.8],[42.8,62.2],[62.2,70]];
+  var a=document.getElementById('ch4audio'),b=document.getElementById('ch4play'),items=[].slice.call(document.querySelectorAll('#ch4lines li'));
+  b.onclick=function(){if(a.paused){a.play();}else{a.pause();}};
+  a.addEventListener('play',function(){b.textContent='❚❚ Pause';});a.addEventListener('pause',function(){b.textContent='▶ Play Chapter 4';});
+  items.forEach(function(li,i){li.style.cursor='pointer';li.onclick=function(){a.currentTime=TIMES[i][0];a.play();};});
+  a.addEventListener('timeupdate',function(){var t=a.currentTime;items.forEach(function(li,i){li.classList.toggle('on',t>=TIMES[i][0]&&t<TIMES[i][1]);});});
+})();
+</script>
 
 <section class="page" id="ch5">
   <p class="label">Chapter 5</p>
