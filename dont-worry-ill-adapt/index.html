@@ -114,13 +114,31 @@
 </script>
 
 <section class="page" id="ch3">
-  <p class="label">Chapter 3</p>
+  <p class="label">Chapter 3 · read by Kyle</p>
   <h2>Bob</h2>
-  <p>Bob is the dodge. The joke when things get heavy. The "no worries!" sent two seconds after nobody answered my text.</p>
-  <p>Bobbing keeps me safe. It also keeps me alone. A hero who only dodges never actually lands anywhere.</p>
-  <p>So here's my rule now: bob once, then stay. Make the joke, then say the true thing underneath it.</p>
-  <p class="samepage">Dodged something today? That's okay. Now say the real thing.</p>
+  <div class="reader">
+    <span class="mic" aria-hidden="true">🎙️</span>
+    <div style="flex:1"><div>Press play and read along with Kyle. Tap any part to jump to it.</div>
+    <button id="ch3play" type="button" style="font:inherit;font-size:20px;background:#E8743B;color:#fff;border:0;border-radius:999px;padding:8px 18px;margin:6px 0;cursor:pointer">▶ Play Chapter 3</button>
+    <audio id="ch3audio" controls preload="metadata" src="ch3-kyle.mp3"></audio></div>
+  </div>
+  <ol class="lines" id="ch3lines">
+    <li>Bob is the dodge. The joke when things get heavy. The "no worries!" sent two seconds after nobody answered my text.</li>
+    <li>Bobbing keeps me safe. It also keeps me alone. A hero who only dodges never actually lands anywhere.</li>
+    <li>So here's my rule now: bob once, then stay. Make the joke, then say the true thing underneath it.</li>
+    <li class="bubble">Dodged something today? That's okay. Now say the real thing.</li>
+  </ol>
 </section>
+<script>
+(function(){
+  var TIMES=[[0,18],[18,31.8],[31.8,50.2],[50.2,64]];
+  var a=document.getElementById('ch3audio'),b=document.getElementById('ch3play'),items=[].slice.call(document.querySelectorAll('#ch3lines li'));
+  b.onclick=function(){if(a.paused){a.play();}else{a.pause();}};
+  a.addEventListener('play',function(){b.textContent='❚❚ Pause';});a.addEventListener('pause',function(){b.textContent='▶ Play Chapter 3';});
+  items.forEach(function(li,i){li.style.cursor='pointer';li.onclick=function(){a.currentTime=TIMES[i][0];a.play();};});
+  a.addEventListener('timeupdate',function(){var t=a.currentTime;items.forEach(function(li,i){li.classList.toggle('on',t>=TIMES[i][0]&&t<TIMES[i][1]);});});
+})();
+</script>
 
 <section class="page" id="ch4">
   <p class="label">Chapter 4</p>
