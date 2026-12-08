@@ -168,13 +168,31 @@
 </script>
 
 <section class="page" id="ch5">
-  <p class="label">Chapter 5</p>
+  <p class="label">Chapter 5 · read by Kyle</p>
   <h2>Adapted</h2>
-  <p>"Don't worry, I'll adapt" used to be my way of saying "don't worry about me at all."</p>
-  <p>Now I'm taking it back. I'll adapt, yes. Every hero does. But I'm also allowed to ask. A conversation isn't the world. It's just a conversation, and I'm worth one.</p>
-  <p>Thank God for every bump that taught me to bob, weave and keep pushing. The suit helps. The man inside it is the one showing up.</p>
-  <p class="samepage">Your turn. Text one person today. Muscle Hero's got your back.</p>
+  <div class="reader">
+    <span class="mic" aria-hidden="true">🎙️</span>
+    <div style="flex:1"><div>Press play and read along with Kyle. Tap any part to jump to it.</div>
+    <button id="ch5play" type="button" style="font:inherit;font-size:20px;background:#E8743B;color:#fff;border:0;border-radius:999px;padding:8px 18px;margin:6px 0;cursor:pointer">▶ Play Chapter 5</button>
+    <audio id="ch5audio" controls preload="metadata" src="ch5-kyle.mp3"></audio></div>
+  </div>
+  <ol class="lines" id="ch5lines">
+    <li>"Don't worry, I'll adapt" used to be my way of saying "don't worry about me at all."</li>
+    <li>Now I'm taking it back. I'll adapt, yes. Every hero does. But I'm also allowed to ask. A conversation isn't the world. It's just a conversation, and I'm worth one.</li>
+    <li>Thank God for every bump that taught me to bob, weave and keep pushing. The suit helps. The man inside it is the one showing up.</li>
+    <li class="bubble">Your turn. Text one person today. Muscle Hero's got your back.</li>
+  </ol>
 </section>
+<script>
+(function(){
+  var TIMES=[[0,9.8],[9.8,37.8],[37.8,49.8],[49.8,64]];
+  var a=document.getElementById('ch5audio'),b=document.getElementById('ch5play'),items=[].slice.call(document.querySelectorAll('#ch5lines li'));
+  b.onclick=function(){if(a.paused){a.play();}else{a.pause();}};
+  a.addEventListener('play',function(){b.textContent='❚❚ Pause';});a.addEventListener('pause',function(){b.textContent='▶ Play Chapter 5';});
+  items.forEach(function(li,i){li.style.cursor='pointer';li.onclick=function(){a.currentTime=TIMES[i][0];a.play();};});
+  a.addEventListener('timeupdate',function(){var t=a.currentTime;items.forEach(function(li,i){li.classList.toggle('on',t>=TIMES[i][0]&&t<TIMES[i][1]);});});
+})();
+</script>
 <!--
   SUPPORT THE AUTHOR block  ·  Kyle Keech · Venmo @Kyle-Keech-3
   Paste this whole block at the very end of a page, just before </body>.
