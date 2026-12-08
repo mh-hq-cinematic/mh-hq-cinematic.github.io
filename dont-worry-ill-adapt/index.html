@@ -60,13 +60,28 @@
 </header>
 
 <section class="page" id="ch1">
-  <p class="label">Chapter 1</p>
+  <p class="label">Chapter 1 · read by Kyle</p>
   <h2>Suiting Up</h2>
-  <p>Don't worry about me. I'll adapt. I always do.</p>
-  <p>Some heroes get bitten by radioactive spiders. I got a brain injury, a wheelchair for a while, and a whole lot of rooms I didn't know how to read. So I did what any reasonable person would do. I made up a hero and climbed inside him.</p>
-  <p>Today I'm Muscle Hero. Between you and me, there's another suit in the closet, one I built out of pure necessity. We'll get to him. For now, the cape is on, the chest is puffed, and I'm ready for the scariest mission of all: a simple conversation.</p>
-  <p class="samepage">Suited up? Good. Bob and weave with me.</p>
+  <div class="reader">
+    <span class="mic" aria-hidden="true">🎙️</span>
+    <div style="flex:1"><div id="readerNote">Press play and read along with Kyle. Tap any part to jump to it.</div>
+    <audio id="ch1audio" controls preload="metadata" src="ch1-kyle.mp3"></audio></div>
+  </div>
+  <ol class="lines" id="ch1lines">
+    <li>Don't worry about me. I'll adapt. I always do.</li>
+    <li>Some heroes get bitten by radioactive spiders. I got a brain injury, a wheelchair for a while, and a whole lot of rooms I didn't know how to read. So I did what any reasonable person would do. I made up a hero and climbed inside him.</li>
+    <li>Today I'm Muscle Hero. Between you and me, there's another suit in the closet, one I built out of pure necessity. We'll get to him. For now, the cape is on, the chest is puffed, and I'm ready for the scariest mission of all: a simple conversation.</li>
+    <li class="bubble">Suited up? Good. Bob and weave with me.</li>
+  </ol>
 </section>
+<script>
+(function(){
+  var TIMES=[[0,5.3],[5.3,45.2],[45.2,78.4],[78.4,94]];
+  var a=document.getElementById('ch1audio'),items=[].slice.call(document.querySelectorAll('#ch1lines li'));
+  items.forEach(function(li,i){li.style.cursor='pointer';li.onclick=function(){a.currentTime=TIMES[i][0];a.play();};});
+  a.addEventListener('timeupdate',function(){var t=a.currentTime;items.forEach(function(li,i){li.classList.toggle('on',t>=TIMES[i][0]&&t<TIMES[i][1]);});});
+})();
+</script>
 
 <section class="page" id="ch2">
   <p class="label">Chapter 2</p>
