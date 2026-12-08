@@ -66,7 +66,7 @@
     <span class="mic" aria-hidden="true">🎙️</span>
     <div style="flex:1"><div id="readerNote">Press play and read along with Kyle. Tap any part to jump to it.</div>
     <button id="ch1play" type="button" style="font:inherit;font-size:20px;background:#E8743B;color:#fff;border:0;border-radius:999px;padding:8px 18px;margin:6px 0;cursor:pointer">▶ Play Chapter 1</button>
-    <audio id="ch1audio" controls preload="metadata" src="ch1-kyle-v2.mp3"></audio></div>
+    <audio id="ch1audio" controls preload="metadata" src="ch1-kyle-v3.mp3"></audio></div>
   </div>
   <ol class="lines" id="ch1lines">
     <li>Don't worry about me. I'll adapt. I always do.</li>
@@ -77,7 +77,7 @@
 </section>
 <script>
 (function(){
-  var TIMES=[[0,8.1],[8.1,44],[44,89.2],[89.2,99]];
+  var TIMES=[[0,7.1],[7.1,41.4],[41.4,73.6],[73.6,82]];
   var a=document.getElementById('ch1audio'),items=[].slice.call(document.querySelectorAll('#ch1lines li'));
   var b=document.getElementById('ch1play');b.onclick=function(){if(a.paused){a.play();}else{a.pause();}};a.addEventListener('play',function(){b.textContent='❚❚ Pause';});a.addEventListener('pause',function(){b.textContent='▶ Play Chapter 1';});
   items.forEach(function(li,i){li.style.cursor='pointer';li.onclick=function(){a.currentTime=TIMES[i][0];a.play();};});
