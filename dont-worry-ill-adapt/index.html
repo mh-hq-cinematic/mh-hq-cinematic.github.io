@@ -86,14 +86,32 @@
 </script>
 
 <section class="page" id="ch2">
-  <p class="label">Chapter 2</p>
+  <p class="label">Chapter 2 · read by Kyle</p>
   <h2>The World and Then Some</h2>
-  <p>Here's the weird part. I'm not asking for much. Five minutes. A "how are you, really?" Maybe a coffee.</p>
-  <p>But somehow asking for a simple conversation feels like I'm asking for the world, and then some. Like I've handed someone a forty-page contract when all I wanted was "hey."</p>
-  <p>Maybe I missed the years where people learn to read the room. Maybe the room was never that easy to read. Either way, the ask feels huge on my end, and I can watch it land huge on theirs.</p>
-  <p>So I say the magic words. "Don't worry. I'll adapt." And everyone relaxes. Mostly me pretending to.</p>
-  <p class="samepage">Ever felt like "hi" costs too much? Same page.</p>
+  <div class="reader">
+    <span class="mic" aria-hidden="true">🎙️</span>
+    <div style="flex:1"><div>Press play and read along with Kyle. Tap any part to jump to it.</div>
+    <button id="ch2play" type="button" style="font:inherit;font-size:20px;background:#E8743B;color:#fff;border:0;border-radius:999px;padding:8px 18px;margin:6px 0;cursor:pointer">▶ Play Chapter 2</button>
+    <audio id="ch2audio" controls preload="metadata" src="ch2-kyle.mp3"></audio></div>
+  </div>
+  <ol class="lines" id="ch2lines">
+    <li>Here's the weird part. I'm not asking for much. Five minutes. A "how are you, really?" Maybe a coffee.</li>
+    <li>But somehow asking for a simple conversation feels like I'm asking for the world, and then some. Like I've handed someone a forty-page contract when all I wanted was "hey."</li>
+    <li>Maybe I missed the years where people learn to read the room. Maybe the room was never that easy to read. Either way, the ask feels huge on my end, and I can watch it land huge on theirs.</li>
+    <li>So I say the magic words. "Don't worry. I'll adapt." And everyone relaxes. Mostly me pretending to.</li>
+    <li class="bubble">Ever felt like "hi" costs too much? Same page.</li>
+  </ol>
 </section>
+<script>
+(function(){
+  var TIMES=[[0,30.9],[30.9,52.9],[52.9,74.2],[74.2,93.1],[93.1,102]];
+  var a=document.getElementById('ch2audio'),b=document.getElementById('ch2play'),items=[].slice.call(document.querySelectorAll('#ch2lines li'));
+  b.onclick=function(){if(a.paused){a.play();}else{a.pause();}};
+  a.addEventListener('play',function(){b.textContent='❚❚ Pause';});a.addEventListener('pause',function(){b.textContent='▶ Play Chapter 2';});
+  items.forEach(function(li,i){li.style.cursor='pointer';li.onclick=function(){a.currentTime=TIMES[i][0];a.play();};});
+  a.addEventListener('timeupdate',function(){var t=a.currentTime;items.forEach(function(li,i){li.classList.toggle('on',t>=TIMES[i][0]&&t<TIMES[i][1]);});});
+})();
+</script>
 
 <section class="page" id="ch3">
   <p class="label">Chapter 3</p>
