@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play (tf) Along</title>
+<meta name="description" content="Play (tf) Along: MH tried doing things the nice way! A Muscle Hero book by Kyle Keech.">
+<meta property="og:title" content="Play (tf) Along">
+<meta property="og:description" content="MH tried doing things the nice way! A Muscle Hero book by Kyle Keech.">
+<meta property="og:image" content="https://muscleherohq.fit/play-along/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+.chapter{scroll-margin-top:16px}
+.simpler+.simpler{margin-top:12px}
+:root{--paper:#f7f1e3;--paper-2:#efe6d0;--ink:#1b1f2a;--muted:#5b5f6b;--red:#d63a2f;--yellow:#f2b81f;--teal:#1f9e8f;--line:#cfd8e6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.6;background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px),var(--paper)}
+.marker{font-family:"Permanent Marker",cursive;font-weight:400}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.cut{background:#fffdf7;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink)}
+header{border-bottom:3px solid var(--ink);background:rgba(247,241,227,.95)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.badge{width:36px;height:36px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:13px}
+.hero{padding:44px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:48px;align-items:center}
+.cover{width:100%;aspect-ratio:2/3;position:relative;overflow:hidden;border:3px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-1.5deg);background:#f6dfb0}
+.cover-inner{position:absolute;left:0;top:0;width:800px;height:1200px;transform-origin:0 0;background:#f6dfb0;font-family:"Nunito",sans-serif;color:var(--ink)}
+.kicker{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 14px;border-radius:8px;font-weight:900;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(46px,7vw,84px);line-height:1;margin:14px 0 6px}
+h1 .r{color:var(--red)}
+.sub{font-weight:900;font-size:21px;margin:0 0 18px}
+.lead{font-size:19px;margin:0 0 14px}
+.by{font-family:"Permanent Marker",cursive;font-size:24px;color:var(--red);margin:0}
+section{padding:30px 0}
+h2{font-size:clamp(30px,4vw,42px);margin:0 0 18px;line-height:1.05}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{padding:22px}
+.card h3{margin:0 0 6px;font-size:22px}
+.card p{margin:0;color:var(--muted)}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.chapters li{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.chapters .n{font-family:"Permanent Marker",cursive;color:var(--red);font-size:22px;margin-right:10px}
+.chapters h3{margin:0;font-size:21px;display:inline}
+.tag{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--yellow)}
+.tag.later{background:#fff}
+.intro{padding:30px 34px;max-width:760px;margin:0 auto;font-size:19px;transform:rotate(.6deg)}
+.intro p{margin:0 0 14px}
+.intro-open{font-size:clamp(30px,4.4vw,44px);line-height:1.1;color:var(--red)}
+.intro-close{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin-top:20px!important}
+.sig{font-weight:900;color:var(--muted);text-align:right;margin:0!important}
+.chapter{padding:34px 38px;max-width:820px;margin:0 auto;font-size:19px;line-height:1.7}
+.chapter p{margin:0 0 16px}
+.chapter h2{margin:0 0 20px}
+.ch-num{font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-size:14px;margin:0 0 4px!important}
+.beat{font-family:"Permanent Marker",cursive;font-size:26px;line-height:1.2}
+.simpler{background:var(--paper-2);border-left:6px solid var(--teal);padding:14px 16px;border-radius:6px;margin-top:22px;font-weight:700}
+.simpler b{display:block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+@media(max-width:600px){.chapter{padding:24px 20px}}
+.scene{padding:16px;max-width:900px;margin:0 auto}
+.scene .player{border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.scene video{width:100%;height:100%;display:block;object-fit:contain;background:#111}
+.scene p{margin:14px 4px 2px;color:var(--muted);font-size:17px}
+.chapters li:has(.ch-link){padding:0}
+.ch-link{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;text-decoration:none;color:inherit;border-radius:12px}
+.ch-link:hover h3,.ch-link:focus-visible h3{color:var(--red);text-decoration:underline}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+footer{border-top:3px solid var(--ink);padding:30px 0 44px;margin-top:30px}
+.stain{font-family:"Permanent Marker",cursive;color:var(--red)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.cover{max-width:360px;margin:0 auto}.cast{grid-template-columns:1fr}}
+</style>
+<style>.cover img{width:100%;height:100%;object-fit:cover;display:block}.support{padding:26px 30px;max-width:760px;margin:0 auto;text-align:center}.btn{display:inline-block;margin:8px;padding:12px 22px;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);color:var(--ink);font-weight:900;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header><div class="wrap"><div class="badge">MH</div><span class="marker" style="font-size:21px">Paper Hero Club Books</span></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="cover"><img src="cover.jpg" alt="Play (tf) Along cover: Muscle Hero asks Bull 'Pretty please?'"></div>
+<div>
+<span class="kicker">A Muscle Hero Book · NEW</span>
+<h1 class="marker">Play <span class="r">(tf)</span> Along</h1>
+<p class="sub">MH tried doing things the nice way!</p>
+<p class="lead">Muscle Hero asked nicely. He said please. He said pretty please. Bull had other plans. This is the story of what happens when being gentle isn't working, and you still refuse to stop caring.</p>
+<p class="by">by Kyle Keech</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<article class="cut intro">
+<p class="intro-open marker">I tried to handle you with care.</p>
+<p>That's the whole book, really. Muscle Hero to Bull, one paper hero to the loudest thing in his head. Everything else is just the reps.</p>
+<p class="sig">— Muscle Hero</p>
+</article>
+</div></section>
+
+<section><div class="wrap">
+<article class="cut chapter" id="chapter-1">
+<p class="ch-num">Chapter 1</p>
+<h2 class="marker">Pretty Please</h2>
+<p>Muscle Hero had a plan, and the plan was manners.</p>
+<p>He knocked on Bull's stall with one crutch. Gently. Like a man delivering a cake. "Morning, Bull. I was thinking we could train together today. Maybe nobody gets charged. Maybe nobody gets gored. Just an idea."</p>
+<p>Bull snorted. Steam came out of both ears. That was a no.</p>
+<p>"Okay," said Muscle Hero. "What if I say please?"</p>
+<p>Bull scraped a hoof. Dust everywhere.</p>
+<p>"Pretty please?"</p>
+<p>Bull charged.</p>
+<p class="beat">Muscle Hero hit the ground, crutches flying, cape over his face.</p>
+<p>He lay there for a second, looking at the sky. Then he said it, quiet, to nobody and to Bull at the same time:</p>
+<p class="beat">"I tried to handle you with care."</p>
+<p>And here's the part that matters. He meant it. He wasn't being sarcastic. Okay, maybe a little sarcastic. But under the sarcasm was the truth: being nice wasn't a mistake. Being nice was the right rep, even when the other side didn't play along.</p>
+<p>He picked up his crutches. One. Two. Stood up. Brushed off the cape.</p>
+<p>"Same time tomorrow?" he asked.</p>
+<p>Bull didn't answer. But he didn't charge either.</p>
+<p>That counts.</p>
+<div class="simpler"><b>Try it yourself</b>Think of someone, or something in your head, that doesn't play along no matter how nicely you ask. Write one sentence starting with "I tried to handle you with care…" Then write what you'll do tomorrow anyway.</div>
+<div class="simpler"><b>Simpler line</b>Kind isn't weak. Kind is a rep.</div>
+</article>
+</div></section>
+
+<section><div class="wrap">
+<h2 class="marker">Meet the Cast</h2>
+<div class="cast">
+<article class="card cut"><h3>Muscle Hero</h3><p>Forearm crutches, big heart, bigger sarcasm. He tries the nice way first, every time.</p></article>
+<article class="card cut"><h3>Bull</h3><p>Loud, stubborn, allergic to "please." Muscle Hero keeps him around anyway, because iron sharpens iron.</p></article>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2 class="marker">Chapters</h2>
+<ol class="chapters">
+<li class="cut"><a class="ch-link" href="#chapter-1"><div><span class="n">1</span><h3>Pretty Please</h3></div><span class="tag">Read now ↑</span></a></li>
+<li class="cut"><div><span class="n">?</span><h3>Handle With Care</h3></div><span class="tag later">Coming later</span></li>
+</ol>
+<p class="note">New chapters get added here as they're written.</p>
+</div></section>
+
+<section><div class="wrap">
+<article class="cut support">
+<h2 class="marker">Support the Author</h2>
+<p>If this book helped you, you can tip Kyle directly. Every tip keeps new chapters and episodes coming.</p>
+<a class="btn" href="https://venmo.com/u/Kyle-Keech-3" target="_blank" rel="noopener">Tip on Venmo @kyle-keech-3</a>
+<a class="btn" href="/">Back to Muscle Hero HQ</a>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="marker" style="font-size:22px">Paper Hero Club</div><small>Embrace the <span class="stain">stain</span>. Keep pushing. Do it the Muscle Hero way!</small></div></footer>
+</body>
+</html>
