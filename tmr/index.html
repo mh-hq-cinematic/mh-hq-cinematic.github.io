@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T.M.R. – there's simply TOO MANY RULES!</title>
+<meta name="description" content="T.M.R. – there's simply TOO MANY RULES! A Muscle Hero book by Kyle Keech.">
+<meta property="og:title" content="T.M.R. – there's simply TOO MANY RULES!">
+<meta property="og:description" content="Say hello to my little rulebook. Muscle Hero and Foxy Fax take on a world with too many rules.">
+<meta property="og:image" content="https://muscleherohq.fit/tmr/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+.chapter{scroll-margin-top:16px}
+.simpler+.simpler{margin-top:12px}
+:root{--paper:#f7f1e3;--paper-2:#efe6d0;--ink:#1b1f2a;--muted:#5b5f6b;--red:#d63a2f;--yellow:#f2b81f;--teal:#1f9e8f;--line:#cfd8e6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.6;background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px),var(--paper)}
+.marker{font-family:"Permanent Marker",cursive;font-weight:400}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.cut{background:#fffdf7;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink)}
+header{border-bottom:3px solid var(--ink);background:rgba(247,241,227,.95)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.badge{width:36px;height:36px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:13px}
+.hero{padding:44px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:48px;align-items:center}
+.cover{width:100%;aspect-ratio:2/3;position:relative;overflow:hidden;border:3px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-1.5deg);background:#f6dfb0}
+.cover-inner{position:absolute;left:0;top:0;width:800px;height:1200px;transform-origin:0 0;background:#f6dfb0;font-family:"Nunito",sans-serif;color:var(--ink)}
+.kicker{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 14px;border-radius:8px;font-weight:900;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(46px,7vw,84px);line-height:1;margin:14px 0 6px}
+h1 .r{color:var(--red)}
+.sub{font-weight:900;font-size:21px;margin:0 0 18px}
+.lead{font-size:19px;margin:0 0 14px}
+.by{font-family:"Permanent Marker",cursive;font-size:24px;color:var(--red);margin:0}
+section{padding:30px 0}
+h2{font-size:clamp(30px,4vw,42px);margin:0 0 18px;line-height:1.05}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{padding:22px}
+.card h3{margin:0 0 6px;font-size:22px}
+.card p{margin:0;color:var(--muted)}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.chapters li{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.chapters .n{font-family:"Permanent Marker",cursive;color:var(--red);font-size:22px;margin-right:10px}
+.chapters h3{margin:0;font-size:21px;display:inline}
+.tag{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--yellow)}
+.tag.later{background:#fff}
+.intro{padding:30px 34px;max-width:760px;margin:0 auto;font-size:19px;transform:rotate(.6deg)}
+.intro p{margin:0 0 14px}
+.intro-open{font-size:clamp(30px,4.4vw,44px);line-height:1.1;color:var(--red)}
+.intro-close{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin-top:20px!important}
+.sig{font-weight:900;color:var(--muted);text-align:right;margin:0!important}
+.chapter{padding:34px 38px;max-width:820px;margin:0 auto;font-size:19px;line-height:1.7}
+.chapter p{margin:0 0 16px}
+.chapter h2{margin:0 0 20px}
+.ch-num{font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-size:14px;margin:0 0 4px!important}
+.beat{font-family:"Permanent Marker",cursive;font-size:26px;line-height:1.2}
+.simpler{background:var(--paper-2);border-left:6px solid var(--teal);padding:14px 16px;border-radius:6px;margin-top:22px;font-weight:700}
+.simpler b{display:block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+@media(max-width:600px){.chapter{padding:24px 20px}}
+.scene{padding:16px;max-width:900px;margin:0 auto}
+.scene .player{border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.scene video{width:100%;height:100%;display:block;object-fit:contain;background:#111}
+.scene p{margin:14px 4px 2px;color:var(--muted);font-size:17px}
+.chapters li:has(.ch-link){padding:0}
+.ch-link{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;text-decoration:none;color:inherit;border-radius:12px}
+.ch-link:hover h3,.ch-link:focus-visible h3{color:var(--red);text-decoration:underline}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+footer{border-top:3px solid var(--ink);padding:30px 0 44px;margin-top:30px}
+.stain{font-family:"Permanent Marker",cursive;color:var(--red)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.cover{max-width:360px;margin:0 auto}.cast{grid-template-columns:1fr}}
+</style>
+<style>.cover img{width:100%;height:100%;object-fit:cover;display:block}.support{padding:26px 30px;max-width:760px;margin:0 auto;text-align:center}.btn{display:inline-block;margin:8px;padding:12px 22px;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);color:var(--ink);font-weight:900;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header><div class="wrap"><div class="badge">MH</div><span class="marker" style="font-size:21px">Paper Hero Club Books</span></div></header>
+<div class="able-gift" style="padding:14px 16px 0;text-align:center"><a href="https://connect.vestwell.com/gifting/paable/qjuPHdABHkyi8pQYlgkdFA/start" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;max-width:460px;margin:0 auto;padding:12px 16px;background:#1f9e8f;color:#fff;border:3px solid #1b1f2a;border-radius:12px;box-shadow:5px 5px 0 #1b1f2a;text-decoration:none;text-align:left;font-family:Nunito,system-ui,sans-serif"><span style="width:44px;height:44px;border-radius:50%;background:#f2b81f;border:3px solid #1b1f2a;display:grid;place-items:center;color:#1b1f2a;font-weight:900;font-size:14px;flex:none">MH</span><span><span style="display:block;font-weight:900;font-size:17px">Power up Kyle's future</span><span style="display:block;font-size:13px">Gift to his ABLE account. It powers this book, as well as the others.</span></span><span style="margin-left:auto;font-size:22px;font-weight:900">&rarr;</span></a></div>
+
+<main>
+<section class="hero"><div class="wrap">
+<div class="cover"><img src="cover.jpg" alt="T.M.R. cover: Muscle Hero and Foxy Fax standing shoulder to shoulder, holding Rule-O-Matic blasters, with rule slips flying"></div>
+<div>
+<span class="kicker">A Muscle Hero Book · DRAFT</span>
+<h1 class="marker">T.M.<span class="r">R.</span></h1>
+<p class="sub">there's simply TOO MANY RULES!</p>
+<p class="lead">Discipline and chivalry used to be the only rules that mattered. Now there are 9,001 more. So Muscle Hero and Foxy Fax grab their Rule-O-Matics and fire every silly rule right back where it came from. Let's just say... there are TOO MANY RULES!</p>
+<p class="by">by Kyle Keech</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2 class="marker">Chapters</h2>
+<ol class="chapters">
+<li class="cut"><a class="ch-link" href="#ch1"><div><span class="n">1</span><h3>The Old Rules</h3></div><span class="tag">Read now</span></a></li>
+<li class="cut"><div><span class="n">2</span><h3>Say Hello to My Little Rulebook</h3></div><span class="tag later">Writing now</span></li>
+</ol>
+<p class="note">New chapters get added here as they're written.</p>
+</div></section>
+
+<section><div class="wrap">
+<article class="cut chapter" id="ch1">
+<p class="ch-num">Chapter 1</p>
+<h2 class="marker">The Old Rules</h2>
+<p>I'll be honest with you. I miss the old rules.</p>
+<p>Not the 9,001 new ones. Not Form 27-B. Not the sign that says you can't sit on the bench because the bench is "decorative." I mean the old, simple ones. The ones nobody had to print.</p>
+<p>Hold the door. Say please. Stand up when someone walks in the room. Show up early, train when nobody's watching, and finish what you start, even if you finish it last, on crutches, with mud up to your eyebrows.</p>
+<p>That second list used to have a name. Two names, really: <b>discipline</b> and <b>chivalry.</b></p>
+<p>Discipline is doing the hard thing quietly, every day, for years, with no applause. I know a little about that. I've spent decades rebuilding a body that a brain injury tried to cancel. Nobody hands out trophies for the 4,000th sit-to-stand. You just do it, because the rep is the point.</p>
+<p>Chivalry is discipline pointed at other people. It's the guy who carries your bag without making it weird. It's writing someone a real letter. It's protecting someone's feelings even when nobody would know if you didn't.</p>
+<p>And somewhere along the way, both of them got... uncool.</p>
+<p>Discipline got called "intense." Chivalry got called "cringe." Holding the door became a social risk. Writing a love poem became something you hide in a drawer. Being sweet started to look like being soft, and being soft started to look like losing.</p>
+<p>Meanwhile, the rulebook got thicker. Not with good rules. With weird ones. Rules about what you can't say, can't wear, can't feel, can't post, can't try. Rules written by people who never ran a single Spartan race, telling the rest of us exactly how far to step out of line.</p>
+<p>That's a shame. That's a real shame.</p>
+<p>Foxy Fax leans in the doorway while I write this. "You're doing the grumpy-old-hero voice again," she says.</p>
+<p>"I'm not grumpy," I tell her. "I'm <i>disciplined.</i> It just sounds like grumpy to people who skip leg day."</p>
+<p>She laughs. She gets it. She always gets it.</p>
+<p>Here's the part that stings. For about twenty-five years, I tried to deliver the sweet version. Love letters from a hospital bed. Poems taped across a whole wall. Paper heroes with big hearts and bigger hugs. Valentine's-card charming. Innocent on purpose.</p>
+<p>And the world kept saying, more or less: <i>too soft. Too much. Toughen up.</i></p>
+<p>So, as much as it pains me... fine.</p>
+<p>Foxy and I went to the supply closet. We found two very large, very loud, very official-looking pieces of equipment. We call them Rule-O-Matics. They don't fire bullets. They fire rules. Every silly one ever written, right back where it came from.</p>
+<p>"Say hello to my little rulebook," Foxy says, practicing her line.</p>
+<p>"Not yet," I tell her. "Chapter two."</p>
+<p>Because before we give them what they asked for, I want one thing on the record.</p>
+<p>If this book gets loud, if it gets sarcastic, if it gets a little wild, I hope you remember the other guy. The one with the love letters. The one who held the door. The sweetness and the innocence I spent decades trying to deliver didn't go anywhere. It's just wearing a cape and holding something heavy now.</p>
+<p>Discipline taught me to keep showing up. Chivalry taught me who to show up for.</p>
+<p>And this book? This book is me showing up.</p>
+<div class="simpler"><b>Simpler</b>Discipline and chivalry deserve more respect than they get. If I get loud now, remember the sweet guy is still in here.</div>
+</article>
+</div></section>
+<section><div class="wrap">
+<article class="cut support">
+<h2 class="marker">Support the Author</h2>
+<p>If this book helped you, you can tip Kyle directly. Every tip keeps new chapters and episodes coming.</p>
+<a class="btn" href="https://venmo.com/u/Kyle-Keech-3" target="_blank" rel="noopener">Tip on Venmo @kyle-keech-3</a>
+<a class="btn" href="/">Back to Muscle Hero HQ</a>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="marker" style="font-size:22px">Paper Hero Club</div><small>Embrace the <span class="stain">stain</span>. Keep pushing. Do it the Muscle Hero way!</small></div></footer>
+</body>
+</html>
