@@ -38,7 +38,8 @@ a{color:#2858C8}
 <label for="voiceSel">Voice</label><select id="voiceSel"></select>
 <label for="rate">Speed</label><input id="rate" type="range" min="0.6" max="1.3" step="0.1" value="0.9">
 <div class="row"><button class="go" onclick="speak(document.getElementById('say').value)">▶ Speak it</button><button class="stop" onclick="speechSynthesis.cancel()">■ Stop</button></div>
-<p class="note">Tip: turn your device volume all the way up. If you hear nothing on iPhone or iPad, flip the silent switch off.</p>
+<p class="note"><b>Can't hear it?</b> On iPhone or iPad, turn off Silent mode (the side switch or Action button), then press volume-up <i>while</i> it's speaking. Disconnect AirPods or Bluetooth speakers.</p>
+<p class="note"><b>Making a real call?</b> iPhone and iPad have <b>Live Speech</b>: you type, and it speaks your words straight into the phone or FaceTime call. Turn it on in Settings → Accessibility → Live Speech, then triple-click the side or home button to use it.</p>
 </section>
 
 <section class="card" id="practice">
@@ -71,7 +72,7 @@ a{color:#2858C8}
 const vs=document.getElementById('voiceSel');let voices=[];
 function loadV(){voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));vs.innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name}</option>`).join('')}
 loadV();speechSynthesis.onvoiceschanged=loadV;
-function speak(t){if(!t)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.volume=1;u.rate=+document.getElementById('rate').value;if(voices[vs.value])u.voice=voices[vs.value];speechSynthesis.speak(u)}
+function speak(t){if(!t)return;const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.volume=1;u.rate=+document.getElementById('rate').value;const v=voices[vs.value];if(v)u.voice=v;speechSynthesis.resume();speechSynthesis.speak(u)};if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,250)}else go()}
 const S={
 school:[["Hi, what can I help you with?","Start with your name and the class. Then say what you need, plain and short."],["Okay. Why do you need extra time?","You don't owe your whole story. One sentence is plenty: my disability affects how fast I process or write."],["I'm not sure that's fair to the other students.","Calm and steady: an accommodation makes it fair. It gives me the same chance, not an advantage."],["Alright. Do you have paperwork from the disability office?","Say what you have, or say you'll get it by a date. Then thank them. Rep complete. 💪"]],
 work:[["Hey, you wanted to talk?","Lead with the goal: I want to do my best work, and one change would help."],["What kind of change are you thinking?","Name it clearly: a stool at my station, a later start, written instructions, whatever it is."],["Hmm, I'll have to check with HR.","Ask for a next step: Great, can we follow up by Friday? Should I put it in writing?"],["Sure, send me an email.","Thank them and send the email the same day. Use a Script Card below. Big win! 🏆"]],
