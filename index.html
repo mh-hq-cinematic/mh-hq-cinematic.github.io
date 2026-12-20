@@ -83,7 +83,7 @@ footer .bang{font-size:28px;color:var(--burst)}
 .shelf{max-width:1180px;margin:18px auto 0;padding:0 max(4vw,14px)}
 .shelf h2{margin:0 0 8px;font-size:clamp(26px,3vw,36px);line-height:1}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;-webkit-overflow-scrolling:touch}
-.track.vids a{width:220px}.track.vids img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:8px}
+.track.vids a{width:220px}.track.vids iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;display:block}.track.vids img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:8px}
 .track a{flex:0 0 auto;width:128px;scroll-snap-align:start;text-decoration:none;color:inherit;text-align:center;font-weight:800;font-size:14px;line-height:1.2}
 .track img{width:128px;height:192px;object-fit:cover;border:3px solid #111;box-shadow:5px 5px 0 #111;display:block;margin-bottom:8px;transition:transform .15s}
 .track a:hover img,.track a:focus-visible img{transform:rotate(-2deg) scale(1.04)}
@@ -145,7 +145,7 @@ footer .bang{font-size:28px;color:var(--burst)}
 <h2 class="bang" id="shelf-h">The Bookshelf <span style="font-size:.6em;opacity:.7">swipe →</span></h2>
 <div class="track"><a href="tmr/"><img src="books/tmr.jpg" alt="T.M.R. cover" loading="lazy">T.M.R. · NEW · DRAFT</a><a href="hero-squad/"><img src="books/hero-squad.jpg" alt="Hero Squad Magazine Issue 1 cover" loading="lazy">Hero Squad Magazine · Issue #1</a><a href="listen-bump/"><img src="books/listen-bump.jpg" alt="LB INT: Listen, Bump in the Night cover" loading="lazy">LB INT · NEW · DRAFT</a><a href="play-along/"><img src="books/play-along.jpg" alt="Play (tf) Along cover" loading="lazy">Play (tf) Along · NEW</a><a href="hero-by-my-side/"><img src="books/hero-by-my-side.jpg" alt="A Hero By My Side cover" loading="lazy">A Hero By My Side · DRAFT</a><a href="dont-worry-ill-adapt/"><img src="books/dont-worry-ill-adapt.jpg" alt="Don't Worry, I'll Adapt cover" loading="lazy">Don't Worry, I'll Adapt · NEW</a><a href="childlike-comics/"><img src="books/childlike-comics.jpg" alt="Externalization Through Ccc-CHILDLIKE Comics cover" loading="lazy">Ccc-CHILDLIKE Comics · NEW · all 5 chapters</a><a href="ddophc/"><img src="books/ddophc.jpg" alt="DDoPHC Issue #1 cover" loading="lazy">DDoPHC · NEW</a><a href="paper-heroes/"><img src="books/paper-heroes.jpg" alt="Paper Heroes cover" loading="lazy">Paper Heroes</a><a href="finding-peace/"><img src="books/finding-peace.jpg" alt="Finding Peace cover" loading="lazy">Finding Peace</a><a class="claude" href="https://claude.ai/artifact/NMVmwUKdu9bepS2p8JUKvm" target="_blank" rel="noopener"><img src="books/slow-your-roll.jpg" alt="Slow Your Roll cover" loading="lazy">Slow Your Roll<br><span class="tag">Opens in Claude</span></a><a href="listen-bull/"><img src="books/listen-bull.jpg" alt="Lb, Listen Bull cover" loading="lazy">Lb, Listen Bull</a><a href="pitch-room/"><img src="books/pitch-room.jpg" alt="The Pitch Room cover" loading="lazy">The Pitch Room</a><a href="simpler-lines/"><img src="books/simpler-lines.jpg" alt="Simpler Lines cover" loading="lazy">Simpler Lines</a><a class="soon" aria-disabled="true"><img src="books/tmpc.jpg" alt="TMPC · coming soon cover" loading="lazy">TMPC · coming soon</a></div>
 <h2 class="bang" id="daily-h" style="margin-top:6px">Daily Episodes <span style="font-size:.6em;opacity:.7">swipe →</span></h2>
-<div class="track vids"><a href="https://youtu.be/Grt8MedtOrI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/Grt8MedtOrI/hqdefault.jpg" alt="Muscle Hero Gets Sucked Into His Own Game" loading="lazy">Muscle Hero Gets Sucked Into His Own Game · NEW</a></div>
+<div class="track vids"><a href="https://youtu.be/Grt8MedtOrI" data-yt="Grt8MedtOrI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/Grt8MedtOrI/hqdefault.jpg" alt="Muscle Hero Gets Sucked Into His Own Game" loading="lazy">Muscle Hero Gets Sucked Into His Own Game · NEW</a></div>
 <p style="margin:0 0 12px"><a class="chip" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">⚡ Tip the creator <small>new episode daily</small></a></p>
 <h2 class="bang" style="margin-top:6px">Shops &amp; Allies</h2>
 <div class="shops">
@@ -618,5 +618,6 @@ document.documentElement.style.setProperty('--star',`polygon(${pts.join(',')})`)
 <script>
 
 </script>
+<script>document.querySelectorAll(".track.vids a[data-yt]").forEach(function(a){a.addEventListener("click",function(e){var i=a.querySelector("img");if(!i)return;e.preventDefault();var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+a.dataset.yt+"?autoplay=1&playsinline=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;i.replaceWith(f);a.style.width="min(560px,90vw)";});});</script>
 </body>
 </html>
