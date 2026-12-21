@@ -40,7 +40,7 @@ const mud=H.mud.some(q=>inR(q,p.x,p.z)),ice=H.ice.some(q=>inR(q,p.x,p.z)),f=mud?
 if(hit>.5&&ev)ev('wall',hit);return ns}
 const SMAX=11.5,pw=q=>.5+Math.pow(q,1.35)*(SMAX-.5);
 /* ---------- picture ---------- */
-const G=new THREE.Scene();G.background=new THREE.Color(0x9ad8ff);G.fog=new THREE.Fog(0x9ad8ff,26,70);G.add(new THREE.HemisphereLight(0xffffff,0x6a8a5a,1));const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(6,12,4);G.add(sun);
+const G=new THREE.Scene();G.background=new THREE.Color(0x9ad8ff);G.fog=new THREE.Fog(0x9ad8ff,26,70);G.add(new THREE.HemisphereLight(0xffffff,0x6a8a5a,.82));const sun=new THREE.DirectionalLight(0xffffff,.3);sun.position.set(6,12,4);G.add(sun);
 const cam=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,120);let root=null,movers=[],spinners=[],flag=null,bell=null;
 const lawn=new THREE.Mesh(new THREE.PlaneGeometry(120,120),lam(0x5fae57));lawn.rotation.x=-Math.PI/2;lawn.position.y=-.09;G.add(lawn);
 const SK=[['Paper White',0xffffff,0],['Cape Red',0xe63946,1],['Badge Gold',0xffd23f,3],['Hero Blue',0x2457c8,6],['Bull Teal',0x14a08d,10]];
