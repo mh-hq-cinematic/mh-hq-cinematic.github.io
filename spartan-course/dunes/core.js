@@ -51,7 +51,7 @@ c.spd=nf;const ny=w.ground(c.x,c.z);let sv=(ny-oy)/dt;if(sv<-14)sv=c.gv||0;fall(
 c.turbo=Math.max(0,c.turbo-dt);c.slow=Math.max(0,c.slow-dt);c.shield=Math.max(0,c.shield-dt);
 if(!c.air)for(const p of w.pads)if(Math.hypot(c.x-p.x,c.z-p.z)<p.r){if(c.turbo<.8)ev&&ev('pad');c.turbo=Math.max(c.turbo,1.1)}
 track(w,c);tilt(w,c,dt)}
-function track(w,c){const q=w.near(c.x,c.z);let di=q.i-c.li;if(di>N/2)di-=N;if(di<-N/2)di+=N;if(Math.abs(di)<34&&q.d<45){c.prog+=di/N*w.L;c.li=q.i;c.far=0}else c.far++}
+function track(w,c){const q=w.near(c.x,c.z);let di=q.i-c.li;if(di>N/2)di-=N;if(di<-N/2)di+=N;if(di>-34&&di<110&&q.d<45){c.prog+=di/N*w.L;c.li=q.i;c.far=0}else c.far++}
 function tilt(w,c,dt){const s=Math.sin(c.a),k=Math.cos(c.a),h=1.3;let p=0,r=0;if(!c.air){p=Math.atan2(w.ground(c.x+s*h,c.z+k*h)-w.ground(c.x-s*h,c.z-k*h),2*h);r=Math.atan2(w.terr(c.x-k*h,c.z+s*h)-w.terr(c.x+k*h,c.z-s*h),2*h)}else p=clamp(c.vy*.03,-.35,.3);const f=Math.min(1,dt*(c.air?3:11));c.pitch+=(p-c.pitch)*f;c.roll+=(r-c.roll)*f}
 /* ---------- missions ---------- */
 const ALL=['foxy','eric','wendy','marigold','dot'];
@@ -86,6 +86,7 @@ g.step=(dt,inp)=>{const c=g.me;if(g.state=='count'){const b=Math.ceil(g.cd);g.cd
 const live=g.state=='go';if(live)g.t+=dt;const as=(o.assist==null?.75:o.assist)*(mi&&mi.mk&&mi.k!='any'?.35:mi&&mi.k=='any'?.5:o.mode=='cruise'?.3:1);
 drive(w,c,live?inp:{gas:false,brake:false,steer:0},dt,cl,live?as:1,(k,d)=>{if(k=='land'){if(d.t>.3){if(live){g.air+=d.t;c.nitro=Math.min(1,c.nitro+d.t*.12)}ev('land',d)}if(live&&mi&&mi.k=='haul'&&d.imp>5)g.water-=(d.imp-5)*1.5}else ev(k,d)});
 if(live&&mi&&mi.k=='haul'){if(Math.abs(c.sl)>cl.v*.24)g.water-=8*dt;if(!c.road)g.water-=2.5*dt;if(g.water<=0){g.water=0;end(false,'The bucket is empty. Take the smooth side of the road next time.')}}
+if(live&&c.far>150&&!c.air){if(g.laps||mi&&(mi.k=='duel'||mi.k=='storm')){g.reset();ev('lost')}else{c.li=w.near(c.x,c.z).i;c.far=0}}
 /* rivals */
 for(const q of g.rv){const fin=g.laps&&q.prog>=g.laps*w.L+30,i=((q.prog/w.L*N|0)%N+N)%N;let cv=0;for(let k=4;k<=20;k+=4)cv=Math.max(cv,w.curve((i+k)%N));const gap=c.prog-q.prog;let v=cl.v*cl.ai*q.k*(1-Math.min(.2,cv*5))*clamp(1+gap*.0011,.87,1.13);if(q.slow>0)v*=.42;if(q.turbo>0)v*=1.35;if(fin)v*=.5;q.slow=Math.max(0,q.slow-dt);q.turbo=Math.max(0,q.turbo-dt);
 q.v+=clamp(v-q.v,-22*dt,11*dt);q.lt-=dt;if(q.lt<=0){q.lt=1.5+r()*2.5;q.want=(r()-.5)*8.6}
