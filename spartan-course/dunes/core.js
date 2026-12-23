@@ -112,7 +112,8 @@ g.brain=brain;
 g.step=(dt,inp)=>{const c=g.me;if(g.state=='count'){const b=Math.ceil(g.cd);g.cd-=dt;const a=Math.ceil(g.cd);if(a!=b&&a<=3)ev('count',a);if(g.cd<=0){g.state='go';ev('go')}else{tilt(w,c,dt);return}}
 const live=g.state=='go';if(live)g.t+=dt;const as=(o.assist==null?.75:o.assist)*(bt?0:mi&&mi.mk&&mi.k!='any'?.35:mi&&mi.k=='any'?.5:o.mode=='cruise'?.3:1);
 let cd=cl;if(mi&&mi.mk&&live){const q=g.next();if(q){const x=(q.px||q.x)-c.x,z=(q.pz||q.z)-c.z,D=Math.hypot(x,z);let a=Math.atan2(x,z)-c.a;while(a>Math.PI)a-=6.2832;while(a<-Math.PI)a+=6.2832;if(D<38&&Math.abs(a)>.45)cd=Object.assign({},cl,{v:cl.v*(Math.abs(a)>1?.42:.62)})}}
-if(bt&&live&&o.assist>.3&&Math.abs(inp.steer||0)<.06&&!inp.brake){const b=brain(c,0);inp={steer:b.steer*.85,gas:true,brake:b.brake}}
+if(bt&&live&&!o.pilot&&o.assist>.3&&c.item){let m=.3,d=0;for(const q of g.rv){if(q.out||Math.hypot(q.x-c.x,q.z-c.z)>55)continue;const A=wrap(Math.atan2(q.x-c.x,q.z-c.z)-c.a);if(Math.abs(A)<m){m=Math.abs(A);d=A}}if(d&&Math.abs(inp.steer||0)<.5)inp=Object.assign({},inp,{steer:clamp((inp.steer||0)-d*1.1,-1,1)})}
+if(bt&&live&&o.pilot&&Math.abs(inp.steer||0)<.06&&!inp.brake){const b=brain(c,0);inp={steer:b.steer*.85,gas:true,brake:b.brake}}
 drive(w,c,live?inp:{gas:false,brake:false,steer:0},dt,cd,live?as:1,(k,d)=>{if(k=='land'){if(d.t>.3){if(live){g.air+=d.t;c.nitro=Math.min(1,c.nitro+d.t*.12)}ev('land',d)}if(live&&mi&&mi.k=='haul'&&d.imp>7)g.water-=(d.imp-7)*1.3}else ev(k,d)});
 if(live&&mi&&mi.k=='haul'){if(Math.abs(c.sl)>cl.v*.3)g.water-=8*dt;if(!c.road)g.water-=2.5*dt;if(g.water<=0){g.water=0;end(false,'The bucket is empty. Take the smooth side of the road next time.')}}
 if(live&&c.far>150&&!c.air){if(g.laps||mi&&(mi.k=='duel'||mi.k=='storm')){g.reset();ev('lost')}else{c.li=w.near(c.x,c.z).i;c.far=0}}
