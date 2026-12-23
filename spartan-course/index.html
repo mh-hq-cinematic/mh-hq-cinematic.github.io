@@ -157,4 +157,4 @@ npcs.forEach(n=>{n.m.lookAt(C.position.x,1.25,C.position.z);n.b.rotation.y+=dt*2
 const dd=Math.hypot(n.m.position.x-C.position.x,n.m.position.z-C.position.z);if(dd<3.5&&!n.got)talk(n);n.m.scale.setScalar(1+(playing===n?Math.sin(t/90)*.04:0))});
 gymTick(dt);courseTick(dt);clickables.forEach(o=>{if(o.userData.sign)o.userData.sign.lookAt(C.position.x,o.position.y+.95,C.position.z)});R.render(S,C)})(last);
 </script>
-<script src="golf/golf.js"></script><script src="dunes/core.js?v=6"></script><script src="dunes/dunes.js?v=6"></script></body></html>
+<script src="golf/golf.js"></script><script src="dunes/core.js?v=7"></script><script src="dunes/dunes.js?v=7"></script></body></html>
