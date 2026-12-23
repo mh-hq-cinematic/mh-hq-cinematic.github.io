@@ -71,10 +71,10 @@ function Game(o,ev){const mi=o.mode=='mission'?MISSIONS[o.m]:null,w=makeWorld(mi
 ev=ev||(()=>{});const race=o.mode=='race'||mi&&mi.k=='duel';
 const who=race?(mi?['eric']:o.rivals||ALL):[];const grid=who.length;
 g.me=newCar(w,race?-10-grid*3.2:-10,race?(grid%2?2.6:-2.6):0);g.me.prog=race?-10-grid*3.2:-10;
-who.forEach((n,i)=>{const c=newCar(w,-10-i*3.2,i%2?-2.6:2.6);c.prog=-10-i*3.2;c.n=n;c.k=n=='dot'?.93:mi?1.0:1.01-i*.012;c.lane=c.off;c.lt=0;c.v=0;g.rv.push(c)});
+g.rank=grid+1;who.forEach((n,i)=>{const c=newCar(w,-10-i*3.2,i%2?-2.6:2.6);c.prog=-10-i*3.2;c.n=n;c.k=n=='dot'?.93:mi?1.0:1.01-i*.012;c.lane=c.off;c.lt=0;c.v=0;g.rv.push(c)});
 w.d.box.forEach(q=>[-3.6,0,3.6].forEach(f=>{const e=w.at(q*w.L,f);g.box.push({x:e.x,z:e.z,y:w.ground(e.x,e.z),t:0})}));if(mi&&!race)g.box=[];
 const rc=rng(77);for(let k=0;k<9;k++){const s=(k+.35)/9,f=(rc()-.5)*7;for(let j=0;j<5;j++){const e=w.at(s*w.L+j*5,f+Math.sin(j*.8)*1.5);g.coin.push({x:e.x,z:e.z,y:w.ground(e.x,e.z),t:0})}}
-if(mi&&mi.mk)g.tg=mi.mk(w);if(mi&&mi.k=='storm')g.storm={s:-75};
+if(mi&&mi.mk)g.tg=mi.mk(w);if(mi&&mi.k=='storm')g.storm={s:-85-(o.c==2?25:0)};
 g.next=()=>{if(!g.tg.length)return null;if(mi.k=='seq')return g.tg.find(q=>q.on)||null;if(mi.k=='home'){const f=g.tg.filter(q=>q.on&&q.k=='friend');if(!f.length)return g.tg[g.tg.length-1];return f.reduce((a,b)=>dst(a)<dst(b)?a:b)}const f=g.tg.filter(q=>q.on);return f.length?f.reduce((a,b)=>dst(a)<dst(b)?a:b):null};
 const dst=q=>Math.hypot(q.x-g.me.x,q.z-g.me.z);
 const end=(ok,why)=>{if(g.state=='done')return;g.state='done';g.ok=ok;g.why=why||'';let st=ok?1:0;if(ok){if(mi){const f=mi.t?g.left/(mi.t*(o.c==0?1.3:o.c==2?.88:1)):0;if(mi.t)st=f>.3?3:f>.13?2:1;else if(mi.k=='haul')st=g.water>=80?3:g.water>=50?2:1;else if(mi.k=='storm')st=g.gap>90?3:g.gap>45?2:1;else if(mi.k=='duel'){const d=g.me.prog-g.rv[0].prog;st=d>60?3:d>18?2:1}}else st=g.rank==1?3:g.rank==2?2:g.rank==3?1:0}g.stars=st;ev('end',{ok,st})};
@@ -102,7 +102,7 @@ if(race&&cl.mean){g.mean-=dt*cl.mean;if(g.mean<=0){g.mean=9+r()*7;const f=g.rv.f
 /* goals */
 if(mi&&mi.mk){const nx=g.next();for(const q of g.tg){if(!q.on||(mi.k=='seq'||q.k=='fire')&&q!==nx)continue;if(q.k=='doubt'){q.sw=Math.sin(g.t*1.1+q.s)*2.4;q.px=q.x-Math.cos(q.a)*q.sw;q.pz=q.z+Math.sin(q.a)*q.sw}if(Math.hypot((q.px||q.x)-c.x,(q.pz||q.z)-c.z)<q.r&&c.y-q.y<6){q.on=false;g.got++;c.nitro=Math.min(1,c.nitro+.2);ev('got',q)}}if(!g.tg.some(q=>q.on))end(true)}
 if(mi&&mi.t&&g.state=='go'){g.left-=dt;if(mi.k=='air'&&g.air>=mi.goal)end(true);else if(g.left<=0){g.left=0;end(false,'Out of time. Every rep counts. Go again?')}}
-if(g.storm){const v=cl.v*.86*(1+Math.min(.1,g.t*.0011));g.storm.s+=v*dt;g.gap=c.prog-g.storm.s;if(g.gap>170)g.storm.s=c.prog-170;if(g.gap<0)end(false,'The storm caught you. Shake it off. Next play.')}
+if(g.storm){const v=cl.v*(o.c==2?.80:.86)*(1+Math.min(.1,g.t*.0011));g.storm.s+=v*dt;g.gap=c.prog-g.storm.s;if(g.gap>170)g.storm.s=c.prog-170;if(g.gap<0)end(false,'The storm caught you. Shake it off. Next play.')}
 if(g.laps){const l=Math.floor(Math.max(0,c.prog)/w.L);if(l>(g.lap||0)){g.lap=l;ev('lap',l)}if(c.prog>=g.laps*w.L){if(race){end(mi?g.rank==1:true,mi?'Eric got there first. Iron sharpens iron. Run it back?':'')}else end(true)}}}};
 return g}
 /* robot driver, for testing */
