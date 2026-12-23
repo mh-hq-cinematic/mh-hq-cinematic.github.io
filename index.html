@@ -118,86 +118,58 @@ footer .bang{font-size:28px;color:var(--burst)}
 @media(prefers-reduced-motion:reduce){.ticker-run{animation:none}}
 .ep[hidden]{display:none!important}</style>
 <style>iframe[src*="youtube"]{position:static!important;width:min(320px,100%)!important;height:auto!important;aspect-ratio:16/9;border:0;border-radius:8px;display:block;margin:0 auto}#ytov{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:12px}#ytov iframe{width:min(560px,92vw)!important}#ytov button{font:800 16px sans-serif;padding:8px 18px;border-radius:8px;border:0}</style>
+<style>
+html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
+.rooms{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:safe center;overflow-x:auto;padding:9px 12px;background:#111;border-bottom:3px solid var(--burst);-webkit-overflow-scrolling:touch}
+.rooms a{flex:0 0 auto;min-height:42px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;background:#2b2b2b;color:#fff;text-decoration:none;font-weight:800;font-size:15.5px}
+.rooms a:hover,.rooms a:focus-visible{background:var(--burst);color:#111}.rooms a.alt{background:#d7261e}
+.doors{max-width:1100px;margin:18px auto 6px;padding:0 max(4vw,14px);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.doors a{background:var(--c);color:#fff;border:5px solid #111;box-shadow:7px 7px 0 var(--shadow);padding:16px 12px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;transition:transform .15s}
+.doors a:hover,.doors a:focus-visible{transform:translate(-2px,-3px)}
+.doors i{font-style:normal;font-size:38px;line-height:1.1}.doors b{font-weight:400;font-size:clamp(25px,3.6vw,36px);line-height:1.05}.doors span{font-weight:700;font-size:15px;line-height:1.25}
+.room{margin-top:44px}
+.room-h{background:var(--c);color:#fff;border-block:5px solid #111;padding:14px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin-bottom:18px}
+.room-h h2{margin:0;font-size:clamp(38px,6vw,58px);line-height:1;text-shadow:3px 3px 0 #111}.room-h p{margin:0;font-weight:700;font-size:17px}
+.fold{max-width:1100px;margin:0 auto 14px;padding:0 max(4vw,14px)}
+.fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:24px 1fr;align-items:center;gap:2px 14px;min-height:60px;padding:10px 16px;background:var(--panel);border:4px solid #111;box-shadow:5px 5px 0 var(--shadow)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"+";font:800 30px/1 'Nunito',sans-serif;width:24px;text-align:center;color:var(--red)}.fold[open]>summary::before{content:"\2212"}
+.fold>summary span{grid-column:2}.fold>summary b{font-weight:400;font-size:26px;line-height:1}.fold>summary span{font-weight:700;opacity:.8;font-size:15px}
+.fold[open]>summary{margin-bottom:18px}.fold .shelf{padding:0;margin-bottom:18px}
+@media(max-width:560px){.doors{grid-template-columns:1fr 1fr;gap:12px}.room{margin-top:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <a class="ticker" href="hero-squad/" aria-label="New: Hero Squad Magazine Issue 1, proudly supporting IM ABLE Foundation"><div class="ticker-run" aria-hidden="true"><span><img src="hero-squad/tick.png" alt="">★ <b>NEW</b> · HERO SQUAD MAGAZINE Issue #1 · Proudly supporting IM ABLE Foundation · No excuses, just move! →</span><span><img src="hero-squad/tick.png" alt="">★ <b>NEW</b> · HERO SQUAD MAGAZINE Issue #1 · Proudly supporting IM ABLE Foundation · No excuses, just move! →</span><span><img src="hero-squad/tick.png" alt="">★ <b>NEW</b> · HERO SQUAD MAGAZINE Issue #1 · Proudly supporting IM ABLE Foundation · No excuses, just move! →</span><span><img src="hero-squad/tick.png" alt="">★ <b>NEW</b> · HERO SQUAD MAGAZINE Issue #1 · Proudly supporting IM ABLE Foundation · No excuses, just move! →</span><span><img src="hero-squad/tick.png" alt="">★ <b>NEW</b> · HERO SQUAD MAGAZINE Issue #1 · Proudly supporting IM ABLE Foundation · No excuses, just move! →</span><span><img src="hero-squad/tick.png" alt="">★ <b>NEW</b> · HERO SQUAD MAGAZINE Issue #1 · Proudly supporting IM ABLE Foundation · No excuses, just move! →</span><span><img src="hero-squad/tick.png" alt="">★ <b>NEW</b> · HERO SQUAD MAGAZINE Issue #1 · Proudly supporting IM ABLE Foundation · No excuses, just move! →</span><span><img src="hero-squad/tick.png" alt="">★ <b>NEW</b> · HERO SQUAD MAGAZINE Issue #1 · Proudly supporting IM ABLE Foundation · No excuses, just move! →</span></div></a>
 <a href="https://connect.vestwell.com/gifting/paable/qjuPHdABHkyi8pQYlgkdFA/start" style="display:block;background:#0f8a7e;color:#fff;text-align:center;text-decoration:none;padding:12px 16px;font:700 17px/1.35 system-ui,sans-serif;border-bottom:3px solid #111">💪 Gift to my PA ABLE account. <span style="font-weight:400">Pennsylvania taxpayers may be able to deduct ABLE gifts on their state income tax return.</span> <u>Gift now ↗</u></a>
-<a href="https://www.facebook.com/452349391532391" target="_blank" rel="noopener" style="display:block;background:#1877F2;color:#fff;text-align:center;text-decoration:none;padding:12px 16px;font:700 17px/1.35 system-ui,sans-serif;border-bottom:3px solid #111">👍 LIKE Muscle Hero HQ on Facebook. <span style="font-weight:400">New shorts, Spartan training and real recovery wins.</span> <u>Like the page ↗</u></a>
-<div style="max-width:1180px;margin:14px auto;padding:0 14px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center">
-<div style="background:#fffdf3;border:2px solid #111;border-radius:6px;padding:14px;box-shadow:4px 4px 0 #111;font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:18px;line-height:1.35;color:#222;position:relative;transform:rotate(-2deg);flex:1 1 240px;max-width:300px"><span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:70px;height:20px;background:#f5d76ecc"></span><img src="img/mh-guide.jpg" alt="Muscle Hero paper cutout" style="width:96px;float:left;margin:0 10px 6px 0;border-radius:8px">
-<b style="color:#d7261e">Real talk from the “kid” behind the cape:</b><br>Asking for help scares me more than any Spartan wall. After my brain injury at 13, "I've got it" became my favorite lie. So I built a paper version of me who's brave enough to ask for me.</div>
-<div style="flex:2 1 520px;max-width:720px;min-width:min(100%,300px)"><div style="position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:3px solid #111;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/skyOpXL0MLc?playsinline=1" title="Muscle Hero Explains: The Power-Up Button (PA ABLE Gifts)" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p style="text-align:center;margin:8px 0 0;font-weight:700">🎬 Muscle Hero explains the teal ABLE gift button (2-minute cartoon)</p></div>
-<div style="background:#fffdf3;border:2px solid #111;border-radius:6px;padding:14px;box-shadow:4px 4px 0 #111;font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:18px;line-height:1.35;color:#222;position:relative;transform:rotate(2deg);flex:1 1 240px;max-width:300px"><span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:70px;height:20px;background:#f5d76ecc"></span><img src="img/ren-guide.jpg" alt="Speckled Ren paper cutout" style="width:96px;float:right;margin:0 0 6px 10px;border-radius:8px">
-<b style="color:#0f8a7e">Speckled Ren says:</b><br>"That wasn't too much. That was brave."<br><span style="font-size:15px">The teal button gifts to Kyle's PA ABLE savings: money for life with a disability that won't cost him his benefits. PA taxpayers may be able to deduct it. 💚</span></div>
-</div>
-
-<nav class="pagetabs" style="display:flex;gap:8px;justify-content:center;padding:10px;background:#111;font:600 16px system-ui"><a href="/" aria-current="page" style="color:#111;background:#ffd440;padding:8px 16px;border-radius:8px;text-decoration:none">Muscle Hero HQ</a><a href="book/" style="color:#fff;background:#d7261e;padding:8px 16px;border-radius:8px;text-decoration:none">The Book &amp; Goal</a></nav>
+<nav class="rooms" aria-label="Rooms"><a href="#watch">Watch</a><a href="#read">Read</a><a href="#tools">Free Tools</a><a href="#shop">Shop</a><a href="#hire">For Business</a><a href="#support">Support</a><a href="book/" class="alt">Book &amp; Goal</a></nav>
 <header>
 <div>
 <h1 class="bang">Kyle Keech <span>presents</span> <a href="https://muscleherohq.fit" style="color:inherit;text-decoration:none;white-space:nowrap">MuscleHeroHQ.fit</a></h1>
 <p>Adaptive athlete · Brain injury survivor · Creator of the Paper Hero Club</p>
 </div>
-<div class="tool-row"><a class="btn tool-green" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">Shop merch</a><span style="display:inline-flex;flex-direction:column;align-items:stretch;gap:8px"><a class="btn" style="background:#d7261e;color:#fff" href="https://paperheroclub-shop.fourthwall.com/collections/hero-squad-x-im-able" target="_blank" rel="noopener">Hero Squad x IM ABLE</a><a class="btn" style="background:#172240;color:#ffd440" href="https://www.youtube.com/playlist?list=PLWIu8wFPD8oM" target="_blank" rel="noopener">▶ Watch Hero Squad</a></span><a class="btn tool-blue" href="https://connect.vestwell.com/gifting/paable/qjuPHdABHkyi8pQYlgkdFA/start" target="_blank" rel="noopener">Sponsor/ Support</a><span style="display:inline-flex;flex-direction:column;align-items:stretch;gap:8px"><a class="btn" href="https://venmo.com/u/Kyle-keech-3">Tip w/ Venmo</a><a class="btn" style="background:#ffd440;color:#7a0f12" href="spartan-course/">⚔️ Play MH Spartan Course</a></span><a class="tee-btn" href="https://paperheroclub-shop.fourthwall.com/products/mmm-more-than-able-mable-street-gym-tee" target="_blank" rel="noopener"><img src="merch/kyle-mable-tee.jpg" alt="Kyle as Muscle Hero wearing the MMM More Than Able Mable Street Gym tee"><span>NEW TEE →</span></a><a class="tee-btn vid-btn" href="https://youtu.be/901inkZ3vu0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/901inkZ3vu0/hqdefault.jpg" alt="Watch the newest Paper Hero Club video on YouTube"><span>▶ WATCH →</span></a></div>
+<div class="tool-row"><a class="btn" href="https://venmo.com/u/Kyle-keech-3">Tip w/ Venmo</a><a class="btn tool-green" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">Shop merch</a><a class="btn" style="background:#ffd440;color:#7a0f12" href="spartan-course/">⚔️ Play MH Spartan Course</a></div>
 </header>
-
 <p class="tag bang">Hard stories. Paper heroes. Real comebacks.</p>
-
-<section class="shelf" aria-labelledby="shelf-h">
-<h2 class="bang" id="shelf-h">The Bookshelf <span style="font-size:.6em;opacity:.7">swipe →</span></h2>
-<div class="track"><a href="sideways/"><img src="books/sideways.jpg" alt="Sideways Still Counts cover" loading="lazy">Sideways Still Counts · NEW · narrated</a><a href="tmr/"><img src="books/tmr.jpg" alt="T.M.R. cover" loading="lazy">T.M.R. · NEW · DRAFT</a><a href="hero-squad/"><img src="books/hero-squad.jpg" alt="Hero Squad Magazine Issue 1 cover" loading="lazy">Hero Squad Magazine · Issue #1</a><a href="listen-bump/"><img src="books/listen-bump.jpg" alt="LB INT: Listen, Bump in the Night cover" loading="lazy">LB INT · NEW · DRAFT</a><a href="play-along/"><img src="books/play-along.jpg" alt="Play (tf) Along cover" loading="lazy">Play (tf) Along · NEW</a><a href="hero-by-my-side/"><img src="books/hero-by-my-side.jpg" alt="A Hero By My Side cover" loading="lazy">A Hero By My Side · DRAFT</a><a href="dont-worry-ill-adapt/"><img src="books/dont-worry-ill-adapt.jpg" alt="Don't Worry, I'll Adapt cover" loading="lazy">Don't Worry, I'll Adapt · NEW</a><a href="childlike-comics/"><img src="books/childlike-comics.jpg" alt="Externalization Through Ccc-CHILDLIKE Comics cover" loading="lazy">Ccc-CHILDLIKE Comics · NEW · all 5 chapters</a><a href="ddophc/"><img src="books/ddophc.jpg" alt="DDoPHC Issue #1 cover" loading="lazy">DDoPHC · NEW</a><a href="paper-heroes/"><img src="books/paper-heroes.jpg" alt="Paper Heroes cover" loading="lazy">Paper Heroes</a><a href="finding-peace/"><img src="books/finding-peace.jpg" alt="Finding Peace cover" loading="lazy">Finding Peace</a><a class="claude" href="https://claude.ai/artifact/NMVmwUKdu9bepS2p8JUKvm" target="_blank" rel="noopener"><img src="books/slow-your-roll.jpg" alt="Slow Your Roll cover" loading="lazy">Slow Your Roll<br><span class="tag">Opens in Claude</span></a><a href="listen-bull/"><img src="books/listen-bull.jpg" alt="Lb, Listen Bull cover" loading="lazy">Lb, Listen Bull</a><a href="pitch-room/"><img src="books/pitch-room.jpg" alt="The Pitch Room cover" loading="lazy">The Pitch Room</a><a href="simpler-lines/"><img src="books/simpler-lines.jpg" alt="Simpler Lines cover" loading="lazy">Simpler Lines</a><a class="soon" aria-disabled="true"><img src="books/tmpc.jpg" alt="TMPC · coming soon cover" loading="lazy">TMPC · coming soon</a></div>
-<h2 class="bang" id="daily-h" style="margin-top:6px">Daily Episodes <span style="font-size:.6em;opacity:.7">swipe →</span></h2>
-<div class="track vids"><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/_3k25iyjYA8?playsinline=1&rel=0" title="Kyle's Cashews Ep 3: The Snowman Who Shoveled Back" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Kyle's Cashews Ep 3 · The Snowman Who Shoveled Back<span style="display:block;font-weight:500;font-size:.88em;line-height:1.35;margin-top:4px">A snow tornado, a giant snowman, and Drew from <a href="https://charlestownpaving.com" target="_blank" rel="noopener">Charlestown Paving</a> to the rescue.</span></div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/AE83mpavn84?playsinline=1&rel=0" title="Muscle Hero Helps Adam Start a Cat Rescue Instagram" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Muscle Hero Helps Adam · Cat Rescue Instagram</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/jTdYtMluqKI?playsinline=1&rel=0" title="Mini Golf in the Spartan Game: Hero Golf promo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Mini Golf in My Spartan Game · <a href="/spartan-course/">Play free</a></div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/W4scM2QM6YA?playsinline=1&rel=0" title="Turn Bad Days Into Inventory: Muscle Hero Means Business 3" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Turn Bad Days Into Inventory · Means Business #3</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/wxdJMpJJk60?playsinline=1&rel=0" title="Pitching Scared: Muscle Hero Means Business 2" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Pitching Scared · Means Business #2</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/V-dN69ArKH4?playsinline=1&rel=0" title="My First Customer: Muscle Hero Means Business 1" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>My First Customer · Means Business #1</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/mLpkXOHlSqw?playsinline=1&rel=0" title="Real Heroes (original song)" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Real Heroes · NEW SONG</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/3gK1yFJ2Og8?playsinline=1&rel=0" title="Sideways Still Counts" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Sideways Still Counts</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/LPXluAG04sM?playsinline=1&rel=0" title="Muscle Hero, Dynamite Artist" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Muscle Hero, Dynamite Artist</div><div class="ep"><iframe src="https://www.youtube.com/embed/Grt8MedtOrI?playsinline=1&playsinline=1&rel=0" title="Muscle Hero Gets Sucked Into His Own Game" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Muscle Hero Gets Sucked Into His Own Game</div></div>
-<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px"><a class="chip" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">⚡ Tip the creator <small>new episode daily</small></a>
-<a class="chip" href="https://claude.ai/referral/cmkWjCFDDQ" target="_blank" rel="noopener">🎟️ Try Claude free <small>7-day guest pass</small></a></div>
-<p class="note" style="margin:0 0 14px;max-width:760px">Claude helps me make these episodes. The pass is for people who have never had a paid Claude plan or free trial. Card required, and it renews as a paid plan unless you cancel in time. Passes are limited. I may get a reward if you subscribe.</p>
-<h2 class="bang" style="margin-top:6px">Shops &amp; Allies</h2>
-<div class="shops">
-<a class="chip" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">🛍️ Paper Hero Shop</a>
-<a class="chip" href="https://paperheroclub-shop.fourthwall.com/collections/rens-corner" target="_blank" rel="noopener">🌸 Ren's Corner</a>
-<a class="chip" href="https://paperheroclub-shop.fourthwall.com/products/paper-hero-cutout-pack-vol-1" target="_blank" rel="noopener">✂️ Cutout Pack</a>
-<a class="chip" href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener">💪 LiveGood <small>member link</small></a>
-<a class="chip" href="https://www.lifewave.com/2380234" target="_blank" rel="noopener">⚡ LifeWave <small>member link</small></a>
-<a class="chip allies" href="allies/">🤝 Hero Allies</a>
-<a class="chip" href="https://paperheroclub-shop.fourthwall.com/collections/ddophc" target="_blank" rel="noopener">📰 DDoPHC Gear</a>
-</div>
-<h2 class="bang" id="hero-fuel" style="margin-top:18px">Hero Fuel</h2>
-<p style="margin:0 0 10px;max-width:760px">What's in my training routine. Tap a card to see it.</p>
-<div class="fuel">
-<a href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener"><img src="herofuel/livegood-creatine.jpg" alt="Hero Fuel card: Muscle Hero with a cheering creatine tub sidekick. Kyle is a LiveGood member." loading="lazy" width="1200" height="900"><span>LiveGood Creatine + HMB →</span></a>
-<a href="https://www.lifewave.com/2380234/store/product/39000.022.009" target="_blank" rel="noopener"><img src="herofuel/lifewave-patch.jpg" alt="Hero Fuel card: Muscle Hero with a smiling white patch sidekick. Kyle is a LifeWave member." loading="lazy" width="1200" height="900"><span>LifeWave X39 Patches →</span></a>
-</div>
-<h3 class="bang" style="margin:16px 0 8px;font-size:26px">The real stuff, on my real desk</h3>
-<div class="realfuel">
-<figure><img src="herofuel/real-desk-both.jpg" alt="Kyle's desk: his iPad showing the Paper Hero Shop, a tub of LiveGood Creatine + HMB and a pack of LifeWave X39 patches" loading="lazy"><figcaption>My desk: the shop on screen, my fuel on the table.</figcaption></figure>
-<a href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener"><figure><img src="herofuel/real-livegood-creatine.jpg" alt="Kyle holding a tub of LiveGood Creatine + HMB" loading="lazy"><figcaption>My daily scoop · LiveGood →</figcaption></figure></a>
-<a href="https://www.lifewave.com/2380234/store/product/39000.022.009" target="_blank" rel="noopener"><figure><img src="herofuel/real-lifewave-x39.jpg" alt="Kyle holding a pack of LifeWave X39 patches" loading="lazy"><figcaption>My patches · LifeWave →</figcaption></figure></a>
-</div>
-<p class="note" style="margin:10px 0 0;max-width:760px">I'm a member of both LiveGood and LifeWave. I haven't earned a dime yet. If you join through me, that could change. This is my own experience only, not medical advice. Talk with your care team about what fits you.</p>
-</section>
-
-<!-- honest-commercials -->
-<style>#honest-commercials iframe[src*="youtube"]{width:100%!important;height:100%!important;aspect-ratio:9/16;border-radius:0}</style>
-<div id="honest-commercials" style="margin:18px 0 6px">
-<h2 class="bang">Honest Commercials</h2>
-<p style="margin:0 0 12px"><b>Ad:</b> Kyle is a member of LiveGood and LifeWave and may earn if you buy or join through these links.</p>
-<div style="display:flex;flex-wrap:wrap;gap:22px;justify-content:center">
-<div style="flex:1 1 280px;max-width:360px;background:#fff;color:#111;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:12px;text-align:center">
-<div style="aspect-ratio:9/16;border:3px solid #111;background:#111"><iframe src="https://www.youtube.com/embed/nCr8FdoVAjg" title="What's in the Tub?" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
-<h3 class="bang" style="margin:12px 0 4px">What's in the Tub?</h3><p style="margin:0 0 12px">LiveGood Creatine + HMB<br><a href="https://www.youtube.com/watch?v=r7Ti6aiwf4s" target="_blank" rel="noopener" style="color:#1f5fbf;font-size:.9em">Watch the original with Kyle and Abby</a></p>
-<a href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener sponsored" style="display:block;margin:0 0 10px;padding:13px;background:#1e7d43;color:#fff;border:3px solid #111;border-radius:12px;font-weight:800;text-decoration:none">👀 Check this out</a>
-<a href="https://livegood.com/kylekeech1" target="_blank" rel="noopener sponsored" style="display:block;padding:13px;background:#ffd23f;color:#111;border:3px solid #111;border-radius:12px;font-weight:800;text-decoration:none">🏷️ Sign up for member pricing</a>
-<p style="font-size:.85em;margin:10px 0 0">Membership has its own fee. See the current cost on LiveGood before you join.</p></div>
-<div style="flex:1 1 280px;max-width:360px;background:#fff;color:#111;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:12px;text-align:center">
-<div style="aspect-ratio:9/16;border:3px solid #111;background:#111"><iframe src="https://www.youtube.com/embed/k0Nw2u90R0A" title="Is That a Sticker?" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
-<h3 class="bang" style="margin:12px 0 4px">Is That a Sticker?</h3><p style="margin:0 0 12px">LifeWave X39 patches<br><a href="https://www.youtube.com/watch?v=8Td7lVrOi2A" target="_blank" rel="noopener" style="color:#1f5fbf;font-size:.9em">Watch the original with Kyle and Abby</a></p>
-<a href="https://www.lifewave.com/2380234/store/product/39000.022.009" target="_blank" rel="noopener sponsored" style="display:block;margin:0 0 10px;padding:13px;background:#1f5fbf;color:#fff;border:3px solid #111;border-radius:12px;font-weight:800;text-decoration:none">👀 Check this out</a>
-<a href="https://www.lifewave.com/2380234" target="_blank" rel="noopener sponsored" style="display:block;padding:13px;background:#ffd23f;color:#111;border:3px solid #111;border-radius:12px;font-weight:800;text-decoration:none">🏷️ Sign up for the discount</a>
-<p style="font-size:.85em;margin:10px 0 0">The lower price can come with a monthly order or a fee. Check the terms on LifeWave before you join.</p></div>
-</div>
-<p style="font-size:.9em;margin:14px 0 0">"I'm not telling you what to do. I'm telling you what I do." Not medical advice. Ask your doctor before trying anything new. No promises about results or income.</p>
-</div>
-<!-- /honest-commercials -->
-<section class="feature" aria-label="Meet Kyle video">
+<div class="doors"><a href="#watch" style="--c:#C0392B"><i aria-hidden="true">📺</i><b class="bang">Watch</b><span>Cartoons, songs, podcast</span></a><a href="#read" style="--c:#2F6FD0"><i aria-hidden="true">📚</i><b class="bang">Read</b><span>The whole bookshelf</span></a><a href="#tools" style="--c:#2A7F74"><i aria-hidden="true">✂️</i><b class="bang">Free Tools</b><span>Printables and helpers</span></a><a href="#shop" style="--c:#2E7D32"><i aria-hidden="true">🛍️</i><b class="bang">Shop</b><span>Merch and what I use</span></a><a href="#hire" style="--c:#7A4BB5"><i aria-hidden="true">📣</i><b class="bang">For Business</b><span>Get your own cartoon</span></a><a href="#support" style="--c:#8A5A1E"><i aria-hidden="true">🛡️</i><b class="bang">Support</b><span>Tips, ranks and gifts</span></a></div>
+<style>
+.tools{max-width:1100px;margin:0 auto 34px;padding:22px max(4vw,14px);text-align:center}
+.tools h2{margin:0;font-size:clamp(34px,4vw,48px);line-height:1}
+.tools p{margin:6px 0 16px;font-weight:700}
+.tool-row{display:flex;flex-wrap:wrap;gap:16px 20px;justify-content:center;align-items:center}
+.tool-row .btn{border-color:#111;font-size:24px}
+.tool-row .tool-blue{background:#2F6FD0}
+.tool-row .tool-green{background:#2E7D32}
+.tee-btn{display:flex;flex-direction:column;align-items:center;text-decoration:none;border:3px solid #E8743B;border-radius:12px;overflow:hidden;background:#E8743B;width:96px}
+.tee-btn img{width:100%;height:128px;object-fit:cover;display:block}
+.vid-btn{border-color:#d63a2f;background:#d63a2f}.vid-btn img{object-fit:cover}
+.tee-btn span{color:#fff;font-weight:700;font-size:14px;padding:3px 0}
+.tool-soon{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:4px dashed currentColor;font-family:'Bangers',Impact,sans-serif;font-size:22px;letter-spacing:.05em;opacity:.65}
+</style><style>
+.pod-player{max-width:820px;margin:0 auto;aspect-ratio:16/9;border:5px solid #111;box-shadow:8px 8px 0 #111;background:#000}
+.pod-player iframe{width:100%;height:100%;border:0;display:block}
+</style><section class="feature" aria-label="Meet Kyle video">
 <video id="meetKyle" controls playsinline preload="metadata" poster="meet-kyle-poster.jpg" src="meet-kyle.mp4"></video>
 <div>
 <h2 class="bang">Meet Kyle: Muscle Hero's show &amp; tell</h2>
@@ -205,34 +177,53 @@ footer .bang{font-size:28px;color:var(--burst)}
 <a class="btn" href="https://venmo.com/u/Kyle-keech-3">Tips buy scissors · Venmo</a>
 </div>
 </section>
-
-<section class="feature" aria-label="The Back Pocket Blueprint">
-<a href="blueprint/"><img src="blueprint/back-pocket-poster.jpg" alt="Muscle Hero's back pocket turned into a toolbox" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid #111;display:block"></a>
-<div>
-<h2 class="bang">The Back Pocket Blueprint</h2>
-<p>It's not a junk drawer. It's a toolbox. See the two tools in Kyle's back pocket for Spartan training, then join the Hero Roster.</p>
-<a class="btn" href="blueprint/">Open the Blueprint</a>
+<!-- ROOM: Watch -->
+<div class="room" id="watch" style="--c:#C0392B"><div class="room-h"><h2 class="bang">Watch</h2><p>New cartoons almost every day. Start with the newest.</p></div>
+<div class="shelf"><h2 class="bang" id="daily-h" style="margin-top:6px">Daily Episodes <span style="font-size:.6em;opacity:.7">swipe →</span></h2>
+<div class="track vids"><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/c9kyZwDm5IM?playsinline=1&rel=0" title="Eric Gets a Haircut: Hero on Main Street Ep 1" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Eric Gets a Haircut · Hero on Main Street #1<span style="display:block;font-weight:500;font-size:.88em;line-height:1.35;margin-top:4px">At Salon Shine in Elverson. <a href="your-business/">Want your business in one?</a></span></div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/_3k25iyjYA8?playsinline=1&rel=0" title="Kyle's Cashews Ep 3: The Snowman Who Shoveled Back" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Kyle's Cashews Ep 3 · The Snowman Who Shoveled Back<span style="display:block;font-weight:500;font-size:.88em;line-height:1.35;margin-top:4px">A snow tornado, a giant snowman, and Drew from <a href="https://charlestownpaving.com" target="_blank" rel="noopener">Charlestown Paving</a> to the rescue.</span></div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/AE83mpavn84?playsinline=1&rel=0" title="Muscle Hero Helps Adam Start a Cat Rescue Instagram" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Muscle Hero Helps Adam · Cat Rescue Instagram</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/jTdYtMluqKI?playsinline=1&rel=0" title="Mini Golf in the Spartan Game: Hero Golf promo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Mini Golf in My Spartan Game · <a href="/spartan-course/">Play free</a></div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/W4scM2QM6YA?playsinline=1&rel=0" title="Turn Bad Days Into Inventory: Muscle Hero Means Business 3" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Turn Bad Days Into Inventory · Means Business #3</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/wxdJMpJJk60?playsinline=1&rel=0" title="Pitching Scared: Muscle Hero Means Business 2" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Pitching Scared · Means Business #2</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/V-dN69ArKH4?playsinline=1&rel=0" title="My First Customer: Muscle Hero Means Business 1" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>My First Customer · Means Business #1</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/mLpkXOHlSqw?playsinline=1&rel=0" title="Real Heroes (original song)" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Real Heroes · NEW SONG</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/3gK1yFJ2Og8?playsinline=1&rel=0" title="Sideways Still Counts" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Sideways Still Counts</div><div class="ep"><iframe src="https://www.youtube-nocookie.com/embed/LPXluAG04sM?playsinline=1&rel=0" title="Muscle Hero, Dynamite Artist" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Muscle Hero, Dynamite Artist</div><div class="ep"><iframe src="https://www.youtube.com/embed/Grt8MedtOrI?playsinline=1&playsinline=1&rel=0" title="Muscle Hero Gets Sucked Into His Own Game" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>Muscle Hero Gets Sucked Into His Own Game</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px"><a class="chip" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">⚡ Tip the creator <small>new episode daily</small></a>
+<a class="chip" href="https://claude.ai/referral/cmkWjCFDDQ" target="_blank" rel="noopener">🎟️ Try Claude free <small>7-day guest pass</small></a></div>
+<p class="note" style="margin:0 0 14px;max-width:760px">Claude helps me make these episodes. The pass is for people who have never had a paid Claude plan or free trial. Card required, and it renews as a paid plan unless you cancel in time. Passes are limited. I may get a reward if you subscribe.</p>
+</div><section class="tools pod" aria-labelledby="pod-h">
+<h2 class="bang" id="pod-h">The Paper Hero Club Podcast</h2>
+<p>Kyle talks recovery, paper heroes and taking the next rep. New episodes as they're recorded.</p>
+<h3 style="text-align:center;margin:6px 0 10px">New! Episode 5: Reaching Out Is a Rep</h3>
+<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/V4InFcKVjDI?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 5: Reaching Out Is a Rep" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<p style="text-align:center;margin:10px auto 0;max-width:720px">Shy Kyle treats outreach like training, and two reps turn into invitations to speak at a rehab hospital and a TBI support group. Bull guards the send button. Your rep this week: send one message you've been scared to send. With big captions.</p>
+<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/V4InFcKVjDI" target="_blank" rel="noopener">Episode 5 on YouTube</a><a class="btn tool-blue" href="externalize-it/">Free worksheet</a></div>
+</section><div class="tool-row" style="margin:0 0 18px"><a class="btn" style="background:#172240;color:#ffd440" href="https://www.youtube.com/playlist?list=PLWIu8wFPD8oM" target="_blank" rel="noopener">▶ Watch Hero Squad</a></div><details class="fold"><summary><b class="bang">Older podcast episodes</b><span>Episodes 0 to 4</span></summary>
+<div class="tools pod"><h3 style="text-align:center;margin:26px 0 10px">Episode 4: Crayons, Board Meetings &amp; Asking for Sponsors</h3>
+<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/1z3I5db8hV8?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 4: Crayons, Board Meetings and Asking for Sponsors" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<p style="text-align:center;margin:10px auto 0;max-width:720px">A new crayon ebook, four cartoons in two days, and the scary part: asking a friend to sponsor Paper Hero Club. Plus a first look at the real Kyle character. Your question: if you drew your biggest fear with a crayon, what would it look like?</p>
+<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/1z3I5db8hV8" target="_blank" rel="noopener">Episode 4 on YouTube</a><a class="btn tool-blue" href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>
+<h3 style="text-align:center;margin:26px 0 10px">Episode 3: Why I Draw My Friends, ft. paper hero Vince Boyer</h3>
+<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/z3EOHHDuqq0?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 3: Why I Draw My Friends" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<p style="text-align:center;margin:10px auto 0;max-width:720px">Saying "you matter to me" out loud is a heavy lift, so I turn my friends into paper heroes. This week: Vince Boyer, the Trail Boss. Your challenge: draw one person you're grateful for.</p>
+<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/z3EOHHDuqq0" target="_blank" rel="noopener">Episode 3 on YouTube</a><a class="btn tool-blue" href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>
+<h3 style="text-align:center;margin:26px 0 10px">Episode 2: One True Sentence, ft. Abby (the real Speckled Ren)</h3>
+<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/31Z9qmNDnqc?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 2: One True Sentence" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<p style="text-align:center;margin:10px auto 0;max-width:720px">My first guest! Abby and I talk about smaller reps, saying one true sentence, and why asking is part of the workout. That counts.</p>
+<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/31Z9qmNDnqc" target="_blank" rel="noopener">Episode 2 on YouTube</a></div>
+<h3 style="text-align:center;margin:26px 0 10px">Episode 1: Asking Counts as a Rep</h3>
+<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/VoJOqAobNek?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 1: Asking Counts as a Rep" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<p style="text-align:center;margin:10px auto 0;max-width:720px">This week: DDoPHC launches, new shop gear, my very first order, and Hero Fuel. Plus a question for you: what's your Draft #47?</p>
+<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/VoJOqAobNek" target="_blank" rel="noopener">Episode 1 on YouTube</a></div>
+<h3 style="text-align:center;margin:26px 0 10px">Episode 0: Why Paper?</h3>
+<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/1vtPUjo6xIY?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 0: Why Paper?" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 </div>
+</details>
+<details class="fold"><summary><b class="bang">MH Boot Camp</b><span>2 workouts with Coach Kyle</span></summary>
+<section class="tools pod" aria-labelledby="camp-h">
+<h2 class="bang" id="camp-h">MH Boot Camp</h2>
+<p>Coach Kyle trains Muscle Hero and the crew, one move at a time, with a version for every body.</p>
+<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/rQOck-7m3OQ?playsinline=1&rel=0" title="Bear Crawl Boot Camp | Muscle Hero Boot Camp, Ep. 1" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/rQOck-7m3OQ" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn tool-blue" href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>
+<h3 style="text-align:center;margin:26px 0 10px">New! Episode 2: Out of the Dugout, ft. Spartan Bobby</h3>
+<div class="pod-player"><video src="boot-camp-ep2-out-of-the-dugout.mp4" poster="boot-camp-ep2-poster.jpg" controls playsinline preload="none" style="width:100%;height:100%;display:block;background:#000"></video></div>
+<p style="font-weight:400;font-size:14px;opacity:.8;margin-top:10px">Episode 1: Bear Crawl. Episode 2: Adapted Burpees. Spartan Bobby's voice is AI. This is how Kyle trains, not medical advice. Move at your own pace and check with your doctor or PT.</p>
 </section>
-
-<section class="feature" aria-label="Hero Outreach Kit">
-<a href="outreach/"><img src="outreach/kit-poster.jpg" alt="The Hero Outreach Kit: pick a mission and reach five people" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border:3px solid #111;display:block"></a>
-<div>
-<h2 class="bang">Hero Outreach Kit</h2>
-<p>Reaching out is the hardest rep. Pick a mission (a fundraiser, a rep challenge, or just saying hi), add up to 5 people, and send warm, honest messages one at a time from your own phone. Nothing you type is saved.</p>
-<a class="btn" href="outreach/">Start your outreach</a>
-</div>
-</section>
-
-<section class="feature" aria-label="Pitch video for recovery centers">
-<video id="pitch" controls playsinline preload="metadata" poster="pitch-poster.jpg" src="pitch.mp4"></video>
-<div>
-<h2 class="bang">For recovery centers &amp; rehab programs</h2>
-<p>Paper Hero Club turns hard recovery moments into funny paper heroes. In the Externalize It workshop, your people build a hero of their own. No art skills needed. It’s not therapy, just a fun way to start the conversation.</p>
-<a class="btn" href="externalize-it/">Get the free session</a> <a class="btn" href="externalize-it/#bring-kyle" style="background:#2A9D8F;color:#fff">Bring Kyle in live</a>
-<p class="note" style="margin-top:10px">Free to share with your members. Kyle can join virtually or in person.</p>
-</div>
-</section>
+</details>
+<details class="fold"><summary><b class="bang">More cartoons and songs</b><span>6 videos, plus Meet John the Moose</span></summary>
 <section class="episodes" aria-labelledby="eps-h">
 <h2 class="bang" id="eps-h">New episodes: Dec 11</h2>
 <p>Two new songs and three fresh Paper Hero Club episodes, all in Kyle's own voice.</p>
@@ -268,8 +259,335 @@ footer .bang{font-size:28px;color:var(--burst)}
 <p>The heaviest three words Muscle Hero knows. From the book <a href="play-along/">Play (tf) Along</a>.</p>
 </article>
 </div>
+</section><div class="tools pod">    <h3>New episode: Meet John the Moose</h3>
+    <p>Muscle Hero welcomes his college buddy John to HQ, explains the Phalanx, and tours the new Hero Tools.</p>
+    <div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/17LICHg6JRw?playsinline=1&rel=0" title="Meet John the Moose | Paper Hero Club" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <p style="margin-top:10px"><a href="https://youtu.be/17LICHg6JRw" target="_blank" rel="noopener" style="color:inherit">Watch on YouTube</a> · <a href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener" style="color:inherit">Subscribe to Paper Hero Club</a></p>
+    <p style="font-size:14px;opacity:.8">Character voices other than Muscle Hero are AI-generated.</p>
+
+</div>
+</details>
+
+</div>
+
+<!-- ROOM: Read -->
+<div class="room" id="read" style="--c:#2F6FD0"><div class="room-h"><h2 class="bang">Read</h2><p>Tap a cover to open the book.</p></div>
+<section class="shelf" aria-labelledby="shelf-h">
+<h2 class="bang" id="shelf-h">The Bookshelf <span style="font-size:.6em;opacity:.7">swipe →</span></h2>
+<div class="track"><a href="sideways/"><img src="books/sideways.jpg" alt="Sideways Still Counts cover" loading="lazy">Sideways Still Counts · NEW · narrated</a><a href="tmr/"><img src="books/tmr.jpg" alt="T.M.R. cover" loading="lazy">T.M.R. · NEW · DRAFT</a><a href="hero-squad/"><img src="books/hero-squad.jpg" alt="Hero Squad Magazine Issue 1 cover" loading="lazy">Hero Squad Magazine · Issue #1</a><a href="listen-bump/"><img src="books/listen-bump.jpg" alt="LB INT: Listen, Bump in the Night cover" loading="lazy">LB INT · NEW · DRAFT</a><a href="play-along/"><img src="books/play-along.jpg" alt="Play (tf) Along cover" loading="lazy">Play (tf) Along · NEW</a><a href="hero-by-my-side/"><img src="books/hero-by-my-side.jpg" alt="A Hero By My Side cover" loading="lazy">A Hero By My Side · DRAFT</a><a href="dont-worry-ill-adapt/"><img src="books/dont-worry-ill-adapt.jpg" alt="Don't Worry, I'll Adapt cover" loading="lazy">Don't Worry, I'll Adapt · NEW</a><a href="childlike-comics/"><img src="books/childlike-comics.jpg" alt="Externalization Through Ccc-CHILDLIKE Comics cover" loading="lazy">Ccc-CHILDLIKE Comics · NEW · all 5 chapters</a><a href="ddophc/"><img src="books/ddophc.jpg" alt="DDoPHC Issue #1 cover" loading="lazy">DDoPHC · NEW</a><a href="paper-heroes/"><img src="books/paper-heroes.jpg" alt="Paper Heroes cover" loading="lazy">Paper Heroes</a><a href="finding-peace/"><img src="books/finding-peace.jpg" alt="Finding Peace cover" loading="lazy">Finding Peace</a><a class="claude" href="https://claude.ai/artifact/NMVmwUKdu9bepS2p8JUKvm" target="_blank" rel="noopener"><img src="books/slow-your-roll.jpg" alt="Slow Your Roll cover" loading="lazy">Slow Your Roll<br><span class="tag">Opens in Claude</span></a><a href="listen-bull/"><img src="books/listen-bull.jpg" alt="Lb, Listen Bull cover" loading="lazy">Lb, Listen Bull</a><a href="pitch-room/"><img src="books/pitch-room.jpg" alt="The Pitch Room cover" loading="lazy">The Pitch Room</a><a href="simpler-lines/"><img src="books/simpler-lines.jpg" alt="Simpler Lines cover" loading="lazy">Simpler Lines</a><a class="soon" aria-disabled="true"><img src="books/tmpc.jpg" alt="TMPC · coming soon cover" loading="lazy">TMPC · coming soon</a></div>
 </section>
-<main class="map" id="map">
+</div>
+
+<!-- ROOM: Free Tools -->
+<div class="room" id="tools" style="--c:#2A7F74"><div class="room-h"><h2 class="bang">Free Tools</h2><p>Big steps, broken into small reps.</p></div>
+<section class="tools" aria-labelledby="tools-h">
+<h2 class="bang" id="tools-h">Hero Tools</h2>
+<p>Free tools that break big steps into small reps.</p>
+<div class="tool-row">
+<a class="btn" href="externalize-it/" style="background:#2A9D8F;color:#fff">Externalize It: Bring Kyle In</a>
+<a class="btn" href="outreach/">Hero Outreach Kit</a>
+<a class="btn tool-green" href="make-your-hero/">Make Your Hero</a>
+<a class="btn tool-blue" href="blueprint/#printables">Free Printables</a>
+<a class="btn" href="paper-heroes/" style="background:#E63946;color:#fff">Paper Heroes ebook</a>
+<a class="btn" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener" style="background:#FFD23F;color:#14213D">Shop Merch</a>
+<a class="btn" href="https://claude.ai/referral/cmkWjCFDDQ" target="_blank" rel="noopener" style="background:#D97757;color:#fff;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15">Try Claude free for a week<small style="font-size:.6em;font-weight:600;opacity:.95;margin-top:4px">I make Paper Hero Club with Claude</small></a>
+<span class="tool-soon" aria-label="More tools coming soon">More tools coming soon</span>
+</div>
+</section><section class="feature" aria-label="Hero Outreach Kit">
+<a href="outreach/"><img src="outreach/kit-poster.jpg" alt="The Hero Outreach Kit: pick a mission and reach five people" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border:3px solid #111;display:block"></a>
+<div>
+<h2 class="bang">Hero Outreach Kit</h2>
+<p>Reaching out is the hardest rep. Pick a mission (a fundraiser, a rep challenge, or just saying hi), add up to 5 people, and send warm, honest messages one at a time from your own phone. Nothing you type is saved.</p>
+<a class="btn" href="outreach/">Start your outreach</a>
+</div>
+</section><section class="feature" aria-label="The Back Pocket Blueprint">
+<a href="blueprint/"><img src="blueprint/back-pocket-poster.jpg" alt="Muscle Hero's back pocket turned into a toolbox" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid #111;display:block"></a>
+<div>
+<h2 class="bang">The Back Pocket Blueprint</h2>
+<p>It's not a junk drawer. It's a toolbox. See the two tools in Kyle's back pocket for Spartan training, then join the Hero Roster.</p>
+<a class="btn" href="blueprint/">Open the Blueprint</a>
+</div>
+</section><details class="fold"><summary><b class="bang">Paper Hero Cutouts</b><span>3 free printables</span></summary>
+<section class="tools" aria-labelledby="cut-h">
+<h2 class="bang" id="cut-h">Free Paper Hero Cutouts</h2>
+<p>Print, cut along the dashed lines, fold the tab and stand your hero up on your desk. Then draw your own hero on the back.</p>
+<p style="text-align:center;margin:6px 0 14px"><a class="btn" href="https://paperheroclub-shop.fourthwall.com/products/paper-hero-cutout-pack-vol-1" target="_blank" rel="noopener" style="background:#14213D;color:#FFD23F">Want the whole crew? Get the 10-page Cutout Pack</a></p>
+<div class="tool-row" style="align-items:stretch;justify-content:center;gap:18px">
+<a href="printables/cutout-muscle-hero.pdf" target="_blank" rel="noopener" style="flex:1 1 220px;max-width:300px;background:#fff;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="printables/cutout-muscle-hero.jpg" alt="Muscle Hero paper cutout preview" loading="lazy" style="width:100%;display:block;border:3px solid #E63946"><b style="display:block;font-size:1.3rem;margin-top:8px">Muscle Hero</b><span style="display:block;font-size:.95rem;opacity:.8">"Do it the Muscle Hero way!"</span><span class="btn" style="display:inline-block;margin-top:8px;background:#E63946;color:#fff">Free printable (PDF)</span></a>
+<a href="printables/cutout-speckled-ren.pdf" target="_blank" rel="noopener" style="flex:1 1 220px;max-width:300px;background:#fff;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="printables/cutout-speckled-ren.jpg" alt="Speckled Ren paper cutout preview" loading="lazy" style="width:100%;display:block;border:3px solid #2A9D8F"><b style="display:block;font-size:1.3rem;margin-top:8px">Speckled Ren</b><span style="display:block;font-size:.95rem;opacity:.8">"That wasn't too much. That was brave."</span><span class="btn" style="display:inline-block;margin-top:8px;background:#2A9D8F;color:#fff">Free printable (PDF)</span></a>
+<a href="printables/cutout-spartan-bobby.pdf" target="_blank" rel="noopener" style="flex:1 1 220px;max-width:300px;background:#fff;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="printables/cutout-spartan-bobby.jpg" alt="Spartan Bobby paper cutout preview" loading="lazy" style="width:100%;display:block;border:3px solid #E8743B"><b style="display:block;font-size:1.3rem;margin-top:8px">Spartan Bobby</b><span style="display:block;font-size:.95rem;opacity:.8">"One step at a time, brother."</span><span class="btn" style="display:inline-block;margin-top:8px;background:#E8743B;color:#fff">Free printable (PDF)</span></a>
+</div>
+</section>
+</details>
+<details class="fold"><summary><b class="bang">Ren's Corner</b><span>Free One Real Rep card and video</span></summary>
+<section class="tools" aria-labelledby="rep-h" style="background:#FDE2EC">
+<h2 class="bang" id="rep-h">Ren's Corner</h2>
+<div class="pod-player" style="margin-bottom:22px"><iframe src="https://www.youtube-nocookie.com/embed/g-7_RsE_bI0?playsinline=1&rel=0" title="Ren's Corner Is Open! Paper Hero Club" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<div class="tool-row" style="margin-bottom:22px"><a class="btn" href="https://paperheroclub-shop.fourthwall.com/collections/rens-corner" target="_blank" rel="noopener" style="background:#2A9D8F;color:#fff">Shop Ren's Corner</a></div>
+<h3 style="text-align:center;font-size:1.6rem;margin:10px 0">Free: One Real Rep Card</h3>
+<p>Homework from Speckled Ren: one kind thing, out loud, to someone in your life this week. Print it, fill it in, and count the rep.</p>
+<div class="tool-row" style="align-items:center">
+<a href="printables/one-real-rep-card.pdf" target="_blank" rel="noopener" style="flex:0 1 260px"><img src="printables/one-real-rep-card.jpg" alt="One Real Rep homework card from Speckled Ren" style="width:100%;border:3px solid #111;display:block"></a>
+<div style="flex:1 1 220px"><a class="btn" href="printables/one-real-rep-card.pdf" target="_blank" rel="noopener" style="background:#2A9D8F;color:#fff">Download the card (PDF)</a></div>
+</div>
+</section>
+</details>
+
+</div>
+
+<!-- ROOM: Shop -->
+<div class="room" id="shop" style="--c:#2E7D32"><div class="room-h"><h2 class="bang">Shop</h2><p>Merch from the crew, and what I use to train.</p></div>
+<section class="tools" aria-labelledby="shop-h">
+<h2 class="bang" id="shop-h">Paper Hero Shop</h2>
+<p>Wear the motto. Every shirt and sticker helps make more episodes.</p>
+<div class="tool-row" style="align-items:stretch">
+<a href="https://paperheroclub-shop.fourthwall.com/products/do-it-the-muscle-hero-way-tee" target="_blank" rel="noopener" style="flex:1 1 200px;background:#fff;border:3px solid #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="merch/muscle-hero-way-tee-web.png" alt="Do It the Muscle Hero Way tee design" style="width:100%;aspect-ratio:1;object-fit:contain;display:block"><b>Muscle Hero Way Tee · $22</b></a>
+<a href="https://paperheroclub-shop.fourthwall.com/products/muscle-hero-flex-sticker" target="_blank" rel="noopener" style="flex:1 1 200px;background:#fff;border:3px solid #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="merch/muscle-hero-flex-sticker-web.png" alt="Muscle Hero double biceps flex sticker" style="width:100%;aspect-ratio:1;object-fit:contain;display:block"><b>Flex Sticker · from $9.49</b></a>
+</div>
+<div class="tool-row" style="margin-top:16px"><a class="btn tool-green" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">Visit the shop</a><a class="btn" href="https://paperheroclub-shop.fourthwall.com/collections/rens-corner" target="_blank" rel="noopener" style="background:#2A9D8F;color:#fff">Ren's Corner</a></div>
+</section><div class="tool-row" style="margin:0 0 22px"><a class="btn" style="background:#d7261e;color:#fff" href="https://paperheroclub-shop.fourthwall.com/collections/hero-squad-x-im-able" target="_blank" rel="noopener">Hero Squad x IM ABLE</a><a class="tee-btn" href="https://paperheroclub-shop.fourthwall.com/products/mmm-more-than-able-mable-street-gym-tee" target="_blank" rel="noopener"><img src="merch/kyle-mable-tee.jpg" alt="Kyle as Muscle Hero wearing the MMM More Than Able Mable Street Gym tee"><span>NEW TEE →</span></a></div><div class="shelf"><h2 class="bang" style="margin-top:6px">Shops &amp; Allies</h2>
+<div class="shops">
+<a class="chip" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">🛍️ Paper Hero Shop</a>
+<a class="chip" href="https://paperheroclub-shop.fourthwall.com/collections/rens-corner" target="_blank" rel="noopener">🌸 Ren's Corner</a>
+<a class="chip" href="https://paperheroclub-shop.fourthwall.com/products/paper-hero-cutout-pack-vol-1" target="_blank" rel="noopener">✂️ Cutout Pack</a>
+<a class="chip" href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener">💪 LiveGood <small>member link</small></a>
+<a class="chip" href="https://www.lifewave.com/2380234" target="_blank" rel="noopener">⚡ LifeWave <small>member link</small></a>
+<a class="chip allies" href="allies/">🤝 Hero Allies</a>
+<a class="chip" href="https://paperheroclub-shop.fourthwall.com/collections/ddophc" target="_blank" rel="noopener">📰 DDoPHC Gear</a>
+</div>
+<h2 class="bang" id="hero-fuel" style="margin-top:18px">Hero Fuel</h2>
+<p style="margin:0 0 10px;max-width:760px">What's in my training routine. Tap a card to see it.</p>
+<div class="fuel">
+<a href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener"><img src="herofuel/livegood-creatine.jpg" alt="Hero Fuel card: Muscle Hero with a cheering creatine tub sidekick. Kyle is a LiveGood member." loading="lazy" width="1200" height="900"><span>LiveGood Creatine + HMB →</span></a>
+<a href="https://www.lifewave.com/2380234/store/product/39000.022.009" target="_blank" rel="noopener"><img src="herofuel/lifewave-patch.jpg" alt="Hero Fuel card: Muscle Hero with a smiling white patch sidekick. Kyle is a LifeWave member." loading="lazy" width="1200" height="900"><span>LifeWave X39 Patches →</span></a>
+</div>
+<p class="note" style="margin:10px 0 0;max-width:760px">I'm a member of both LiveGood and LifeWave. I haven't earned a dime yet. If you join through me, that could change. This is my own experience only, not medical advice. Talk with your care team about what fits you.</p>
+</div><div class="shelf"><!-- honest-commercials -->
+<style>#honest-commercials iframe[src*="youtube"]{width:100%!important;height:100%!important;aspect-ratio:9/16;border-radius:0}</style>
+<div id="honest-commercials" style="margin:18px 0 6px">
+<h2 class="bang">Honest Commercials</h2>
+<p style="margin:0 0 12px"><b>Ad:</b> Kyle is a member of LiveGood and LifeWave and may earn if you buy or join through these links.</p>
+<div style="display:flex;flex-wrap:wrap;gap:22px;justify-content:center">
+<div style="flex:1 1 280px;max-width:360px;background:#fff;color:#111;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:12px;text-align:center">
+<div style="aspect-ratio:9/16;border:3px solid #111;background:#111"><iframe src="https://www.youtube.com/embed/nCr8FdoVAjg" title="What's in the Tub?" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<h3 class="bang" style="margin:12px 0 4px">What's in the Tub?</h3><p style="margin:0 0 12px">LiveGood Creatine + HMB<br><a href="https://www.youtube.com/watch?v=r7Ti6aiwf4s" target="_blank" rel="noopener" style="color:#1f5fbf;font-size:.9em">Watch the original with Kyle and Abby</a></p>
+<a href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener sponsored" style="display:block;margin:0 0 10px;padding:13px;background:#1e7d43;color:#fff;border:3px solid #111;border-radius:12px;font-weight:800;text-decoration:none">👀 Check this out</a>
+<a href="https://livegood.com/kylekeech1" target="_blank" rel="noopener sponsored" style="display:block;padding:13px;background:#ffd23f;color:#111;border:3px solid #111;border-radius:12px;font-weight:800;text-decoration:none">🏷️ Sign up for member pricing</a>
+<p style="font-size:.85em;margin:10px 0 0">Membership has its own fee. See the current cost on LiveGood before you join.</p></div>
+<div style="flex:1 1 280px;max-width:360px;background:#fff;color:#111;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:12px;text-align:center">
+<div style="aspect-ratio:9/16;border:3px solid #111;background:#111"><iframe src="https://www.youtube.com/embed/k0Nw2u90R0A" title="Is That a Sticker?" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<h3 class="bang" style="margin:12px 0 4px">Is That a Sticker?</h3><p style="margin:0 0 12px">LifeWave X39 patches<br><a href="https://www.youtube.com/watch?v=8Td7lVrOi2A" target="_blank" rel="noopener" style="color:#1f5fbf;font-size:.9em">Watch the original with Kyle and Abby</a></p>
+<a href="https://www.lifewave.com/2380234/store/product/39000.022.009" target="_blank" rel="noopener sponsored" style="display:block;margin:0 0 10px;padding:13px;background:#1f5fbf;color:#fff;border:3px solid #111;border-radius:12px;font-weight:800;text-decoration:none">👀 Check this out</a>
+<a href="https://www.lifewave.com/2380234" target="_blank" rel="noopener sponsored" style="display:block;padding:13px;background:#ffd23f;color:#111;border:3px solid #111;border-radius:12px;font-weight:800;text-decoration:none">🏷️ Sign up for the discount</a>
+<p style="font-size:.85em;margin:10px 0 0">The lower price can come with a monthly order or a fee. Check the terms on LifeWave before you join.</p></div>
+</div>
+<p style="font-size:.9em;margin:14px 0 0">"I'm not telling you what to do. I'm telling you what I do." Not medical advice. Ask your doctor before trying anything new. No promises about results or income.</p>
+</div>
+<!-- /honest-commercials --></div><details class="fold"><summary><b class="bang">The real stuff, on my real desk</b><span>3 photos</span></summary>
+<div class="shelf"><h3 class="bang" style="margin:16px 0 8px;font-size:26px">The real stuff, on my real desk</h3>
+<div class="realfuel">
+<figure><img src="herofuel/real-desk-both.jpg" alt="Kyle's desk: his iPad showing the Paper Hero Shop, a tub of LiveGood Creatine + HMB and a pack of LifeWave X39 patches" loading="lazy"><figcaption>My desk: the shop on screen, my fuel on the table.</figcaption></figure>
+<a href="https://livegood.com/kylekeech1/creatineHMB" target="_blank" rel="noopener"><figure><img src="herofuel/real-livegood-creatine.jpg" alt="Kyle holding a tub of LiveGood Creatine + HMB" loading="lazy"><figcaption>My daily scoop · LiveGood →</figcaption></figure></a>
+<a href="https://www.lifewave.com/2380234/store/product/39000.022.009" target="_blank" rel="noopener"><figure><img src="herofuel/real-lifewave-x39.jpg" alt="Kyle holding a pack of LifeWave X39 patches" loading="lazy"><figcaption>My patches · LifeWave →</figcaption></figure></a>
+</div>
+</div>
+</details>
+
+</div>
+
+<!-- ROOM: For Business &amp; Groups -->
+<div class="room" id="hire" style="--c:#7A4BB5"><div class="room-h"><h2 class="bang">For Business &amp; Groups</h2><p>Two ways to work with me.</p></div>
+<section class="feature" aria-label="Put Your Business in a Cartoon">
+<a href="your-business/"><img src="your-business/wide.jpg" alt="Paper Hero Club cartoons made for businesses" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid #111;display:block"></a>
+<div>
+<h2 class="bang">Put Your Business in a Cartoon</h2>
+<p>Local shop, salon, gym or crew? The Paper Hero Club can put you in an episode. Sponsor spots are $25, $50 and $100, or ask for a cartoon that's all about you.</p>
+<a class="btn" href="your-business/">See samples &amp; prices</a>
+</div>
+</section><section class="feature" aria-label="Pitch video for recovery centers">
+<video id="pitch" controls playsinline preload="metadata" poster="pitch-poster.jpg" src="pitch.mp4"></video>
+<div>
+<h2 class="bang">For recovery centers &amp; rehab programs</h2>
+<p>Paper Hero Club turns hard recovery moments into funny paper heroes. In the Externalize It workshop, your people build a hero of their own. No art skills needed. It’s not therapy, just a fun way to start the conversation.</p>
+<a class="btn" href="externalize-it/">Get the free session</a> <a class="btn" href="externalize-it/#bring-kyle" style="background:#2A9D8F;color:#fff">Bring Kyle in live</a>
+<p class="note" style="margin-top:10px">Free to share with your members. Kyle can join virtually or in person.</p>
+</div>
+</section>
+</div>
+
+<!-- ROOM: Support -->
+<div class="room" id="support" style="--c:#8A5A1E"><div class="room-h"><h2 class="bang">Support</h2><p>Every bit helps make the next episode.</p></div>
+<a href="https://www.facebook.com/452349391532391" target="_blank" rel="noopener" style="display:block;margin:0 0 6px;background:#1877F2;color:#fff;text-align:center;text-decoration:none;padding:12px 16px;font:700 17px/1.35 system-ui,sans-serif;border-bottom:3px solid #111">👍 LIKE Muscle Hero HQ on Facebook. <span style="font-weight:400">New shorts, Spartan training and real recovery wins.</span> <u>Like the page ↗</u></a><div style="max-width:1180px;margin:14px auto;padding:0 14px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center">
+<div style="background:#fffdf3;border:2px solid #111;border-radius:6px;padding:14px;box-shadow:4px 4px 0 #111;font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:18px;line-height:1.35;color:#222;position:relative;transform:rotate(-2deg);flex:1 1 240px;max-width:300px"><span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:70px;height:20px;background:#f5d76ecc"></span><img src="img/mh-guide.jpg" alt="Muscle Hero paper cutout" style="width:96px;float:left;margin:0 10px 6px 0;border-radius:8px">
+<b style="color:#d7261e">Real talk from the “kid” behind the cape:</b><br>Asking for help scares me more than any Spartan wall. After my brain injury at 13, "I've got it" became my favorite lie. So I built a paper version of me who's brave enough to ask for me.</div>
+<div style="flex:2 1 520px;max-width:720px;min-width:min(100%,300px)"><div style="position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:3px solid #111;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/skyOpXL0MLc?playsinline=1" title="Muscle Hero Explains: The Power-Up Button (PA ABLE Gifts)" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p style="text-align:center;margin:8px 0 0;font-weight:700">🎬 Muscle Hero explains the teal ABLE gift button (2-minute cartoon)</p></div>
+<div style="background:#fffdf3;border:2px solid #111;border-radius:6px;padding:14px;box-shadow:4px 4px 0 #111;font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:18px;line-height:1.35;color:#222;position:relative;transform:rotate(2deg);flex:1 1 240px;max-width:300px"><span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:70px;height:20px;background:#f5d76ecc"></span><img src="img/ren-guide.jpg" alt="Speckled Ren paper cutout" style="width:96px;float:right;margin:0 0 6px 10px;border-radius:8px">
+<b style="color:#0f8a7e">Speckled Ren says:</b><br>"That wasn't too much. That was brave."<br><span style="font-size:15px">The teal button gifts to Kyle's PA ABLE savings: money for life with a disability that won't cost him his benefits. PA taxpayers may be able to deduct it. 💚</span></div>
+</div>
+
+<!-- ===== MUSCLE HERO HQ · JOIN THE PHALANX (subscribers + episode sponsors) =====
+     Paste this whole block into index.html where you want the section to appear
+     (a good spot: right after the "Muscle Hero HQ!" section). Everything is scoped
+     with "mhs-" class names so it won't change the rest of the page. -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+.mhs{--bronze:#C08A3E;--bronze-d:#8A5A1E;--crimson:#A3201E;--ink:#15110D;--parch:#F4E7CC;--parch-d:#E6D2A6;
+  background:var(--ink);color:var(--parch);font-family:Inter,system-ui,sans-serif;padding:56px 18px 64px;position:relative;overflow:hidden}
+.mhs *{box-sizing:border-box}
+.mhs-key{height:22px;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 20h40V2H8v12h20V8h-8' fill='none' stroke='%23C08A3E' stroke-width='3'/%3E%3C/svg%3E") repeat-x;opacity:.9}
+.mhs-wrap{max-width:1080px;margin:0 auto}
+.mhs-eyebrow{font-family:Cinzel,serif;letter-spacing:.35em;color:var(--bronze);font-size:14px;text-align:center;margin:28px 0 6px}
+.mhs h2{font-family:Cinzel,serif;font-weight:900;font-size:clamp(34px,6vw,64px);line-height:1.02;text-align:center;margin:0;color:#fff;text-shadow:4px 4px 0 var(--crimson)}
+.mhs-lead{max-width:680px;margin:16px auto 0;text-align:center;font-size:18px;line-height:1.55;color:var(--parch-d)}
+.mhs-h3{font-family:Cinzel,serif;font-size:clamp(22px,3.4vw,32px);color:var(--bronze);text-align:center;margin:56px 0 6px;letter-spacing:.06em}
+.mhs-sub{text-align:center;color:var(--parch-d);margin:0 0 24px;font-size:16px}
+.mhs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.mhs-card{background:linear-gradient(180deg,#221B14,#191410);border:2px solid var(--bronze-d);border-radius:18px;padding:24px 20px 22px;position:relative;display:flex;flex-direction:column;gap:10px}
+.mhs-card.mhs-feat{border-color:var(--bronze);box-shadow:0 0 0 4px rgba(192,138,62,.18),0 18px 40px rgba(0,0,0,.45)}
+.mhs-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--crimson);color:#fff;font-weight:800;font-size:12px;letter-spacing:.14em;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.mhs-shield{width:72px;height:86px;margin:2px auto 4px;display:block}
+.mhs-name{font-family:Cinzel,serif;font-weight:900;font-size:26px;text-align:center;color:#fff;margin:0}
+.mhs-price{text-align:center;font-size:30px;font-weight:800;color:var(--bronze);margin:0}
+.mhs-price small{font-size:15px;color:var(--parch-d);font-weight:600}
+.mhs-card ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px}
+.mhs-card li{padding-left:26px;position:relative;line-height:1.4;font-size:15.5px}
+.mhs-card li:before{content:'';position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--crimson);box-shadow:inset 0 0 0 4px #3a0f0e}
+.mhs-btn{display:block;margin-top:auto;text-align:center;text-decoration:none;font-weight:800;letter-spacing:.06em;padding:14px 16px;border-radius:12px;background:var(--bronze);color:var(--ink);border:2px solid var(--bronze);min-height:48px}
+.mhs-btn:hover,.mhs-btn:focus{background:#D9A458}
+.mhs-btn.mhs-ghost{background:transparent;color:var(--bronze)}
+.mhs-btn.mhs-ghost:hover,.mhs-btn.mhs-ghost:focus{background:rgba(192,138,62,.12)}
+.mhs-how{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--parch);color:var(--ink);border-radius:20px;padding:26px;margin-top:22px}
+.mhs-how h4{font-family:Cinzel,serif;font-size:24px;margin:0 0 10px;color:var(--crimson)}
+.mhs-how ol{margin:0;padding-left:22px;line-height:1.6;font-size:16px}
+.mhs-how b{color:var(--crimson)}
+.mhs-qr{text-align:center}
+.mhs-qr img{width:190px;height:190px;image-rendering:pixelated;background:#fff;padding:10px;border-radius:12px;border:3px solid var(--bronze-d)}
+.mhs-qr p{margin:8px 0 0;font-weight:800}
+.mhs-note{font-size:13.5px;color:var(--parch-d);text-align:center;margin:18px auto 0;max-width:720px;line-height:1.5}
+.mhs-player{display:block;width:100%;max-width:760px;margin:28px auto 0;aspect-ratio:16/9;background:#000;border:3px solid var(--bronze);border-radius:16px}
+.mhs-video{margin:28px auto 0;max-width:760px;aspect-ratio:16/9;border:2px dashed var(--bronze-d);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--parch-d);padding:16px;font-size:16px}
+.mhs-able{background:linear-gradient(180deg,#1B2A22,#141C17);border:2px solid #4F9D7A;border-radius:20px;padding:26px;margin-top:22px;text-align:center}
+.mhs-able h4{font-family:Cinzel,serif;font-size:24px;margin:0 0 8px;color:#9FE0BF}
+.mhs-able p{margin:0 auto 14px;max-width:640px;line-height:1.55;color:var(--parch-d)}
+.mhs-able .mhs-btn{max-width:360px;margin:0 auto;background:#4F9D7A;border-color:#4F9D7A;color:#fff}
+@media (max-width:700px){.mhs-how{grid-template-columns:1fr}}
+</style>
+
+<section class="mhs" id="join" aria-labelledby="mhs-title">
+  <div class="mhs-key" aria-hidden="true"></div>
+  <div class="mhs-wrap">
+    <p class="mhs-eyebrow">MUSCLE HERO HQ · THE AGOGE</p>
+    <h2 id="mhs-title">Join the Phalanx</h2>
+    <p class="mhs-lead">Spartans never fought alone. They locked shields. Every Paper Hero Club episode is made by one adaptive athlete with a pair of forearm crutches and a lot of paper. Lock shields with me and help keep new episodes coming.</p>
+
+    <!-- Swap this box for the YouTube player once the "How to support" video is up -->
+    <video class="mhs-player" controls playsinline preload="metadata" poster="support-poster.jpg" src="support-video.mp4" aria-label="How to Support Muscle Hero video"></video>
+
+    <h3 class="mhs-h3">Monthly Ranks</h3>
+    <p class="mhs-sub">Set it once on Venmo and it repeats every month. Change or stop it anytime.</p>
+    <div class="mhs-grid">
+      <article class="mhs-card">
+        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#5E4A37" stroke="#C08A3E" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#F4E7CC">MH</text></svg>
+        <p class="mhs-name">Recruit</p>
+        <p class="mhs-price">Free</p>
+        <ul>
+          <li>Subscribe to Paper Hero Club on YouTube</li>
+          <li>Share one episode with a friend who needs it</li>
+          <li>Comment. Muscle Hero reads every one</li>
+        </ul>
+        <a class="mhs-btn mhs-ghost" href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      </article>
+
+      <article class="mhs-card">
+        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#8A5A1E" stroke="#C08A3E" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#F4E7CC">MH</text></svg>
+        <p class="mhs-name">Hoplite</p>
+        <p class="mhs-price">$5 <small>/ month</small></p>
+        <ul>
+          <li>Your name in the end credits of new episodes</li>
+          <li>A thank-you from Muscle Hero when you join</li>
+        </ul>
+        <a class="mhs-btn" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Join as a Hoplite</a>
+      </article>
+
+      <article class="mhs-card mhs-feat">
+        <span class="mhs-badge">SHIELD WALL FAVORITE</span>
+        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#A3201E" stroke="#C08A3E" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#F4E7CC">MH</text></svg>
+        <p class="mhs-name">Spartan</p>
+        <p class="mhs-price">$15 <small>/ month</small></p>
+        <ul>
+          <li>Everything in Hoplite</li>
+          <li>See new episodes before they go public</li>
+          <li>A shout-out from Muscle Hero in an episode</li>
+        </ul>
+        <a class="mhs-btn" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Join as a Spartan</a>
+      </article>
+
+      <article class="mhs-card">
+        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#C08A3E" stroke="#F4E7CC" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#15110D">MH</text></svg>
+        <p class="mhs-name">Champion</p>
+        <p class="mhs-price">$30 <small>/ month</small></p>
+        <ul>
+          <li>Everything in Spartan</li>
+          <li>Pitch a training challenge for Muscle Hero to take on</li>
+          <li>Your name on the Champions wall here at HQ</li>
+        </ul>
+        <a class="mhs-btn" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Join as a Champion</a>
+      </article>
+    </div>
+
+    <h3 class="mhs-h3">Sponsor an Episode</h3>
+    <p class="mhs-sub">One-time. Perfect for a family, a gym or a team. Own a business? <a href="your-business/" style="color:var(--bronze)">See the business cartoon page.</a></p>
+    <div class="mhs-grid">
+      <article class="mhs-card">
+        <p class="mhs-name">Bronze Shield</p>
+        <p class="mhs-price">$25</p>
+        <ul><li>“Thank you” card with your name at the end of one episode</li></ul>
+        <a class="mhs-btn mhs-ghost" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Sponsor with Venmo</a>
+      </article>
+      <article class="mhs-card">
+        <p class="mhs-name">Iron Shield</p>
+        <p class="mhs-price">$50</p>
+        <ul><li>“This episode made possible by…” on the opening title card</li><li>Plus the end-card thank-you</li></ul>
+        <a class="mhs-btn mhs-ghost" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Sponsor with Venmo</a>
+      </article>
+      <article class="mhs-card">
+        <p class="mhs-name">Gold Shield</p>
+        <p class="mhs-price">$100</p>
+        <ul><li>Everything in Iron Shield</li><li>Muscle Hero thanks you by name, out loud, in the episode</li><li>Help choose the episode’s training challenge</li></ul>
+        <a class="mhs-btn mhs-ghost" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Sponsor with Venmo</a>
+      </article>
+    </div>
+
+    <div class="mhs-how">
+      <div>
+        <h4>How to lock shields</h4>
+        <ol>
+          <li>Open Venmo, tap <b>Pay/Request</b>, and find <b>@Kyle-keech-3</b> (or scan the code).</li>
+          <li>Enter your rank’s amount. In the note, write your rank, like <b>“Hoplite”</b> or <b>“Gold Shield.”</b></li>
+          <li>For a monthly rank, set the payment to repeat <b>Monthly</b> before you send it.</li>
+        </ol>
+      </div>
+      <div class="mhs-qr">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAACaUlEQVR42u2bP+6bWBSFv2OIsDTFczcl3kGWgLMyHjvDS5gdQDkd7kACTgp+mSRdNJGRRnNf9Sx/1ZHfvef+scwvnueFXz6BBhpooIH+59CXjvMYb4suSHqM0nGTpDLEejta2bYzvK7FDq27O5V3aG17DrFOQDdJQD2xXXCG2q8S4CndQqzfRcdbtVp0ap83tkuIdQZa/vSpnv4s9gu0X+6JYg2xTkQL2wBp3grLetTjdbsAjT2FWCegiyQpM96WapPlHqoV6CTpGmK9E8U/niF5BTsDoJ++60Osd5r963Y4+2ai2FGmGZK9o8x4e4XZf/8rmCrbpvVAdSSFZjgCEdT2XMQrOCEXlEcSnhZdPuotjspreCmtIda70WQvheXunuZik/M/lZd0Tx+VV4j1/kDkTO0ZcKYZ0lzs2B5IkY5PQbcLcj/qWuxA2zUTW2Fl6inS8WmmFBp7LnZoM6QZsPt6Ogq3eAX/FrV7qJbClvt6qlaQ2iFNVeTY9wd4KOzDVnrHmcZTddxIH+E/ftrvtjmS3Y+6boWh7e5p3gpDM7yirXyOzflodaZvl9pewZl6Cptzxis4JlitPYEMNE+p2pE9hFjnlLxlsWM9eKnagbaHarlA9328FWKd0/6Eo8qyp2qV7R7CaXLirgNpRqbLT92WEnQ4ojClnLjrkFZLmeYYgDkDKRo/nDAQ3kow1AYwMH72Vgqo/1K8As5ciwBZuXvAUoIzYx3tzzPXImD5Y8XwuKdq/bRD079uf4dY/N6uQz2BBV17BHi5H+sxhitn7jooLYXpMrxUWiHWCahM/MMi0EADDfR/jn4FMZKgDEgbFU8AAAAASUVORK5CYII=" alt="QR code for Kyle Keech's Venmo, @Kyle-keech-3">
+        <p>Venmo @Kyle-keech-3</p>
+      </div>
+    </div>
+    <div class="mhs-able">
+      <h4>Gift to My ABLE Savings</h4>
+      <p>I save through a PA ABLE account, now run by Vestwell. ABLE accounts let people with disabilities save money while protecting the benefits they rely on. Gifts go straight into my savings, starting at $5.</p>
+      <a class="mhs-btn" href="https://connect.vestwell.com/gifting/paable/qjuPHdABHkyi8pQYlgkdFA/start" target="_blank" rel="noopener">Give to My ABLE Account</a>
+    </div>
+    <p class="mhs-note">Every bit goes into making more Paper Hero Club episodes. You can change or stop a monthly rank anytime in Venmo.</p>
+  </div>
+  <div class="mhs-key" aria-hidden="true" style="margin-top:40px"></div>
+</section>
+<!-- ===== END JOIN THE PHALANX ===== -->
+</div>
+
+<!-- FULL MAP -->
+<div class="room" id="everything" style="--c:#111"><div class="room-h"><h2 class="bang">The HQ Map</h2><p>Every project, one place.</p></div></div>
+<div class="map" id="map">
 <div class="ln" style="width:270px;transform:rotate(-90deg)"></div>
 <div class="ln" style="width:330px;transform:rotate(-35.37deg)"></div>
 <div class="ln" style="width:380px;transform:rotate(0deg)"></div>
@@ -357,277 +675,7 @@ footer .bang{font-size:28px;color:var(--burst)}
 <li><a href="https://www.youtube.com/@PaperHeroClubkp">YouTube @PaperHeroClubkp</a></li>
 </ul>
 </section>
-</main>
-
-<section class="tools" aria-labelledby="tools-h">
-<h2 class="bang" id="tools-h">Hero Tools</h2>
-<p>Free tools that break big steps into small reps.</p>
-<div class="tool-row">
-<a class="btn" href="externalize-it/" style="background:#2A9D8F;color:#fff">Externalize It: Bring Kyle In</a>
-<a class="btn" href="outreach/">Hero Outreach Kit</a>
-<a class="btn tool-green" href="make-your-hero/">Make Your Hero</a>
-<a class="btn tool-blue" href="blueprint/#printables">Free Printables</a>
-<a class="btn" href="paper-heroes/" style="background:#E63946;color:#fff">Paper Heroes ebook</a>
-<a class="btn" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener" style="background:#FFD23F;color:#14213D">Shop Merch</a>
-<a class="btn" href="https://claude.ai/referral/cmkWjCFDDQ" target="_blank" rel="noopener" style="background:#D97757;color:#fff;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15">Try Claude free for a week<small style="font-size:.6em;font-weight:600;opacity:.95;margin-top:4px">I make Paper Hero Club with Claude</small></a>
-<span class="tool-soon" aria-label="More tools coming soon">More tools coming soon</span>
 </div>
-</section>
-<style>
-.tools{max-width:1100px;margin:0 auto 34px;padding:22px max(4vw,14px);text-align:center}
-.tools h2{margin:0;font-size:clamp(34px,4vw,48px);line-height:1}
-.tools p{margin:6px 0 16px;font-weight:700}
-.tool-row{display:flex;flex-wrap:wrap;gap:16px 20px;justify-content:center;align-items:center}
-.tool-row .btn{border-color:#111;font-size:24px}
-.tool-row .tool-blue{background:#2F6FD0}
-.tool-row .tool-green{background:#2E7D32}
-.tee-btn{display:flex;flex-direction:column;align-items:center;text-decoration:none;border:3px solid #E8743B;border-radius:12px;overflow:hidden;background:#E8743B;width:96px}
-.tee-btn img{width:100%;height:128px;object-fit:cover;display:block}
-.vid-btn{border-color:#d63a2f;background:#d63a2f}.vid-btn img{object-fit:cover}
-.tee-btn span{color:#fff;font-weight:700;font-size:14px;padding:3px 0}
-.tool-soon{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:4px dashed currentColor;font-family:'Bangers',Impact,sans-serif;font-size:22px;letter-spacing:.05em;opacity:.65}
-</style>
-
-<section class="tools pod" aria-labelledby="pod-h">
-<h2 class="bang" id="pod-h">The Paper Hero Club Podcast</h2>
-<p>Kyle talks recovery, paper heroes and taking the next rep. New episodes as they're recorded.</p>
-<h3 style="text-align:center;margin:6px 0 10px">New! Episode 5: Reaching Out Is a Rep</h3>
-<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/V4InFcKVjDI?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 5: Reaching Out Is a Rep" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<p style="text-align:center;margin:10px auto 0;max-width:720px">Shy Kyle treats outreach like training, and two reps turn into invitations to speak at a rehab hospital and a TBI support group. Bull guards the send button. Your rep this week: send one message you've been scared to send. With big captions.</p>
-<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/V4InFcKVjDI" target="_blank" rel="noopener">Episode 5 on YouTube</a><a class="btn tool-blue" href="externalize-it/">Free worksheet</a></div>
-<h3 style="text-align:center;margin:26px 0 10px">Episode 4: Crayons, Board Meetings &amp; Asking for Sponsors</h3>
-<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/1z3I5db8hV8?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 4: Crayons, Board Meetings and Asking for Sponsors" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<p style="text-align:center;margin:10px auto 0;max-width:720px">A new crayon ebook, four cartoons in two days, and the scary part: asking a friend to sponsor Paper Hero Club. Plus a first look at the real Kyle character. Your question: if you drew your biggest fear with a crayon, what would it look like?</p>
-<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/1z3I5db8hV8" target="_blank" rel="noopener">Episode 4 on YouTube</a><a class="btn tool-blue" href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>
-<h3 style="text-align:center;margin:26px 0 10px">Episode 3: Why I Draw My Friends, ft. paper hero Vince Boyer</h3>
-<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/z3EOHHDuqq0?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 3: Why I Draw My Friends" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<p style="text-align:center;margin:10px auto 0;max-width:720px">Saying "you matter to me" out loud is a heavy lift, so I turn my friends into paper heroes. This week: Vince Boyer, the Trail Boss. Your challenge: draw one person you're grateful for.</p>
-<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/z3EOHHDuqq0" target="_blank" rel="noopener">Episode 3 on YouTube</a><a class="btn tool-blue" href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>
-<h3 style="text-align:center;margin:26px 0 10px">Episode 2: One True Sentence, ft. Abby (the real Speckled Ren)</h3>
-<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/31Z9qmNDnqc?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 2: One True Sentence" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<p style="text-align:center;margin:10px auto 0;max-width:720px">My first guest! Abby and I talk about smaller reps, saying one true sentence, and why asking is part of the workout. That counts.</p>
-<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/31Z9qmNDnqc" target="_blank" rel="noopener">Episode 2 on YouTube</a></div>
-<h3 style="text-align:center;margin:26px 0 10px">Episode 1: Asking Counts as a Rep</h3>
-<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/VoJOqAobNek?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 1: Asking Counts as a Rep" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<p style="text-align:center;margin:10px auto 0;max-width:720px">This week: DDoPHC launches, new shop gear, my very first order, and Hero Fuel. Plus a question for you: what's your Draft #47?</p>
-<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/VoJOqAobNek" target="_blank" rel="noopener">Episode 1 on YouTube</a></div>
-<h3 style="text-align:center;margin:26px 0 10px">Episode 0: Why Paper?</h3>
-<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/1vtPUjo6xIY?playsinline=1&rel=0" title="Paper Hero Club Podcast, Episode 0: Why Paper?" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-</section>
-<style>
-.pod-player{max-width:820px;margin:0 auto;aspect-ratio:16/9;border:5px solid #111;box-shadow:8px 8px 0 #111;background:#000}
-.pod-player iframe{width:100%;height:100%;border:0;display:block}
-</style>
-
-<section class="tools pod" aria-labelledby="camp-h">
-<h2 class="bang" id="camp-h">MH Boot Camp</h2>
-<p>Coach Kyle trains Muscle Hero and the crew, one move at a time, with a version for every body.</p>
-<div class="pod-player"><iframe src="https://www.youtube-nocookie.com/embed/rQOck-7m3OQ?playsinline=1&rel=0" title="Bear Crawl Boot Camp | Muscle Hero Boot Camp, Ep. 1" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<div class="tool-row" style="margin-top:16px"><a class="btn" href="https://youtu.be/rQOck-7m3OQ" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn tool-blue" href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>
-<h3 style="text-align:center;margin:26px 0 10px">New! Episode 2: Out of the Dugout, ft. Spartan Bobby</h3>
-<div class="pod-player"><video src="boot-camp-ep2-out-of-the-dugout.mp4" poster="boot-camp-ep2-poster.jpg" controls playsinline preload="none" style="width:100%;height:100%;display:block;background:#000"></video></div>
-<p style="font-weight:400;font-size:14px;opacity:.8;margin-top:10px">Episode 1: Bear Crawl. Episode 2: Adapted Burpees. Spartan Bobby's voice is AI. This is how Kyle trains, not medical advice. Move at your own pace and check with your doctor or PT.</p>
-</section>
-
-<section class="tools" aria-labelledby="shop-h">
-<h2 class="bang" id="shop-h">Paper Hero Shop</h2>
-<p>Wear the motto. Every shirt and sticker helps make more episodes.</p>
-<div class="tool-row" style="align-items:stretch">
-<a href="https://paperheroclub-shop.fourthwall.com/products/do-it-the-muscle-hero-way-tee" target="_blank" rel="noopener" style="flex:1 1 200px;background:#fff;border:3px solid #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="merch/muscle-hero-way-tee-web.png" alt="Do It the Muscle Hero Way tee design" style="width:100%;aspect-ratio:1;object-fit:contain;display:block"><b>Muscle Hero Way Tee · $22</b></a>
-<a href="https://paperheroclub-shop.fourthwall.com/products/muscle-hero-flex-sticker" target="_blank" rel="noopener" style="flex:1 1 200px;background:#fff;border:3px solid #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="merch/muscle-hero-flex-sticker-web.png" alt="Muscle Hero double biceps flex sticker" style="width:100%;aspect-ratio:1;object-fit:contain;display:block"><b>Flex Sticker · from $9.49</b></a>
-</div>
-<div class="tool-row" style="margin-top:16px"><a class="btn tool-green" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">Visit the shop</a><a class="btn" href="https://paperheroclub-shop.fourthwall.com/collections/rens-corner" target="_blank" rel="noopener" style="background:#2A9D8F;color:#fff">Ren's Corner</a></div>
-</section>
-
-<section class="tools" aria-labelledby="cut-h">
-<h2 class="bang" id="cut-h">Free Paper Hero Cutouts</h2>
-<p>Print, cut along the dashed lines, fold the tab and stand your hero up on your desk. Then draw your own hero on the back.</p>
-<p style="text-align:center;margin:6px 0 14px"><a class="btn" href="https://paperheroclub-shop.fourthwall.com/products/paper-hero-cutout-pack-vol-1" target="_blank" rel="noopener" style="background:#14213D;color:#FFD23F">Want the whole crew? Get the 10-page Cutout Pack</a></p>
-<div class="tool-row" style="align-items:stretch;justify-content:center;gap:18px">
-<a href="printables/cutout-muscle-hero.pdf" target="_blank" rel="noopener" style="flex:1 1 220px;max-width:300px;background:#fff;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="printables/cutout-muscle-hero.jpg" alt="Muscle Hero paper cutout preview" loading="lazy" style="width:100%;display:block;border:3px solid #E63946"><b style="display:block;font-size:1.3rem;margin-top:8px">Muscle Hero</b><span style="display:block;font-size:.95rem;opacity:.8">"Do it the Muscle Hero way!"</span><span class="btn" style="display:inline-block;margin-top:8px;background:#E63946;color:#fff">Free printable (PDF)</span></a>
-<a href="printables/cutout-speckled-ren.pdf" target="_blank" rel="noopener" style="flex:1 1 220px;max-width:300px;background:#fff;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="printables/cutout-speckled-ren.jpg" alt="Speckled Ren paper cutout preview" loading="lazy" style="width:100%;display:block;border:3px solid #2A9D8F"><b style="display:block;font-size:1.3rem;margin-top:8px">Speckled Ren</b><span style="display:block;font-size:.95rem;opacity:.8">"That wasn't too much. That was brave."</span><span class="btn" style="display:inline-block;margin-top:8px;background:#2A9D8F;color:#fff">Free printable (PDF)</span></a>
-<a href="printables/cutout-spartan-bobby.pdf" target="_blank" rel="noopener" style="flex:1 1 220px;max-width:300px;background:#fff;border:4px solid #111;box-shadow:6px 6px 0 #111;padding:10px;text-align:center;color:#111;text-decoration:none"><img src="printables/cutout-spartan-bobby.jpg" alt="Spartan Bobby paper cutout preview" loading="lazy" style="width:100%;display:block;border:3px solid #E8743B"><b style="display:block;font-size:1.3rem;margin-top:8px">Spartan Bobby</b><span style="display:block;font-size:.95rem;opacity:.8">"One step at a time, brother."</span><span class="btn" style="display:inline-block;margin-top:8px;background:#E8743B;color:#fff">Free printable (PDF)</span></a>
-</div>
-</section>
-
-<section class="tools" aria-labelledby="rep-h" style="background:#FDE2EC">
-<h2 class="bang" id="rep-h">Ren's Corner</h2>
-<div class="pod-player" style="margin-bottom:22px"><iframe src="https://www.youtube-nocookie.com/embed/g-7_RsE_bI0?playsinline=1&rel=0" title="Ren's Corner Is Open! Paper Hero Club" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<div class="tool-row" style="margin-bottom:22px"><a class="btn" href="https://paperheroclub-shop.fourthwall.com/collections/rens-corner" target="_blank" rel="noopener" style="background:#2A9D8F;color:#fff">Shop Ren's Corner</a></div>
-<h3 style="text-align:center;font-size:1.6rem;margin:10px 0">Free: One Real Rep Card</h3>
-<p>Homework from Speckled Ren: one kind thing, out loud, to someone in your life this week. Print it, fill it in, and count the rep.</p>
-<div class="tool-row" style="align-items:center">
-<a href="printables/one-real-rep-card.pdf" target="_blank" rel="noopener" style="flex:0 1 260px"><img src="printables/one-real-rep-card.jpg" alt="One Real Rep homework card from Speckled Ren" style="width:100%;border:3px solid #111;display:block"></a>
-<div style="flex:1 1 220px"><a class="btn" href="printables/one-real-rep-card.pdf" target="_blank" rel="noopener" style="background:#2A9D8F;color:#fff">Download the card (PDF)</a></div>
-</div>
-</section>
-
-<!-- ===== MUSCLE HERO HQ · JOIN THE PHALANX (subscribers + episode sponsors) =====
-     Paste this whole block into index.html where you want the section to appear
-     (a good spot: right after the "Muscle Hero HQ!" section). Everything is scoped
-     with "mhs-" class names so it won't change the rest of the page. -->
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-.mhs{--bronze:#C08A3E;--bronze-d:#8A5A1E;--crimson:#A3201E;--ink:#15110D;--parch:#F4E7CC;--parch-d:#E6D2A6;
-  background:var(--ink);color:var(--parch);font-family:Inter,system-ui,sans-serif;padding:56px 18px 64px;position:relative;overflow:hidden}
-.mhs *{box-sizing:border-box}
-.mhs-key{height:22px;background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 20h40V2H8v12h20V8h-8' fill='none' stroke='%23C08A3E' stroke-width='3'/%3E%3C/svg%3E") repeat-x;opacity:.9}
-.mhs-wrap{max-width:1080px;margin:0 auto}
-.mhs-eyebrow{font-family:Cinzel,serif;letter-spacing:.35em;color:var(--bronze);font-size:14px;text-align:center;margin:28px 0 6px}
-.mhs h2{font-family:Cinzel,serif;font-weight:900;font-size:clamp(34px,6vw,64px);line-height:1.02;text-align:center;margin:0;color:#fff;text-shadow:4px 4px 0 var(--crimson)}
-.mhs-lead{max-width:680px;margin:16px auto 0;text-align:center;font-size:18px;line-height:1.55;color:var(--parch-d)}
-.mhs-h3{font-family:Cinzel,serif;font-size:clamp(22px,3.4vw,32px);color:var(--bronze);text-align:center;margin:56px 0 6px;letter-spacing:.06em}
-.mhs-sub{text-align:center;color:var(--parch-d);margin:0 0 24px;font-size:16px}
-.mhs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.mhs-card{background:linear-gradient(180deg,#221B14,#191410);border:2px solid var(--bronze-d);border-radius:18px;padding:24px 20px 22px;position:relative;display:flex;flex-direction:column;gap:10px}
-.mhs-card.mhs-feat{border-color:var(--bronze);box-shadow:0 0 0 4px rgba(192,138,62,.18),0 18px 40px rgba(0,0,0,.45)}
-.mhs-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--crimson);color:#fff;font-weight:800;font-size:12px;letter-spacing:.14em;padding:5px 12px;border-radius:999px;white-space:nowrap}
-.mhs-shield{width:72px;height:86px;margin:2px auto 4px;display:block}
-.mhs-name{font-family:Cinzel,serif;font-weight:900;font-size:26px;text-align:center;color:#fff;margin:0}
-.mhs-price{text-align:center;font-size:30px;font-weight:800;color:var(--bronze);margin:0}
-.mhs-price small{font-size:15px;color:var(--parch-d);font-weight:600}
-.mhs-card ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px}
-.mhs-card li{padding-left:26px;position:relative;line-height:1.4;font-size:15.5px}
-.mhs-card li:before{content:'';position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--crimson);box-shadow:inset 0 0 0 4px #3a0f0e}
-.mhs-btn{display:block;margin-top:auto;text-align:center;text-decoration:none;font-weight:800;letter-spacing:.06em;padding:14px 16px;border-radius:12px;background:var(--bronze);color:var(--ink);border:2px solid var(--bronze);min-height:48px}
-.mhs-btn:hover,.mhs-btn:focus{background:#D9A458}
-.mhs-btn.mhs-ghost{background:transparent;color:var(--bronze)}
-.mhs-btn.mhs-ghost:hover,.mhs-btn.mhs-ghost:focus{background:rgba(192,138,62,.12)}
-.mhs-how{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--parch);color:var(--ink);border-radius:20px;padding:26px;margin-top:22px}
-.mhs-how h4{font-family:Cinzel,serif;font-size:24px;margin:0 0 10px;color:var(--crimson)}
-.mhs-how ol{margin:0;padding-left:22px;line-height:1.6;font-size:16px}
-.mhs-how b{color:var(--crimson)}
-.mhs-qr{text-align:center}
-.mhs-qr img{width:190px;height:190px;image-rendering:pixelated;background:#fff;padding:10px;border-radius:12px;border:3px solid var(--bronze-d)}
-.mhs-qr p{margin:8px 0 0;font-weight:800}
-.mhs-note{font-size:13.5px;color:var(--parch-d);text-align:center;margin:18px auto 0;max-width:720px;line-height:1.5}
-.mhs-player{display:block;width:100%;max-width:760px;margin:28px auto 0;aspect-ratio:16/9;background:#000;border:3px solid var(--bronze);border-radius:16px}
-.mhs-video{margin:28px auto 0;max-width:760px;aspect-ratio:16/9;border:2px dashed var(--bronze-d);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--parch-d);padding:16px;font-size:16px}
-.mhs-able{background:linear-gradient(180deg,#1B2A22,#141C17);border:2px solid #4F9D7A;border-radius:20px;padding:26px;margin-top:22px;text-align:center}
-.mhs-able h4{font-family:Cinzel,serif;font-size:24px;margin:0 0 8px;color:#9FE0BF}
-.mhs-able p{margin:0 auto 14px;max-width:640px;line-height:1.55;color:var(--parch-d)}
-.mhs-able .mhs-btn{max-width:360px;margin:0 auto;background:#4F9D7A;border-color:#4F9D7A;color:#fff}
-@media (max-width:700px){.mhs-how{grid-template-columns:1fr}}
-</style>
-
-<section class="mhs" id="join" aria-labelledby="mhs-title">
-  <div class="mhs-key" aria-hidden="true"></div>
-  <div class="mhs-wrap">
-    <p class="mhs-eyebrow">MUSCLE HERO HQ · THE AGOGE</p>
-    <h2 id="mhs-title">Join the Phalanx</h2>
-    <p class="mhs-lead">Spartans never fought alone. They locked shields. Every Paper Hero Club episode is made by one adaptive athlete with a pair of forearm crutches and a lot of paper. Lock shields with me and help keep new episodes coming.</p>
-
-    <!-- Swap this box for the YouTube player once the "How to support" video is up -->
-    <video class="mhs-player" controls playsinline preload="metadata" poster="support-poster.jpg" src="support-video.mp4" aria-label="How to Support Muscle Hero video"></video>
-
-    <h3 class="mhs-h3">New episode: Meet John the Moose</h3>
-    <p class="mhs-sub">Muscle Hero welcomes his college buddy John to HQ, explains the Phalanx, and tours the new Hero Tools.</p>
-    <iframe class="mhs-player" src="https://www.youtube-nocookie.com/embed/17LICHg6JRw?playsinline=1&rel=0" title="Meet John the Moose | Paper Hero Club" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    <p class="mhs-sub" style="margin-top:10px"><a href="https://youtu.be/17LICHg6JRw" target="_blank" rel="noopener" style="color:var(--bronze)">Watch on YouTube</a> · <a href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener" style="color:var(--bronze)">Subscribe to Paper Hero Club</a></p>
-    <p class="mhs-sub" style="font-size:14px;opacity:.8">Character voices other than Muscle Hero are AI-generated.</p>
-
-    <h3 class="mhs-h3">Monthly Ranks</h3>
-    <p class="mhs-sub">Set it once on Venmo and it repeats every month. Change or stop it anytime.</p>
-    <div class="mhs-grid">
-      <article class="mhs-card">
-        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#5E4A37" stroke="#C08A3E" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#F4E7CC">MH</text></svg>
-        <p class="mhs-name">Recruit</p>
-        <p class="mhs-price">Free</p>
-        <ul>
-          <li>Subscribe to Paper Hero Club on YouTube</li>
-          <li>Share one episode with a friend who needs it</li>
-          <li>Comment. Muscle Hero reads every one</li>
-        </ul>
-        <a class="mhs-btn mhs-ghost" href="https://www.youtube.com/@PaperHeroClubkp?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
-      </article>
-
-      <article class="mhs-card">
-        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#8A5A1E" stroke="#C08A3E" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#F4E7CC">MH</text></svg>
-        <p class="mhs-name">Hoplite</p>
-        <p class="mhs-price">$5 <small>/ month</small></p>
-        <ul>
-          <li>Your name in the end credits of new episodes</li>
-          <li>A thank-you from Muscle Hero when you join</li>
-        </ul>
-        <a class="mhs-btn" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Join as a Hoplite</a>
-      </article>
-
-      <article class="mhs-card mhs-feat">
-        <span class="mhs-badge">SHIELD WALL FAVORITE</span>
-        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#A3201E" stroke="#C08A3E" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#F4E7CC">MH</text></svg>
-        <p class="mhs-name">Spartan</p>
-        <p class="mhs-price">$15 <small>/ month</small></p>
-        <ul>
-          <li>Everything in Hoplite</li>
-          <li>See new episodes before they go public</li>
-          <li>A shout-out from Muscle Hero in an episode</li>
-        </ul>
-        <a class="mhs-btn" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Join as a Spartan</a>
-      </article>
-
-      <article class="mhs-card">
-        <svg class="mhs-shield" viewBox="0 0 72 86" aria-hidden="true"><path d="M36 2 L68 14 V40 C68 62 54 76 36 84 C18 76 4 62 4 40 V14 Z" fill="#C08A3E" stroke="#F4E7CC" stroke-width="3"/><text x="36" y="52" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#15110D">MH</text></svg>
-        <p class="mhs-name">Champion</p>
-        <p class="mhs-price">$30 <small>/ month</small></p>
-        <ul>
-          <li>Everything in Spartan</li>
-          <li>Pitch a training challenge for Muscle Hero to take on</li>
-          <li>Your name on the Champions wall here at HQ</li>
-        </ul>
-        <a class="mhs-btn" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Join as a Champion</a>
-      </article>
-    </div>
-
-    <h3 class="mhs-h3">Sponsor an Episode</h3>
-    <p class="mhs-sub">One-time. Perfect for a family, a gym, a team or a local business.</p>
-    <div class="mhs-grid">
-      <article class="mhs-card">
-        <p class="mhs-name">Bronze Shield</p>
-        <p class="mhs-price">$25</p>
-        <ul><li>“Thank you” card with your name at the end of one episode</li></ul>
-        <a class="mhs-btn mhs-ghost" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Sponsor with Venmo</a>
-      </article>
-      <article class="mhs-card">
-        <p class="mhs-name">Iron Shield</p>
-        <p class="mhs-price">$50</p>
-        <ul><li>“This episode made possible by…” on the opening title card</li><li>Plus the end-card thank-you</li></ul>
-        <a class="mhs-btn mhs-ghost" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Sponsor with Venmo</a>
-      </article>
-      <article class="mhs-card">
-        <p class="mhs-name">Gold Shield</p>
-        <p class="mhs-price">$100</p>
-        <ul><li>Everything in Iron Shield</li><li>Muscle Hero thanks you by name, out loud, in the episode</li><li>Help choose the episode’s training challenge</li></ul>
-        <a class="mhs-btn mhs-ghost" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Sponsor with Venmo</a>
-      </article>
-    </div>
-
-    <div class="mhs-how">
-      <div>
-        <h4>How to lock shields</h4>
-        <ol>
-          <li>Open Venmo, tap <b>Pay/Request</b>, and find <b>@Kyle-keech-3</b> (or scan the code).</li>
-          <li>Enter your rank’s amount. In the note, write your rank, like <b>“Hoplite”</b> or <b>“Gold Shield.”</b></li>
-          <li>For a monthly rank, set the payment to repeat <b>Monthly</b> before you send it.</li>
-        </ol>
-      </div>
-      <div class="mhs-qr">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAACaUlEQVR42u2bP+6bWBSFv2OIsDTFczcl3kGWgLMyHjvDS5gdQDkd7kACTgp+mSRdNJGRRnNf9Sx/1ZHfvef+scwvnueFXz6BBhpooIH+59CXjvMYb4suSHqM0nGTpDLEejta2bYzvK7FDq27O5V3aG17DrFOQDdJQD2xXXCG2q8S4CndQqzfRcdbtVp0ap83tkuIdQZa/vSpnv4s9gu0X+6JYg2xTkQL2wBp3grLetTjdbsAjT2FWCegiyQpM96WapPlHqoV6CTpGmK9E8U/niF5BTsDoJ++60Osd5r963Y4+2ai2FGmGZK9o8x4e4XZf/8rmCrbpvVAdSSFZjgCEdT2XMQrOCEXlEcSnhZdPuotjspreCmtIda70WQvheXunuZik/M/lZd0Tx+VV4j1/kDkTO0ZcKYZ0lzs2B5IkY5PQbcLcj/qWuxA2zUTW2Fl6inS8WmmFBp7LnZoM6QZsPt6Ogq3eAX/FrV7qJbClvt6qlaQ2iFNVeTY9wd4KOzDVnrHmcZTddxIH+E/ftrvtjmS3Y+6boWh7e5p3gpDM7yirXyOzflodaZvl9pewZl6Cptzxis4JlitPYEMNE+p2pE9hFjnlLxlsWM9eKnagbaHarlA9328FWKd0/6Eo8qyp2qV7R7CaXLirgNpRqbLT92WEnQ4ojClnLjrkFZLmeYYgDkDKRo/nDAQ3kow1AYwMH72Vgqo/1K8As5ciwBZuXvAUoIzYx3tzzPXImD5Y8XwuKdq/bRD079uf4dY/N6uQz2BBV17BHi5H+sxhitn7jooLYXpMrxUWiHWCahM/MMi0EADDfR/jn4FMZKgDEgbFU8AAAAASUVORK5CYII=" alt="QR code for Kyle Keech's Venmo, @Kyle-keech-3">
-        <p>Venmo @Kyle-keech-3</p>
-      </div>
-    </div>
-    <div class="mhs-able">
-      <h4>Gift to My ABLE Savings</h4>
-      <p>I save through a PA ABLE account, now run by Vestwell. ABLE accounts let people with disabilities save money while protecting the benefits they rely on. Gifts go straight into my savings, starting at $5.</p>
-      <a class="mhs-btn" href="https://connect.vestwell.com/gifting/paable/qjuPHdABHkyi8pQYlgkdFA/start" target="_blank" rel="noopener">Give to My ABLE Account</a>
-    </div>
-    <p class="mhs-note">Every bit goes into making more Paper Hero Club episodes. You can change or stop a monthly rank anytime in Venmo.</p>
-  </div>
-  <div class="mhs-key" aria-hidden="true" style="margin-top:40px"></div>
-</section>
-<!-- ===== END JOIN THE PHALANX ===== -->
-
-
 <footer>
 <span class="bang">Do it the Muscle Hero way!</span>
 <p>Tips keep the paper flowing: <a href="https://venmo.com/u/Kyle-keech-3">Venmo @Kyle-keech-3</a> · <a href="https://connect.vestwell.com/gifting/paable/qjuPHdABHkyi8pQYlgkdFA/start" target="_blank" rel="noopener">Gift to my ABLE savings</a></p>
