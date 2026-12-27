@@ -2,10 +2,12 @@
    when: [minute, [hours], [days 0=Sun] or null for every day], times are Eastern unless tz is UTC. */
 const STATIONS=[
  {id:'start',n:'Start Line',dept:'Planning',c:'#b3131f'},
+ {id:'drive',n:'The Drive-In',dept:'Movies and money smarts',c:'#2b3a8f',tag:'Watch a video'},
  {id:'rope',n:'Rope Climb',dept:'Daily Shows',c:'#0f7f72'},
  {id:'bars',n:'Monkey Bars',dept:'Scripts',c:'#c2570c'},
  {id:'spear',n:'Spear Throw',dept:'Promotion',c:'#1d4fa8'},
  {id:'bag',n:'Sandbag Carry',dept:'Money',c:'#2e6b2f'},
+ {id:'give',n:'Giving Garden',dept:'Gifts go straight to them',c:'#a12d6b',tag:'Two good causes'},
  {id:'fire',n:'Campfire',dept:'Books',c:'#8a3d12'},
  {id:'mail',n:'Foxy\'s Mailroom',dept:'Messages',c:'#6a3fa0'},
  /* member areas: ad is the notice painted on the station, and it must stay on */
@@ -27,6 +29,12 @@ const CREW=[
  {id:'fund',s:'bag',who:'John the Moose',face:'moose',job:'Scorekeeper',does:'Updates the progress bars on the Book & Goal page every night.',when:[17,[20],null]},
  {id:'book',s:'fire',who:'Dot the Sloth',face:'dot',job:'Chapter Writer',does:'Slowly, slowly writes the next chapter of "Listen, Bump in the Night" each Monday.',when:[17,[13],[1]],v:['dot',['Slow... your... roll.','Rest... is a rep.','Short ones... count.']]},
  {id:'outreach',s:'mail',who:'Foxy Fax',img:'../spartan-course/foxy.png',job:'Messages & Outreach',does:'Shares the free Externalize It session with one hand-picked group each weekday.',when:[42,[13],[1,2,3,4,5]],v:['foxy',['Welcome back to the Paper Hero Club!','Tell me more about that. Let\'s give that feeling a name.','And how did that make you feel?','That took courage. To be continued!']]},
+ {id:'pop',s:'drive',who:'Pop the Popcorn',face:'pop',job:'Movie Host',tag:'Watch a video',screen:true,does:'Pull up, get comfy and pick a channel: Paper Hero Club, Kyle\'s Cashews, Obstacle Racing or Money Smarts.'},
+ /* giving: never mix this with the ad stations, and never give coins or prizes for a gift */
+ {id:'sprout',s:'give',who:'Sprout',face:'sprout',job:'Garden Keeper',tag:'Two good causes',does:'Two groups Kyle believes in grow here. Every button opens that group\'s own website, so your gift goes straight to them.',
+  groups:[{h:'IM ABLE Foundation',p:'They give grants for adaptive equipment and run fitness programs, so people with disabilities can get moving. Kyle trains and rides with them, and he serves on their fundraising committee. Based in Wyomissing, PA.',links:[['Give to IM ABLE','https://imablefoundation.org/donate/'],['Learn more','https://imablefoundation.org/']]},
+   {h:'Dealers of Hope USA',p:'They help people in tough battles rise up through obstacle races and big climbs. Their form starts on "Monthly," so switch it to "One-Time" if you want to give once. Based in Austell, GA.',links:[['Give to Dealers of Hope','https://www.dealersofhopeusa.org/donate'],['Learn more','https://www.dealersofhopeusa.org']]}],
+  fine:'Kyle never handles this money and isn\'t paid for sharing these links. Tips to Kyle are separate. For receipts or tax questions, ask each group.'},
  {id:'tub',s:'lg',who:'The Tub',face:'tub',job:'Learn or join',does:'Kyle uses LiveGood Creatine + HMB as part of his Spartan training, and he buys it at the member price. Look around first. If it fits you, you can join his team here.',
   /* store shelf: product names only, no claims. Kyle's own pick is the Creatine + HMB above. */
   shelf:{note:'Kyle uses the Creatine + HMB. LiveGood also sells:',items:[['Whey protein','https://livegood.com/wheyProteinIsolate?enroller=kylekeech1'],['Plant-based protein','https://livegood.com/completePlantBasedProtein?enroller=kylekeech1'],['Hydration Amplifier','https://livegood.com/hydrationAmplifier?enroller=kylekeech1'],['Organic coffee','https://livegood.com/organicCoffee?enroller=kylekeech1'],['Pet multivitamin','https://livegood.com/petMultiVitamin?enroller=kylekeech1'],['The whole store','https://livegood.com/shop?enroller=kylekeech1']]},
