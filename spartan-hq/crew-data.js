@@ -24,3 +24,7 @@ const CREW=[
  {id:'fund',s:'bag',who:'John the Moose',face:'moose',job:'Scorekeeper',does:'Updates the progress bars on the Book & Goal page every night.',when:[17,[20],null]},
  {id:'book',s:'fire',who:'Dot the Sloth',face:'dot',job:'Chapter Writer',does:'Slowly, slowly writes the next chapter of "Listen, Bump in the Night" each Monday.',when:[17,[13],[1]],v:['dot',['Slow... your... roll.','Rest... is a rep.','Short ones... count.']]},
  {id:'outreach',s:'mail',who:'Foxy Fax',img:'../spartan-course/foxy.png',job:'Messages & Outreach',does:'Shares the free Externalize It session with one hand-picked group each weekday.',when:[42,[13],[1,2,3,4,5]],v:['foxy',['Welcome back to the Paper Hero Club!','Tell me more about that. Let\'s give that feeling a name.','And how did that make you feel?','That took courage. To be continued!']]}];
+/* Station sponsors. Add one line per sponsor; the key is the station id above.
+   road:true paves the path to that station. Only add a sponsor after they have seen it and said yes. */
+const SPONSORS={
+ bars:{id:'sp-bars',who:'Charlestown Paving',job:'Station sponsor',img:'sponsors/charlestown-paving.png',road:true,does:'Charlestown Paving is Paper Hero Club\'s very first sponsor. They made the Kyle\'s Cashews episode "The Pothole That Burped" possible, so of course their path is paved.',links:[['Visit Charlestown Paving','https://charlestownpaving.com','noopener sponsored'],['Watch their episode','https://www.youtube.com/watch?v=IQNbr0rNC6A','noopener']]}};
