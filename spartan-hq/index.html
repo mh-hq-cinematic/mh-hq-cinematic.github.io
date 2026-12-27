@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spartan Course HQ · Muscle Hero HQ</title>
+<meta name="description" content="Walk the floor where Muscle Hero's paper crew does the daily work: seven Spartan stations, one hero on every job.">
+<meta property="og:title" content="Spartan Course HQ · Muscle Hero HQ"><meta property="og:description" content="Seven Spartan stations. One paper hero on every job. Come walk the floor."><meta property="og:image" content="https://muscleherohq.fit/preview.png"><meta property="og:url" content="https://muscleherohq.fit/spartan-hq/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
+<style>
+:root{--ink:#1d1d1d;--paper:#fff8e6;--gold:#ffd23f;--red:#b3131f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#87b6ff;color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+canvas{display:block;touch-action:none}
+.bang{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.03em;line-height:1.05}
+button,a.b{font:700 17px/1.2 system-ui,sans-serif;min-height:48px;padding:10px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--gold);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+#bar button{white-space:nowrap}body:has(#card.on) #tip{display:none}button.w,a.w{background:#fff}button.r{background:var(--red);color:#fff}
+:focus-visible{outline:4px solid #1d4fa8;outline-offset:2px}
+#bar{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:8px;align-items:center;pointer-events:none}
+#bar>*{pointer-events:auto}#bar h1{margin:0 auto 0 0;font-size:26px;background:var(--red);color:var(--gold);padding:9px 14px 7px;border:3px solid var(--ink);border-radius:12px;white-space:nowrap}
+#labels button{position:fixed;left:0;top:0;z-index:4;flex-direction:column;padding:6px 12px;color:#fff;min-width:104px;background:var(--c);will-change:transform}
+#labels b{font:400 20px/1.05 Bangers,Impact,sans-serif;letter-spacing:.03em}#labels span{font-size:13px;font-weight:700}
+#joy{position:fixed;z-index:5;left:24px;bottom:calc(24px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:#222c;border:3px solid var(--gold);touch-action:none}
+#knob{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:var(--gold)}
+#tip{position:fixed;z-index:3;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d1d1de6;color:#fff;padding:9px 16px;border-radius:12px;font-weight:600;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
+body.walk #tip{left:auto;right:16px;transform:none;max-width:min(300px,calc(100vw - 200px))}
+body.plan #joy{display:none}
+.panel{position:fixed;z-index:8;background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 #0005;overflow-y:auto;overscroll-behavior:contain;display:none}
+.panel.on{display:block}
+#card{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:72vh;padding:18px}
+#card .top{display:flex;gap:14px;align-items:center}#card canvas,#card img{width:92px;height:92px;object-fit:contain;flex:none;touch-action:auto}
+#card h2{margin:0;font-size:32px}#card .job{font-weight:800;margin:2px 0 0}
+#card p{margin:12px 0}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;padding:12px;background:#fff;border-radius:10px}dt{font-weight:800}dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}#quote{font-weight:700;font-style:italic}#quote:empty{display:none}
+#roster{inset:max(10px,env(safe-area-inset-top)) 10px 10px;margin:auto;max-width:720px;padding:18px}
+#roster header{display:flex;gap:10px;align-items:center;position:sticky;top:-18px;background:var(--paper);padding:10px 0;z-index:1}#roster h2{margin:0 auto 0 0;font-size:34px}
+#roster h3{margin:22px 0 8px;font-size:25px;color:var(--c)}
+#roster ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}#roster li button{width:100%;background:#fff;display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px 12px;justify-items:start}
+#roster li span{font-weight:500;font-size:15px}#roster li em{font-style:normal;font-size:15px;grid-column:2;grid-row:1/3;align-self:center;text-align:right}
+.support{margin-top:28px;padding:18px;background:var(--red);color:#fff;border-radius:14px}.support h3{color:var(--gold);margin:0 0 6px}.support p{margin:0 0 14px}
+#fail{display:none}body.no3d #fail{display:block}body.no3d #labels,body.no3d #joy,body.no3d #tip,body.no3d #plan{display:none!important}
+@media(max-width:620px){#bar{gap:5px}#bar h1{font-size:16px;padding:13px 7px 10px}#bar button{padding:8px 9px;font-size:14px}#roster li button{grid-template-columns:1fr}#roster li em{grid-column:1;grid-row:auto;text-align:left}#labels button{min-width:84px;padding:5px 8px;min-height:44px}#labels b{font-size:16px}#labels span{font-size:12px}#card h2{font-size:27px}}
+</style></head><body class="plan">
+<div id="bar"><h1 class="bang">Spartan Course HQ</h1><button id="plan">Walk the floor</button><button id="list" class="w">Crew list</button></div>
+<div id="labels"></div>
+<div id="joy" aria-hidden="true"><div id="knob"></div></div>
+<div id="tip" role="status"></div>
+<section id="card" class="panel" role="dialog" aria-labelledby="cName"></section>
+<section id="roster" class="panel" role="dialog" aria-labelledby="rName"></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="crew-data.js?v=1"></script><script src="clock.js?v=1"></script><script src="faces.js?v=1"></script><script src="hq.js?v=1"></script>
+</body></html>
