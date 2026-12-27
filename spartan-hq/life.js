@@ -1,0 +1,132 @@
+/* Life at HQ: heroes with needs, a crew that wanders, a hero maker, and decorating.
+   A story game, not therapy. Everything a visitor makes is saved only on their own device. */
+const LIFE=(()=>{
+const NEEDS=[['rest','Rest','#2f6fb5'],['courage','Courage','#b3131f'],['connection','Connection','#c2570c'],['training','Training','#2e6b2f']];
+/* act: [button, {need: change}, what they say, voice clip or null] */
+const HEROES={
+ drop:{feel:'The Grump',col:'#7a4a8c',he:'He',start:{rest:62,courage:55,connection:18,training:80},
+  low:{rest:'Eric is worn out, and The Grump does the talking.',courage:'Eric is not sure he did enough today. The Grump keeps bringing it up.',connection:'Eric misses his friends. The Grump tells him to act like he doesn\'t.',training:'Eric hasn\'t moved much. The Grump likes it that way.'},
+  act:[['Sit with him',{connection:30},'Don\'t make it weird.','eric5'],['Give him some space',{rest:28},'Hmph. Thanks. Not too much space, though.',null],['Invite him to train',{training:26,connection:8,rest:-8},'Iron sharpens iron.','eric4'],['Tell him you see him trying',{courage:30},'I saw that. It counts.','eric2']]},
+ lines:{feel:'The Worry Weed',col:'#6b7d2a',he:'She',start:{rest:20,courage:60,connection:72,training:52},
+  low:{rest:'Marigold has been helping everyone else. The Worry Weed grows when she skips her own rest.',courage:'Marigold has an idea to share. The Worry Weed says to wait.',connection:'Marigold could use some company. The Worry Weed says not to bother anyone.',training:'Marigold wants some fresh air. The Worry Weed has a long list instead.'},
+  act:[['Take a break together',{rest:32},'You don\'t have to do it all at once. It\'s okay to rest.','marigold2'],['Ask about a brave moment',{courage:30},'Remember a time you were brave.','marigold4'],['Water the flowers together',{connection:26,rest:6},'Progress, not perfection. I\'m proud of you.','marigold3'],['Walk a lap with her',{training:28,rest:-5},'Look how far we got, one step at a time!',null]]},
+ book:{feel:'The Hurry-Up',col:'#c2570c',he:'She',start:{rest:74,courage:22,connection:50,training:44},
+  low:{rest:'Dot needs a slow minute. The Hurry-Up keeps tapping its foot.',courage:'Dot wants to try something new. The Hurry-Up says she\'s too slow.',connection:'Dot would love a visitor. The Hurry-Up says everyone\'s too busy.',training:'Dot is ready for one small rep. The Hurry-Up wants a hundred.'},
+  act:[['Rest on purpose',{rest:30},'Rest... is a rep.','dot2'],['Do one short rep',{training:28,courage:6},'Short ones... count.','dot3'],['Listen, and don\'t rush her',{connection:30},'Slow... your... roll.','dot1'],['Cheer for her own speed',{courage:32},'I got there... my way.',null]]}};
+const MINE_ACT=[['Sit together quietly',{connection:28,rest:4},['That helped. Thanks for staying.','I like having you here.']],['Take a rest',{rest:30},['Ahh. Rest counts.','I can breathe again.']],['Try one brave thing',{courage:30,rest:-5},['I did it scared. I still did it.','One small step!']],['Do a few reps',{training:28,rest:-6},['Muscles on muscles!','That counts!']]];
+const ITEMS=[['flowers','Flower bed',3],['lantern','Lantern',3],['tree','Paper tree',4],['bench','Bench',5],['flag','Hero flag',5],['tent','Rest tent',8]];
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+/* ---------- save file ---------- */
+const KEY='mhHQlife1';let D={coins:3,needs:{},items:[],mine:null};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.needs)D=Object.assign(D,s)}catch(e){}
+if(!Array.isArray(D.items))D.items=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const info=id=>id=='mine'?D.mine&&{feel:D.mine.feel,col:'#7a4a8c',mine:true,act:MINE_ACT}:HEROES[id];
+const need=id=>{if(!D.needs[id])D.needs[id]=Object.assign({},id=='mine'?{rest:50,courage:34,connection:45,training:55}:HEROES[id].start);return D.needs[id]};
+const lowest=id=>NEEDS.map(n=>n[0]).sort((a,b)=>need(id)[a]-need(id)[b])[0];
+const size=id=>{const v=need(id)[lowest(id)];return v<35?1.25:v<60?.85:.5};
+/* ---------- the card: mood, meters, ways to help ---------- */
+const MINELOW={rest:'is worn out',courage:'needs some courage',connection:'could use some company',training:'wants to move a little'};
+function mood(c){const i=info(c.id),l=lowest(c.id),v=need(c.id)[l];
+ if(v>=60)return `${c.who} is doing well. ${i.feel} is still around, but it\'s small right now.`;
+ return i.mine?`${c.who} ${MINELOW[l]}. ${i.feel} is ${v<35?'big':'around'} right now.`:i.low[l]}
+function meters(id){return NEEDS.map(([k,n,col])=>{const v=Math.round(need(id)[k]);return `<div class="need"><span>${n}</span><div class="mt" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><i style="width:${v}%;background:${col}"></i></div></div>`}).join('')}
+function block(c){const i=info(c.id);if(!i)return'';return `<div class="life"><p class="mood">${esc(mood(c))}</p><div class="needs">${meters(c.id)}</div><p class="reply" role="status"></p><h3 class="bang">How will you help?</h3><div class="row">${i.act.map((a,n)=>`<button data-act="${n}">${esc(a[0])}</button>`).join('')}</div></div>`}
+const player=new Audio();let playing=null;
+function wire(c,card){const i=info(c.id);hold=c.id;if(!i)return;card.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=i.act[+b.dataset.act],n=need(c.id);let up=0;
+  for(const k in a[1]){const was=n[k];n[k]=Math.max(12,Math.min(100,was+a[1][k]));if(a[1][k]>0)up+=n[k]-was}
+  const got=up>=8;if(got)D.coins++;save();coins();
+  const line=up<8?'I\'m good on that one for now. Try something else?':i.mine?a[2][Math.random()*a[2].length|0]:a[2];
+  card.querySelector('.reply').textContent='“'+line+'”'+(got?'  +1 paper coin':'');card.querySelector('.mood').textContent=mood(c);card.querySelector('.needs').innerHTML=meters(c.id);
+  player.pause();if(up>=8&&a[3]){player.src='../spartan-course/crew/'+a[3]+'.mp3';player.play().catch(()=>{})}
+  if(X){const w=walkers[c.id];if(w)w.hop=1;bubble(c.id,got?'❤️':'👍')}})}
+/* ---------- panels ---------- */
+let hold=null;
+const dock=document.createElement('div');dock.id='dock';dock.innerHTML='<span id="coins" title="Paper coins"></span><button id="bMake" class="w">Make a hero</button><button id="bDeco" class="w">Decorate</button>';document.body.append(dock);
+const pan=document.createElement('section');pan.id='lifePanel';pan.className='panel';pan.setAttribute('role','dialog');pan.setAttribute('aria-labelledby','lpName');document.body.append(pan);
+const coins=()=>{$('coins').innerHTML='<b>'+D.coins+'</b> '+(D.coins==1?'coin':'coins')};
+let from=null;
+function show(html){HQUI.close();from=document.activeElement;pan.innerHTML=html;pan.classList.add('on');pan.scrollTop=0;pan.querySelector('[data-x]').onclick=hide}
+function hide(){if(!pan.classList.contains('on'))return;pan.classList.remove('on');if(from&&from.isConnected)from.focus()}
+addEventListener('keydown',e=>{if(e.key=='Escape')hide()});
+const HEAD=(t)=>`<header><h2 class="bang" id="lpName">${t}</h2><button class="w" data-x>Close</button></header>`;
+/* ---------- hero maker ---------- */
+const SHAPES=['Hero','Bear','Cat','Robot'],SKIN=['#f1c9a5','#d9a06b','#a86f43','#6e4527'],CAPE=['#b3131f','#1d4fa8','#2e6b2f','#6a3fa0','#c2570c'];
+const FEELS=[['Worry','The Worry Cloud'],['Anger','The Hothead'],['Sadness','The Rain Boot'],['Shyness','The Hide-Away'],['Frustration','The Knot'],['Something else','The Thing']];
+function drawMine(g,m,x,y,s){g.save();g.translate(x,y);g.scale(s/256,s/256);const E=(x,y,a,b,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()},k=m.shape,sk=k=='Robot'?'#b9c2cc':k=='Bear'?'#8a5a34':k=='Cat'?'#e0a04c':m.skin;
+ g.fillStyle=m.cape;g.beginPath();g.moveTo(84,140);g.lineTo(172,140);g.lineTo(214,250);g.lineTo(42,250);g.fill();
+ g.fillStyle='#1d1d1d';g.fillRect(98,206,24,46);g.fillRect(134,206,24,46);g.fillStyle='#ffd23f';g.beginPath();g.moveTo(80,142);g.lineTo(176,142);g.lineTo(164,214);g.lineTo(92,214);g.fill();
+ g.strokeStyle=sk;g.lineWidth=20;g.lineCap='round';[-1,1].forEach(q=>{g.beginPath();g.moveTo(128+q*46,154);g.lineTo(128+q*66,184);g.lineTo(128+q*48,206);g.stroke()});
+ E(128,176,20,20,'#b3131f');g.fillStyle='#fff';g.font='bold 24px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText((m.who||'H')[0].toUpperCase(),128,178);
+ if(k=='Bear'){E(86,48,20,20,sk);E(170,48,20,20,sk);E(86,48,10,10,'#c99a6d');E(170,48,10,10,'#c99a6d')}
+ if(k=='Cat'){g.fillStyle=sk;[[76,72,82,14,118,44],[180,72,174,14,138,44]].forEach(p=>{g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[2],p[3]);g.lineTo(p[4],p[5]);g.fill()})}
+ if(k=='Robot'){g.fillStyle=sk;g.fillRect(74,36,108,100);g.fillRect(124,12,8,26);E(128,12,9,9,'#e63946')}else E(128,86,56,56,sk);
+ if(k=='Bear')E(128,104,26,20,'#c99a6d');
+ E(108,82,10,12,'#fff');E(148,82,10,12,'#fff');E(110,84,5,6,'#111');E(146,84,5,6,'#111');g.fillStyle=m.cape;g.fillRect(70,50,116,14);
+ g.strokeStyle='#4a2413';g.lineWidth=5;g.beginPath();g.arc(128,98,20,.35,2.8);g.stroke();g.restore()}
+const mineC=()=>D.mine&&{id:'mine',who:D.mine.who,job:'Your hero',does:`${D.mine.who} carries a feeling named ${D.mine.feel}. The feeling is not ${D.mine.who}. It's just visiting.`,draw:(g,x,y,s)=>drawMine(g,D.mine,x,y,s)};
+function maker(){const m=Object.assign({who:'',shape:'Hero',skin:SKIN[1],cape:CAPE[0],kind:'Worry',feel:''},D.mine||{});
+ show(HEAD(D.mine?'Your hero':'Make a hero')+`<div class="maker"><canvas id="mk" width="320" height="320" role="img" aria-label="Your hero"></canvas><div><label>Hero name<input id="mWho" maxlength="16" autocomplete="off" value="${esc(m.who)}" placeholder="Captain Try-Again"></label>
+ <fieldset><legend>Shape</legend><div class="row">${SHAPES.map(s=>`<button type="button" class="w" data-k="shape" data-v="${s}">${s}</button>`).join('')}</div></fieldset>
+ <fieldset id="fSkin"><legend>Skin</legend><div class="row">${SKIN.map((s,i)=>`<button type="button" class="sw" data-k="skin" data-v="${s}" style="background:${s}" aria-label="Skin tone ${i+1}"></button>`).join('')}</div></fieldset>
+ <fieldset><legend>Cape</legend><div class="row">${CAPE.map((s,i)=>`<button type="button" class="sw" data-k="cape" data-v="${s}" style="background:${s}" aria-label="${['Red','Blue','Green','Purple','Orange'][i]} cape"></button>`).join('')}</div></fieldset></div></div>
+ <fieldset><legend>What feeling does your hero carry?</legend><div class="row">${FEELS.map(f=>`<button type="button" class="w" data-k="kind" data-v="${f[0]}">${f[0]}</button>`).join('')}</div></fieldset>
+ <label>Give that feeling a name of its own<input id="mFeel" maxlength="20" autocomplete="off" value="${esc(m.feel)}"></label>
+ <p class="err" role="alert"></p><div class="row"><button class="r" id="mGo">${D.mine?'Save changes':'Move in'}</button>${D.mine?'<button class="w" id="mDel">Say goodbye to this hero</button>':''}</div>
+ <p class="fine">Your hero is saved only on this device. Nobody else sees it, not even Kyle. This is a story game, not therapy. If things feel heavy, talk with someone you trust. In the US you can call or text 988 any time.</p>`);
+ const paint=()=>{const g=$('mk').getContext('2d');g.clearRect(0,0,320,320);drawMine(g,m,10,10,300);pan.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',m[b.dataset.k]==b.dataset.v));$('fSkin').style.display=m.shape=='Hero'?'':'none';$('mFeel').placeholder=FEELS.find(f=>f[0]==m.kind)[1]};
+ pan.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{m[b.dataset.k]=b.dataset.v;paint()});$('mWho').oninput=e=>{m.who=e.target.value;pan.querySelector('.err').textContent='';paint()};$('mFeel').oninput=e=>m.feel=e.target.value;paint();
+ $('mGo').onclick=()=>{m.who=m.who.trim();if(!m.who){pan.querySelector('.err').textContent='Give your hero a name first.';$('mWho').focus();return}m.feel=m.feel.trim()||FEELS.find(f=>f[0]==m.kind)[1];const fresh=!D.mine;D.mine=m;need('mine');if(fresh)D.coins+=2;save();coins();hide();addMine();HQUI.visit(mineC())};
+ if($('mDel'))$('mDel').onclick=()=>{D.mine=null;delete D.needs.mine;save();dropMine();hide()}}
+/* ---------- decorating ---------- */
+function deco(){show(HEAD('Decorate the HQ')+`<p>You have <b>${D.coins} paper ${D.coins==1?'coin':'coins'}</b>. You earn one each time you really help a hero. No real money here.</p><ul class="shop">${ITEMS.map(([id,n,p])=>`<li><canvas width="120" height="120" data-i="${id}" aria-hidden="true"></canvas><b>${n}</b><button data-buy="${id}" ${D.coins<p?'disabled':''}>${p} coins</button></li>`).join('')}</ul><p>${D.items.length?'Tap something you placed to put it away and get your coins back.':'New things land in front of where you\'re standing.'}</p>`);
+ pan.querySelectorAll('[data-i]').forEach(c=>icon(c.getContext('2d'),c.dataset.i));
+ pan.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const it=ITEMS.find(i=>i[0]==b.dataset.buy);if(D.coins<it[2])return;if(D.items.length>=40){hide();say('The HQ is full! Put something away first.');return}if(!X){hide();say('Decorating needs the 3D floor.');return}
+  const p=X.ahead();let {x,z}=p;for(let k=0;k<12&&(D.items.some(o=>Math.hypot(o.x-x,o.z-z)<1.8)||Object.values(walkers).some(w=>Math.hypot(w.m.position.x-x,w.m.position.z-z)<2.4));k++){const a=k*2.4;x=p.x+Math.cos(a)*(2.4+k*.3);z=p.z+Math.sin(a)*(2.4+k*.3)}
+  const o={t:it[0],x:+x.toFixed(2),z:+z.toFixed(2)};D.coins-=it[2];D.items.push(o);save();coins();place(o);hide();say(it[1]+' placed!')})}
+function icon(g,t){const F=(c,...r)=>{g.fillStyle=c;g.fillRect(...r)},O=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()},T=(c,...p)=>{g.fillStyle=c;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[2],p[3]);g.lineTo(p[4],p[5]);g.fill()};
+ if(t=='flowers'){F('#8a5a2b',14,84,92,20);[[30,'#e63946'],[60,'#ffc51f'],[90,'#8a5bff']].forEach(([x,c])=>{F('#2e6b2f',x-2,50,5,36);O(c,x,46,14);O('#fff8e6',x,46,5)})}
+ if(t=='lantern'){F('#444',56,40,8,68);F('#1d1d1d',40,14,40,44);F('#ffc93c',46,20,28,32)}
+ if(t=='tree'){F('#7a4f2c',53,74,14,36);T('#2e7d4f',60,8,16,58,104,58);T('#3a9561',60,32,10,86,110,86)}
+ if(t=='bench'){F('#8a5a2b',12,38,96,12);F('#a5703a',12,62,96,14);F('#444',22,76,8,28);F('#444',90,76,8,28)}
+ if(t=='flag'){F('#555',30,10,7,100);F('#b3131f',37,14,66,42);g.fillStyle='#ffd23f';g.font='bold 26px sans-serif';g.textAlign='center';g.fillText('MH',70,44)}
+ if(t=='tent'){T('#1d4fa8',60,16,8,104,112,104);T('#fff8e6',60,48,42,104,78,104)}}
+let sayT;function say(t){const s=$('tip'),was=s.textContent;s.textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>{if(s.textContent==t)s.textContent=X?X.hint():was},3500)}
+$('bMake').onclick=maker;$('bDeco').onclick=deco;coins();
+/* ---------- 3D: wandering, thought bubbles, feelings, furniture ---------- */
+let X=null;const walkers={},blobs={},bubbles={};let mineMesh=null;
+function place(o){const g=new THREE.Group(),{box,cyl,mesh,lam}=X;g.position.set(o.x,0,o.z);X.S.add(g);
+ if(o.t=='flowers'){box(g,2,.3,.8,0x8a5a2b,0,.15,0);[[-.6,0xe63946],[0,0xffc51f],[.6,0x8a5bff]].forEach(([x,c])=>{cyl(g,.04,.7,0x2e6b2f,x,.6,0);mesh(new THREE.SphereGeometry(.22,12,8),lam(c),x,1,0,g)})}
+ if(o.t=='lantern'){cyl(g,.07,2,0x444444,0,1,0);box(g,.55,.65,.55,0x1d1d1d,0,2.2,0);mesh(new THREE.BoxGeometry(.45,.45,.6),new THREE.MeshBasicMaterial({color:0xffc93c}),0,2.2,0,g);mesh(new THREE.BoxGeometry(.6,.45,.45),new THREE.MeshBasicMaterial({color:0xffc93c}),0,2.2,0,g)}
+ if(o.t=='tree'){cyl(g,.22,1.2,0x7a4f2c,0,.6,0);mesh(new THREE.ConeGeometry(1.2,1.7,8),lam(0x3a9561),0,1.9,0,g);mesh(new THREE.ConeGeometry(.9,1.5,8),lam(0x2e7d4f),0,2.8,0,g)}
+ if(o.t=='bench'){box(g,2.2,.14,.7,0xa5703a,0,.6,0);box(g,2.2,.6,.12,0x8a5a2b,0,1.05,-.32);[-.9,.9].forEach(x=>box(g,.14,.6,.6,0x444444,x,.3,0))}
+ if(o.t=='flag'){cyl(g,.06,3.4,0x555555,0,1.7,0);const c=document.createElement('canvas');c.width=192;c.height=120;const k=c.getContext('2d');k.fillStyle='#b3131f';k.fillRect(0,0,192,120);k.fillStyle='#ffd23f';k.font='bold 72px sans-serif';k.textAlign='center';k.textBaseline='middle';k.fillText('MH',96,64);mesh(new THREE.PlaneGeometry(1.5,.94),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide}),.8,2.85,0,g)}
+ if(o.t=='tent'){const m=mesh(new THREE.ConeGeometry(1.5,2.1,4),lam(0x1d4fa8),0,1.05,0,g);m.rotation.y=Math.PI/4;const d=mesh(new THREE.ConeGeometry(.45,1.15,3),lam(0xfff8e6),0,.58,.82,g);d.scale.z=.25}
+ g.rotation.y=Math.atan2(-o.x,-o.z);g.traverse(q=>{if(q.isMesh){q.userData.item=o;X.taps.push(q)}});o._g=()=>g;Object.defineProperty(o,'_g',{enumerable:false})}
+function tapItem(o){const it=ITEMS.find(i=>i[0]==o.t);show(HEAD(it[1])+`<p>You placed this one.</p><div class="row"><button id="away">Put it away, get ${it[2]} coins back</button></div>`);$('away').onclick=()=>{const g=o._g();X.S.remove(g);for(let i=X.taps.length;i--;)if(X.taps[i].userData.item===o)X.taps.splice(i,1);D.items=D.items.filter(q=>q!==o);D.coins+=it[2];save();coins();hide()}}
+function tag(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;return new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.05,side:THREE.DoubleSide,depthWrite:false})}
+function blob(id){if(blobs[id]){X.S.remove(blobs[id]);delete blobs[id]}const i=info(id);if(!i)return;const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.75),tag(256,300,g=>{g.fillStyle=i.col;g.beginPath();for(let a=0;a<=40;a++){const q=a/40*Math.PI*2,r=(a%2?84:98);g.lineTo(128+Math.cos(q)*r,112+Math.sin(q)*r*.92)}g.fill();[-1,1].forEach(s=>{g.fillStyle='#fff';g.beginPath();g.arc(128+s*30,98,20,0,7);g.fill();g.fillStyle='#111';g.beginPath();g.arc(128+s*26,102,9,0,7);g.fill()});g.strokeStyle='#111';g.lineWidth=7;g.lineCap='round';g.beginPath();g.arc(128,164,24,3.6,5.8);g.stroke();
+  g.fillStyle='#1d1d1d';g.fillRect(4,226,248,56);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';let z=34;do g.font='bold '+z+'px sans-serif';while(g.measureText(i.feel).width>232&&--z>12);g.fillText(i.feel,128,255)}));X.S.add(m);blobs[id]=m;m.userData.k=.01}
+function bubble(id,e){const w=walkers[id];if(!w)return;let b=bubbles[id];if(b)X.S.remove(b);b=new THREE.Mesh(new THREE.PlaneGeometry(1.15,1.15),tag(160,160,g=>{g.fillStyle='#fff';g.strokeStyle='#1d1d1d';g.lineWidth=7;g.beginPath();g.arc(80,68,56,0,7);g.fill();g.stroke();[[58,132,10],[44,150,6]].forEach(p=>{g.beginPath();g.arc(...p,0,7);g.fill();g.stroke()});g.font='62px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(e,80,72)}));X.S.add(b);bubbles[id]=b;b.userData.t=5}
+function join(id,m){X.S.attach(m);m.rotation.set(0,0,0);walkers[id]={m,home:m.position.clone(),path:[],wait:4+Math.random()*14,away:false,hop:0,y:m.position.y}}
+function dropMine(){if(!mineMesh)return;X.S.remove(mineMesh);[X.taps,X.bills].forEach(l=>{const i=l.indexOf(mineMesh);if(i>=0)l.splice(i,1)});['mine'].forEach(k=>{if(blobs[k])X.S.remove(blobs[k]);if(bubbles[k])X.S.remove(bubbles[k]);delete blobs[k];delete bubbles[k];delete walkers[k]});mineMesh=null}
+function addMine(){if(!X||!D.mine)return;dropMine();mineMesh=X.sprite(mineC(),2.35,3.12,3.1,6.6);join('mine',mineMesh);walkers.mine.wait=16;blob('mine')}
+function start(ctx){X=ctx;ctx.bills.slice().forEach(m=>{const c=m.userData.c;if(c.when)join(c.id,m)});Object.keys(HEROES).forEach(blob);addMine();D.items.forEach(place)}
+/* walk to the inner ring, around it, then out again, so nobody cuts through a station */
+function route(w,tx,tz){const p=w.m.position,R=8.6,a=Math.atan2(p.x,p.z),b=Math.atan2(tx,tz);let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));w.path=[];if(Math.hypot(tx-p.x,tz-p.z)<5){w.path.push([tx,tz]);return}const n=Math.max(1,Math.ceil(Math.abs(d)/.3));for(let i=0;i<=n;i++){const q=a+d*i/n;w.path.push([Math.sin(q)*R,Math.cos(q)*R])}w.path.push([tx,tz])}
+const THINK=['💡','📝','🎬','💪','🎵','✂️','🥜','📦','🏃'],FEELB={rest:'😴',courage:'🫣',connection:'👋',training:'🏋️'};
+function plan(id,w){const others=Object.keys(walkers).filter(k=>k!=id&&!walkers[k].away&&!walkers[k].path.length);let t=null,e=THINK[Math.random()*THINK.length|0];const l=info(id)?lowest(id):null;if(l)e=FEELB[l];
+ if(l=='rest'||(!l&&Math.random()<.35))t=X.spot('fire',Math.random()*3.4-.6,3.1);else if(l=='training')t=X.spot('bag',Math.random()*5-2.5,3.2);else if(others.length){const o=walkers[others[Math.random()*others.length|0]].m.position,r=Math.hypot(o.x,o.z)||1;t={x:o.x*(r-2)/r+o.z/r*.9,z:o.z*(r-2)/r-o.x/r*.9};if(!l)e='💬'}
+ if(!t)return;route(w,t.x,t.z);w.away=true;bubble(id,e)}
+let acc=0;
+function tick(dt,t,cam,planView,busy){if(!X)return;const talking=busy?hold:null;acc+=dt;if(acc>20){acc=0;['drop','lines','book','mine'].forEach(id=>{if(id==talking||id=='mine'&&!D.mine)return;const n=need(id);for(const k in n)n[k]=Math.max(24,n[k]-.8)});save()}
+ const out=Object.values(walkers).filter(w=>w.away||w.path.length).length;
+ for(const id in walkers){const w=walkers[id],p=w.m.position;if(id!=talking&&!X.calm){if(w.path.length){const[tx,tz]=w.path[0],dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),s=1.9*dt;if(d<=s){p.x=tx;p.z=tz;w.path.shift();if(!w.path.length)w.wait=w.away?9+Math.random()*9:18+Math.random()*30}else{p.x+=dx/d*s;p.z+=dz/d*s}}
+   else if((w.wait-=dt)<0){if(w.away){w.away=false;route(w,w.home.x,w.home.z)}else if(out<4){w.wait=10;plan(id,w)}else w.wait=6+Math.random()*10}}
+  w.hop=Math.max(0,w.hop-dt*1.4);p.y=w.y+(w.path.length&&id!=talking?Math.abs(Math.sin(t/130))*.13:0)+(X.calm?0:Math.abs(Math.sin(w.hop*9))*w.hop*.7)}
+ const rx=Math.cos(cam.yaw),rz=-Math.sin(cam.yaw),k=planView?1.5:1;
+ for(const id in blobs){const b=blobs[id],w=walkers[id];if(!w)continue;const s=size(id);b.userData.k+=(s-b.userData.k)*Math.min(1,dt*3);const z=b.userData.k*k,p=w.m.position;b.scale.setScalar(z);const o=(1.3+.72*b.userData.k)*k;b.position.set(p.x+rx*o,.88*z+.1+(X.calm?0:Math.sin(t/400)*.06),p.z+rz*o);b.quaternion.copy(w.m.quaternion)}
+ for(const id in bubbles){const b=bubbles[id],w=walkers[id];if((b.userData.t-=dt)<0||!w){X.S.remove(b);delete bubbles[id];continue}const p=w.m.position;b.scale.setScalar(k);b.position.set(p.x+rx*.7*k,3.5*k,p.z+rz*.7*k);b.quaternion.copy(w.m.quaternion)}}
+/* where someone is, when they are not at their own station */
+function where(id){const w=walkers[id];if(!w)return null;const p=w.m.position;return id=='mine'||Math.hypot(p.x-w.home.x,p.z-w.home.z)>1.5?p:null}
+return{block,wire,start,tick,where,hide,tapItem,mine:mineC,has:id=>!!info(id),keep:id=>{hold=id;const w=walkers[id];if(w){w.path=[];w.wait=12}},_D:D}})();

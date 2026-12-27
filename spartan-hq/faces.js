@@ -10,5 +10,5 @@ else if(k=='patch'){E(128,128,104,0,'#d9b98a');E(128,128,94,0,'#f3dcb8');g.strok
 else if(k=='pete'){g.fillStyle='#c79257';g.fillRect(44,66,168,178);g.fillStyle='#a9753e';g.fillRect(44,66,168,34);g.fillStyle='#ffe9a8';g.fillRect(114,66,28,34);E(98,142,15,0,'#fff');E(158,142,15,0,'#fff');E(101,144,7,0,'#111');E(155,144,7,0,'#111');g.strokeStyle='#4a2c12';g.lineWidth=7;g.lineCap='round';g.beginPath();g.arc(128,160,34,.35,2.8);g.stroke();g.fillStyle='#e63946';g.fillRect(150,208,48,22);g.fillStyle='#2457c8';g.beginPath();g.arc(128,60,52,Math.PI,0);g.fill();g.fillRect(70,54,136,12)}
 }
 /* Draws a worker into a square area, then calls done (pictures load a moment later). */
-function portrait(g,c,x,y,s,done){if(c.img){const im=new Image();im.onload=()=>{const k=Math.min(s/im.width,s/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,x+(s-w)/2,y+s-h,w,h);done&&done()};im.src=c.img}
+function portrait(g,c,x,y,s,done){if(c.draw){c.draw(g,x,y,s);done&&done();return}if(c.img){const im=new Image();im.onload=()=>{const k=Math.min(s/im.width,s/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,x+(s-w)/2,y+s-h,w,h);done&&done()};im.src=c.img}
 else{const q=document.createElement('canvas');q.width=q.height=256;paintFace(q.getContext('2d'),c.face);g.drawImage(q,x+s*.04,y+s*.04,s*.92,s*.92);done&&done()}}

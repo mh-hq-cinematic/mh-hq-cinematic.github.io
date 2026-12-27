@@ -8,23 +8,24 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- panels: these work even without 3D ---------- */
 const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const voice=new Audio(),turn={};let back=null;
-function close(){$('card').classList.remove('on');$('roster').classList.remove('on');voice.pause();if(back&&back.isConnected)back.focus();back=null}
-function openCard(c){if(!$('card').classList.contains('on')&&!$('roster').classList.contains('on'))back=document.activeElement;$('roster').classList.remove('on');voice.pause();
- const n=c.when&&CLOCK.next(c),l=last[c.id],to=(c.to||[]).map(i=>byId[i]),card=$('card');
- card.innerHTML=`<div class="top"><canvas width="184" height="184" aria-hidden="true"></canvas><div><h2 class="bang" id="cName">${esc(c.who)}</h2><p class="job">${esc(c.job)}${c.s?' · '+esc(st[c.s].n):''}</p>${c.s&&SPONSORS[c.s]?`<p class="job" style="font-weight:500">Station sponsor: ${esc(SPONSORS[c.s].who)}</p>`:''}</div></div><p id="quote"></p><p>${esc(c.does)}</p>`+
+function close(){$('card').classList.remove('on');$('roster').classList.remove('on');LIFE.hide();voice.pause();if(back&&back.isConnected)back.focus();back=null}
+function openCard(c){if(!$('card').classList.contains('on')&&!$('roster').classList.contains('on'))back=document.activeElement;$('roster').classList.remove('on');LIFE.hide();voice.pause();
+ const life=LIFE.has(c.id),n=c.when&&CLOCK.next(c),l=last[c.id],to=(c.to||[]).map(i=>byId[i]),card=$('card');
+ card.innerHTML=`<div class="top"><canvas width="184" height="184" aria-hidden="true"></canvas><div><h2 class="bang" id="cName">${esc(c.who)}</h2><p class="job">${esc(c.job)}${c.s?' · '+esc(st[c.s].n):''}</p>${c.s&&SPONSORS[c.s]?`<p class="job" style="font-weight:500">Station sponsor: ${esc(SPONSORS[c.s].who)}</p>`:''}</div></div>${LIFE.block(c)}<p id="quote"></p>${life&&c.when?'<h3 class="bang shelf">On the job</h3>':''}<p>${esc(c.does)}</p>`+
  (n?`<dl><dt>Next run</dt><dd>${CLOCK.say(n)} ET</dd>${l?`<dt>Last run</dt><dd>${CLOCK.say(new Date(l))} ET</dd>`:''}</dl>`:'')+
- (c.fine?`<p class="fine">${esc(c.fine)}</p>`:'')+`<div class="row">${c.v?'<button id="talk">Hear them talk</button>':''}${to.map(t=>`<button class="w" data-go="${t.id}">Hands work to ${esc(t.who)}</button>`).join('')}${(c.links||[]).map(([t,u,rel],i)=>`<a class="b${i?' w':''}" href="${u}" ${/^http/.test(u)?'target="_blank"':''} rel="${rel}">${esc(t)}</a>`).join('')}${c.id=='hero'?'<a class="b" href="../spartan-course/">Play the Spartan Course</a>':''}<button class="w" id="shut">Close</button></div>`+(c.shelf?`<h3 class="bang shelf">More on the shelf</h3><p>${esc(c.shelf.note)}</p><div class="row">${c.shelf.items.map(([t,u])=>`<a class="b w" href="${u}" target="_blank" rel="noopener sponsored">${esc(t)}</a>`).join('')}</div>`:'');
+ (c.fine?`<p class="fine">${esc(c.fine)}</p>`:'')+`<div class="row">${c.v&&!life?'<button id="talk">Hear them talk</button>':''}${to.map(t=>`<button class="w" data-go="${t.id}">Hands work to ${esc(t.who)}</button>`).join('')}${(c.links||[]).map(([t,u,rel],i)=>`<a class="b${i?' w':''}" href="${u}" ${/^http/.test(u)?'target="_blank"':''} rel="${rel}">${esc(t)}</a>`).join('')}${c.id=='hero'?'<a class="b" href="../spartan-course/">Play the Spartan Course</a>':''}<button class="w" id="shut">Close</button></div>`+(c.shelf?`<h3 class="bang shelf">More on the shelf</h3><p>${esc(c.shelf.note)}</p><div class="row">${c.shelf.items.map(([t,u])=>`<a class="b w" href="${u}" target="_blank" rel="noopener sponsored">${esc(t)}</a>`).join('')}</div>`:'');
  if(c.id!='phone')portrait(card.querySelector('canvas').getContext('2d'),c,0,0,184);else card.querySelector('canvas').remove();
  card.classList.add('on');card.scrollTop=0;$('shut').onclick=close;$('shut').focus({preventScroll:true});
- if(c.v)$('talk').onclick=()=>{const i=(turn[c.id]||0)%c.v[1].length;turn[c.id]=i+1;voice.src='../spartan-course/crew/'+c.v[0]+(i+1)+'.mp3';voice.play().catch(()=>{});$('quote').textContent='“'+c.v[1][i]+'”'};
- card.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>visit(byId[b.dataset.go]))}
-function openRoster(){back=document.activeElement;$('card').classList.remove('on');const r=$('roster');
- r.innerHTML=`<header><h2 class="bang" id="rName">The crew</h2><button id="shut2" class="w">Close</button></header><p id="fail">The 3D floor couldn't load here, but the whole crew is listed below.</p>`+STATIONS.map(s=>`<h3 class="bang" style="--c:${s.c}">${esc(s.n)}: ${esc(s.dept)}</h3>${s.ad?'<p>Ad. Kyle is a member and may earn if you buy or join through his links.</p>':''}${SPONSORS[s.id]?`<p>Sponsored by <a href="${SPONSORS[s.id].links[0][1]}" target="_blank" rel="noopener sponsored">${esc(SPONSORS[s.id].who)}</a></p>`:''}<ul>${CREW.filter(c=>c.s==s.id).map(c=>`<li><button data-go="${c.id}"><b>${esc(c.who)}</b><span>${esc(c.job)}</span><em>${c.when?'Next: '+CLOCK.say(CLOCK.next(c)):'Learn or join'}</em></button></li>`).join('')}</ul>`).join('')+
+ LIFE.wire(c,card);
+ if(c.v&&!life)$('talk').onclick=()=>{const i=(turn[c.id]||0)%c.v[1].length;turn[c.id]=i+1;voice.src='../spartan-course/crew/'+c.v[0]+(i+1)+'.mp3';voice.play().catch(()=>{});$('quote').textContent='“'+c.v[1][i]+'”'};
+ card.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>visit(b.dataset.go=='mine'?LIFE.mine():byId[b.dataset.go]))}
+function openRoster(){back=document.activeElement;$('card').classList.remove('on');LIFE.hide();const r=$('roster');
+ r.innerHTML=`<header><h2 class="bang" id="rName">The crew</h2><button id="shut2" class="w">Close</button></header><p>Eric, Marigold and Dot each carry a feeling. Tap them to help.</p>${LIFE.mine()?`<ul><li><button data-go="mine"><b>${esc(LIFE.mine().who)}</b><span>Your hero</span><em>Visit</em></button></li></ul>`:''}<p id="fail">The 3D floor couldn't load here, but the whole crew is listed below.</p>`+STATIONS.map(s=>`<h3 class="bang" style="--c:${s.c}">${esc(s.n)}: ${esc(s.dept)}</h3>${s.ad?'<p>Ad. Kyle is a member and may earn if you buy or join through his links.</p>':''}${SPONSORS[s.id]?`<p>Sponsored by <a href="${SPONSORS[s.id].links[0][1]}" target="_blank" rel="noopener sponsored">${esc(SPONSORS[s.id].who)}</a></p>`:''}<ul>${CREW.filter(c=>c.s==s.id).map(c=>`<li><button data-go="${c.id}"><b>${esc(c.who)}</b><span>${esc(c.job)}</span><em>${c.when?'Next: '+CLOCK.say(CLOCK.next(c)):'Learn or join'}</em></button></li>`).join('')}</ul>`).join('')+
  `<div class="support"><h3 class="bang">Support the Author</h3><p>Kyle Keech is a brain injury survivor and adaptive athlete who builds all of this from an iPad. Tips keep the scissors cutting.</p><div class="row"><a class="b" href="https://venmo.com/u/Kyle-keech-3" target="_blank" rel="noopener">Tip on Venmo</a><a class="b w" href="../your-business/">Sponsor a station</a><a class="b w" href="../">Back to MuscleHeroHQ.fit</a></div></div>`;
- r.classList.add('on');r.scrollTop=0;$('shut2').onclick=close;$('shut2').focus({preventScroll:true});r.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>visit(byId[b.dataset.go]))}
+ r.classList.add('on');r.scrollTop=0;$('shut2').onclick=close;$('shut2').focus({preventScroll:true});r.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>visit(b.dataset.go=='mine'?LIFE.mine():byId[b.dataset.go]))}
 $('list').onclick=()=>$('roster').classList.contains('on')?close():openRoster();
 addEventListener('keydown',e=>{if(e.key=='Escape')close()});
-let visit=c=>openCard(c),refresh=()=>{};
+let visit=c=>openCard(c),refresh=()=>{};window.HQUI={close,visit:c=>visit(c)};
 fetch('crew.json?d='+Math.floor(Date.now()/36e5)).then(r=>r.json()).then(j=>{/* old times are hidden rather than shown as if they were current */if(Date.now()-new Date(j.updated)<3*864e5)last=j.last||{};refresh()}).catch(()=>{});
 /* ---------- 3D ---------- */
 let R;try{if(!window.THREE)throw 0;R=new THREE.WebGLRenderer({antialias:true})}catch(e){document.body.classList.add('no3d');openRoster();return}
@@ -97,23 +98,24 @@ const lab=(s,o)=>s.pos.z>6?o.set(s.pos.x*1.05,0,s.pos.z+5.6):o.set(s.pos.x*1.12,
 const planQ=new THREE.Quaternion(),eul=new THREE.Euler(0,0,0,'YXZ');
 function size(){C.aspect=innerWidth/innerHeight;C.fov=C.aspect<.8?80:62;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);
  /* back the camera up until every station fits */
- const cam=C.clone();for(let d=20;d<120;d+=1){planPos.set(0,d*.84,d*.54+1);cam.position.copy(planPos);cam.lookAt(planLook);cam.updateMatrixWorld();const mx=innerWidth<620?58:80,ok=STATIONS.every(s=>{const v=lab(s,new THREE.Vector3()).project(cam),w=new THREE.Vector3(s.pos.x,0,s.pos.z+5).project(cam),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2;return x>mx&&x<innerWidth-mx&&y>100&&Math.max(y+26,(1-w.y)*innerHeight/2)<innerHeight-72});if(ok)break}
+ const cam=C.clone();for(let d=20;d<120;d+=1){planPos.set(0,d*.84,d*.54+1);cam.position.copy(planPos);cam.lookAt(planLook);cam.updateMatrixWorld();const mx=innerWidth<620?58:80,ok=STATIONS.every(s=>{const v=lab(s,new THREE.Vector3()).project(cam),w=new THREE.Vector3(s.pos.x,0,s.pos.z+5).project(cam),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2;return x>mx&&x<innerWidth-mx&&y>158&&Math.max(y+26,(1-w.y)*innerHeight/2)<innerHeight-72});if(ok)break}
  cam.position.copy(planPos);cam.lookAt(planLook);planQ.copy(cam.quaternion);if(mode=='plan'&&!trip){C.position.copy(planPos);C.quaternion.copy(planQ)}}
 function fly(pos,q,then){if(calm){C.position.copy(pos);C.quaternion.copy(q);trip=null;then&&then();return}trip={a:C.position.clone(),b:pos.clone(),qa:C.quaternion.clone(),qb:q.clone(),t:0,then}}
 function setMode(m){mode=m;document.body.className=m;$('plan').textContent=m=='plan'?'Walk the floor':'Floor plan';$('tip').textContent=m=='plan'?'Tap a station to visit the crew.':'Tap a worker to meet them. Drag to look around.'}
 function walkTo(x,z,y,then){close();setMode('walk');P.set(x,1.7,z);yaw=y;pitch=.05;mv={x:0,y:0};eul.set(pitch,yaw,0);fly(P,new THREE.Quaternion().setFromEuler(eul),then)}
 function go(s,then){const d=RAD-(C.aspect<.8?11.6:7);walkTo(Math.sin(s.a)*d,-Math.cos(s.a)*d,-s.a,then)}
-visit=c=>c.s?go(st[c.s],()=>openCard(c)):openCard(c);
+visit=c=>{const w=LIFE.where(c.id);if(w){LIFE.keep(c.id);const r=Math.hypot(w.x,w.z)||1,back=C.aspect<.8?6.5:5,q=r>back+3.9?(r-back)/r:0;let x=w.x*q,z=w.z*q;if(!q){x=w.x+w.x/r*back;z=w.z+w.z/r*back}walkTo(x,z,Math.atan2(x-w.x,z-w.z),()=>openCard(c));return}LIFE.keep(c.id);home(c)};
+const home=c=>c.s?go(st[c.s],()=>openCard(c)):openCard(c);
 $('plan').onclick=()=>{close();if(mode=='plan')walkTo(0,8,0);else{setMode('plan');fly(planPos,planQ)}};
 const joy=$('joy'),knob=$('knob');let jid=null,lid=null,lx,ly,moved=0;
 const jset=e=>{const r=joy.getBoundingClientRect();let x=e.clientX-r.left-65,y=e.clientY-r.top-65;const l=Math.hypot(x,y);if(l>50){x*=50/l;y*=50/l}knob.style.transform=`translate(${x}px,${y}px)`;mv={x:x/50,y:y/50}};
 const jend=()=>{jid=null;mv={x:0,y:0};knob.style.transform=''};
 joy.onpointerdown=e=>{jid=e.pointerId;joy.setPointerCapture(jid);jset(e)};joy.onpointermove=e=>{if(e.pointerId===jid)jset(e)};joy.onpointerup=joy.onpointercancel=jend;
-const cv=R.domElement;cv.onpointerdown=e=>{if(lid!==null)return;lid=e.pointerId;cv.setPointerCapture(lid);lx=e.clientX;ly=e.clientY;moved=0;if($('card').classList.contains('on')){close();moved=99}};
+const cv=R.domElement;cv.onpointerdown=e=>{if(lid!==null)return;lid=e.pointerId;cv.setPointerCapture(lid);lx=e.clientX;ly=e.clientY;moved=0;if($('card').classList.contains('on')||$('lifePanel').classList.contains('on')){close();moved=99}};
 cv.onpointermove=e=>{if(e.pointerId!==lid)return;const dx=e.clientX-lx,dy=e.clientY-ly;moved+=Math.abs(dx)+Math.abs(dy);if(mode=='walk'&&!trip&&moved>8){yaw+=dx*.005;pitch=Math.max(-.9,Math.min(.9,pitch+dy*.004))}lx=e.clientX;ly=e.clientY};
 const ray=new THREE.Raycaster();
-cv.onpointerup=e=>{if(e.pointerId!==lid)return;lid=null;if(moved>10||trip)return;ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);const h=ray.intersectObjects(taps)[0];if(h)visit(h.object.userData.c)};cv.onpointercancel=()=>lid=null;
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.panel'))return;keys[e.key.toLowerCase()]=1;if(/^Arrow/.test(e.key))e.preventDefault()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>keys={});
+cv.onpointerup=e=>{if(e.pointerId!==lid)return;lid=null;if(moved>10||trip)return;ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);const h=ray.intersectObjects(taps)[0];if(h){const u=h.object.userData;u.item?LIFE.tapItem(u.item):visit(u.c)}};cv.onpointercancel=()=>lid=null;
+addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName)||e.target.closest&&e.target.closest('.panel'))return;keys[e.key.toLowerCase()]=1;if(/^Arrow/.test(e.key))e.preventDefault()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>keys={});
 addEventListener('resize',size);
 refresh=()=>redraw.forEach(f=>f());setInterval(refresh,6e4);if(document.fonts)document.fonts.load('40px Bangers').then(refresh).catch(()=>{});
 const v=new THREE.Vector3(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let was=performance.now();
@@ -126,9 +128,13 @@ function step(t){const dt=Math.min(.05,(t-was)/1000);was=t;
  {const p=mode=='plan'&&!trip;signs.forEach(o=>o.visible=!p);bills.forEach(b=>b.scale.setScalar(p?1.45:1))}
  bills.forEach(b=>{if(mode=='plan'&&!trip)b.quaternion.copy(b.parent===S?C.quaternion:b.parent.quaternion.clone().invert().multiply(C.quaternion));else{b.getWorldPosition(v);b.rotation.set(0,Math.atan2(C.position.x-v.x,C.position.z-v.z)-(b.parent===S?0:b.parent.rotation.y),0)}});
  if(!calm)flames.forEach((f,i)=>f.scale.y=1+Math.sin(t/110+i*2)*.16);
- planes.forEach(p=>{const k=calm?.5:(t/7000+p.k)%1;v.lerpVectors(p.a,p.b,k);v.y=4+Math.sin(k*Math.PI)*3;p.m.position.copy(v);p.m.lookAt(p.b.x,4+Math.sin(Math.min(1,k+.05)*Math.PI)*3-k,p.b.z)});
+ LIFE.tick(dt,t,{yaw:mode=='plan'&&!trip?0:Math.atan2(-C.getWorldDirection(v).x,-v.z)},mode=='plan'&&!trip,$('card').classList.contains('on'));
+ planes.forEach(p=>{const k=calm?.5:(t/7000+p.k)%1;v.lerpVectors(p.a,p.b,k);v.y=4+Math.sin(k*Math.PI)*3;p.m.position.copy(v);p.m.visible=v.distanceTo(C.position)>6;p.m.lookAt(p.b.x,4+Math.sin(Math.min(1,k+.05)*Math.PI)*3-k,p.b.z)});
  const show=mode=='plan'&&!trip;$('labels').style.display=show?'':'none';if(show)STATIONS.forEach(s=>{lab(s,v).project(C);s.btn.style.transform=`translate(${Math.min(innerWidth-s.btn.offsetWidth/2-4,Math.max(s.btn.offsetWidth/2+4,(v.x+1)*innerWidth/2))}px,${(1-v.y)*innerHeight/2}px) translate(-50%,-50%)`});
  R.render(S,C)}
-setMode('plan');size();window.HQ={step,go:i=>go(STATIONS[i]),visit:i=>visit(byId[i])};
+LIFE.start({S,taps,bills,sprite,box,cyl,mesh,lam,calm,hint:()=>mode=='plan'?'Tap a station to visit the crew.':'Tap a worker to meet them. Drag to look around.',
+ spot:(id,x,z)=>new THREE.Vector3(x,0,z).applyAxisAngle(new THREE.Vector3(0,1,0),-st[id].a).add(st[id].pos),
+ ahead:()=>{if(mode=='plan'){const a=Math.random()*7;return{x:Math.sin(a)*22.5,z:Math.cos(a)*22.5}}const d=C.getWorldDirection(new THREE.Vector3());let x=P.x+d.x*4.5,z=P.z+d.z*4.5,r=Math.hypot(x,z)||1,k=r<5?5/r:r>25?25/r:1;return{x:x*k,z:z*k}}});
+setMode('plan');size();window.HQ={step,go:i=>go(STATIONS[i]),visit:i=>visit(i=='mine'?LIFE.mine():byId[i])};
 (function loop(t){if(!window.HQ_STOP)requestAnimationFrame(loop);step(t||performance.now())})();
 })();
