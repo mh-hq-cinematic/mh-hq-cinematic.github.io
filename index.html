@@ -723,5 +723,6 @@ document.getElementById("ytov").addEventListener("click",function(e){if(e.target
 /* Daily Episodes: cards with data-live appear once their YouTube video is public */
 document.querySelectorAll(".ep[data-live]").forEach(function(e){if(Date.now()<Date.parse(e.dataset.live))return;e.querySelector("iframe").src="https://www.youtube-nocookie.com/embed/"+e.dataset.yt+"?playsinline=1&rel=0";e.hidden=false;});
 </script>
+<script src="count.js?v=1"></script>
 </body>
 </html>
