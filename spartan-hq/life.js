@@ -115,8 +115,13 @@ function start(ctx){X=ctx;ctx.bills.slice().forEach(m=>{const c=m.userData.c;if(
 /* walk to the inner ring, around it, then out again, so nobody cuts through a station */
 function route(w,tx,tz){const p=w.m.position,R=8.6,a=Math.atan2(p.x,p.z),b=Math.atan2(tx,tz);let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));w.path=[];if(Math.hypot(tx-p.x,tz-p.z)<5){w.path.push([tx,tz]);return}const n=Math.max(1,Math.ceil(Math.abs(d)/.3));for(let i=0;i<=n;i++){const q=a+d*i/n;w.path.push([Math.sin(q)*R,Math.cos(q)*R])}w.path.push([tx,tz])}
 const THINK=['💡','📝','🎬','💪','🎵','✂️','🥜','📦','🏃'],FEELB={rest:'😴',courage:'🫣',connection:'👋',training:'🏋️'};
+/* is this spot clear of everyone standing, or heading, there? */
+const clear=(id,p)=>!Object.keys(walkers).some(k=>{const v=walkers[k],e=v.path[v.path.length-1],q=e?{x:e[0],z:e[1]}:v.m.position;return k!=id&&Math.hypot(q.x-p.x,q.z-p.z)<2.3});
+const find=(id,f)=>{for(let i=0;i<12;i++){const p=f();if(clear(id,p))return p}return null};
 function plan(id,w){const others=Object.keys(walkers).filter(k=>k!=id&&!walkers[k].away&&!walkers[k].path.length);let t=null,e=THINK[Math.random()*THINK.length|0];const l=info(id)?lowest(id):null;if(l)e=FEELB[l];
- if(l=='rest'||(!l&&Math.random()<.35))t=X.spot('fire',Math.random()*3.4-.6,3.1);else if(l=='training')t=X.spot('bag',Math.random()*5-2.5,3.2);else if(others.length){const o=walkers[others[Math.random()*others.length|0]].m.position,r=Math.hypot(o.x,o.z)||1;t={x:o.x*(r-2)/r+o.z/r*.9,z:o.z*(r-2)/r-o.x/r*.9};if(!l)e='💬'}
+ if(l=='rest'||(!l&&Math.random()<.35))t=find(id,()=>X.spot('fire',Math.random()*3.4+.2,3.1));else if(l=='training')t=find(id,()=>X.spot('bag',Math.random()*7-3.5,3.6));else if(others.length){const c=CREW.find(q=>q.id==others[Math.random()*others.length|0]);
+  /* visitors stand at the open end of the row, never in front of someone */
+  if(c){const x=(CREW.filter(q=>q.s==c.s).length-1)*1.375+2.45;t=find(id,()=>X.spot(c.s,Math.random()<.5?x:-x,2));if(t&&!l)e='💬'}}
  if(!t)return;route(w,t.x,t.z);w.away=true;bubble(id,e)}
 let acc=0;
 function tick(dt,t,cam,planView,busy){if(!X)return;const talking=busy?hold:null;acc+=dt;if(acc>20){acc=0;['drop','lines','book','mine'].forEach(id=>{if(id==talking||id=='mine'&&!D.mine)return;const n=need(id);for(const k in n)n[k]=Math.max(24,n[k]-.8)});save()}
