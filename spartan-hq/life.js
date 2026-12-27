@@ -121,17 +121,20 @@ const find=(id,f)=>{for(let i=0;i<12;i++){const p=f();if(clear(id,p))return p}re
 function plan(id,w){const others=Object.keys(walkers).filter(k=>k!=id&&!walkers[k].away&&!walkers[k].path.length);let t=null,e=THINK[Math.random()*THINK.length|0];const l=info(id)?lowest(id):null;if(l)e=FEELB[l];
  if(l=='rest'||(!l&&Math.random()<.35))t=find(id,()=>X.spot('fire',Math.random()*3.4+.2,3.1));else if(l=='training')t=find(id,()=>X.spot('bag',Math.random()*7-3.5,3.6));else if(others.length){const c=CREW.find(q=>q.id==others[Math.random()*others.length|0]);
   /* visitors stand at the open end of the row, never in front of someone */
-  if(c){const x=(CREW.filter(q=>q.s==c.s).length-1)*1.375+2.45;t=find(id,()=>X.spot(c.s,Math.random()<.5?x:-x,2));if(t&&!l)e='💬'}}
+  if(c){const x=(CREW.filter(q=>q.s==c.s).length-1)*1.375+2.45;t=find(id,()=>X.spot(c.s,c.s!='rope'&&Math.random()<.5?x:-x,2));if(t&&!l)e='💬'}}
  if(!t)return;route(w,t.x,t.z);w.away=true;bubble(id,e)}
-let acc=0;
+let acc=0,still=false;
+/* the rope climb borrows a hero: they hold still for the walk and go where the climb says */
+function climb(id,c){const w=walkers[id];if(!w)return;if(!c){if(w.climb){w.climb=null;w.m.position.copy(w.home);w.path=[];w.away=false;w.wait=14}return}if(!w.climb){w.path=[];w.hop=0}w.climb=c}
+function reward(id,up,c){if(info(id)){const n=need(id);for(const k in up)n[k]=Math.max(12,Math.min(100,n[k]+up[k]))}D.coins+=c;save();coins()}
 function tick(dt,t,cam,planView,busy){if(!X)return;const talking=busy?hold:null;acc+=dt;if(acc>20){acc=0;['drop','lines','book','mine'].forEach(id=>{if(id==talking||id=='mine'&&!D.mine)return;const n=need(id);for(const k in n)n[k]=Math.max(24,n[k]-.8)});save()}
  const out=Object.values(walkers).filter(w=>w.away||w.path.length).length;
- for(const id in walkers){const w=walkers[id],p=w.m.position;if(id!=talking&&!X.calm){if(w.path.length){const[tx,tz]=w.path[0],dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),s=1.9*dt;if(d<=s){p.x=tx;p.z=tz;w.path.shift();if(!w.path.length)w.wait=w.away?9+Math.random()*9:18+Math.random()*30}else{p.x+=dx/d*s;p.z+=dz/d*s}}
+ for(const id in walkers){const w=walkers[id],p=w.m.position;if(w.climb)continue;if(id!=talking&&!X.calm&&!still){if(w.path.length){const[tx,tz]=w.path[0],dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),s=1.9*dt;if(d<=s){p.x=tx;p.z=tz;w.path.shift();if(!w.path.length)w.wait=w.away?9+Math.random()*9:18+Math.random()*30}else{p.x+=dx/d*s;p.z+=dz/d*s}}
    else if((w.wait-=dt)<0){if(w.away){w.away=false;route(w,w.home.x,w.home.z)}else if(out<4){w.wait=10;plan(id,w)}else w.wait=6+Math.random()*10}}
   w.hop=Math.max(0,w.hop-dt*1.4);p.y=w.y+(w.path.length&&id!=talking?Math.abs(Math.sin(t/130))*.13:0)+(X.calm?0:Math.abs(Math.sin(w.hop*9))*w.hop*.7)}
  const rx=Math.cos(cam.yaw),rz=-Math.sin(cam.yaw),k=planView?1.5:1;
- for(const id in blobs){const b=blobs[id],w=walkers[id];if(!w)continue;const s=size(id);b.userData.k+=(s-b.userData.k)*Math.min(1,dt*3);const z=b.userData.k*k,p=w.m.position;b.scale.setScalar(z);const o=(1.3+.72*b.userData.k)*k;b.position.set(p.x+rx*o,.88*z+.1+(X.calm?0:Math.sin(t/400)*.06),p.z+rz*o);b.quaternion.copy(w.m.quaternion)}
+ for(const id in blobs){const b=blobs[id],w=walkers[id];if(!w)continue;const u=w.climb,s=size(id)*(u?1-.45*u.f:1);b.userData.k+=(s-b.userData.k)*Math.min(1,dt*3);const z=b.userData.k*k,p=w.m.position;b.scale.setScalar(z);b.visible=w.m.visible;const o=(1.3+.72*b.userData.k)*k*(u?.62:1);b.position.set(p.x+rx*o,.88*z+.1+(u?u.y+.7:0)+(X.calm?0:Math.sin(t/400)*.06),p.z+rz*o);b.quaternion.copy(w.m.quaternion)}
  for(const id in bubbles){const b=bubbles[id],w=walkers[id];if((b.userData.t-=dt)<0||!w){X.S.remove(b);delete bubbles[id];continue}const p=w.m.position;b.scale.setScalar(k);b.position.set(p.x+rx*.7*k,3.5*k,p.z+rz*.7*k);b.quaternion.copy(w.m.quaternion)}}
 /* where someone is, when they are not at their own station */
-function where(id){const w=walkers[id];if(!w)return null;const p=w.m.position;return id=='mine'||Math.hypot(p.x-w.home.x,p.z-w.home.z)>1.5?p:null}
-return{block,wire,start,tick,where,hide,tapItem,mine:mineC,has:id=>!!info(id),keep:id=>{hold=id;const w=walkers[id];if(w){w.path=[];w.wait=12}},_D:D}})();
+function where(id){const w=walkers[id];if(!w||w.climb)return null;const p=w.m.position;return id=='mine'||Math.hypot(p.x-w.home.x,p.z-w.home.z)>1.5?p:null}
+return{climb,reward,freeze:v=>{still=v},feeling:id=>{const i=info(id);return i&&i.feel},big:id=>info(id)?size(id):0,mesh:id=>walkers[id]&&walkers[id].m,block,wire,start,tick,where,hide,tapItem,mine:mineC,has:id=>!!info(id),keep:id=>{hold=id;const w=walkers[id];if(w){w.path=[];w.wait=12}},_D:D}})();
