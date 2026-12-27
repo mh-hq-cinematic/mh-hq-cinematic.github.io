@@ -25,7 +25,7 @@ function openRoster(){back=document.activeElement;$('card').classList.remove('on
 $('list').onclick=()=>$('roster').classList.contains('on')?close():openRoster();
 addEventListener('keydown',e=>{if(e.key=='Escape')close()});
 let visit=c=>openCard(c),refresh=()=>{};
-fetch('crew.json?d='+Math.floor(Date.now()/36e5)).then(r=>r.json()).then(j=>{last=j.last||{};refresh()}).catch(()=>{});
+fetch('crew.json?d='+Math.floor(Date.now()/36e5)).then(r=>r.json()).then(j=>{/* old times are hidden rather than shown as if they were current */if(Date.now()-new Date(j.updated)<3*864e5)last=j.last||{};refresh()}).catch(()=>{});
 /* ---------- 3D ---------- */
 let R;try{if(!window.THREE)throw 0;R=new THREE.WebGLRenderer({antialias:true})}catch(e){document.body.classList.add('no3d');openRoster();return}
 R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);

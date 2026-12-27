@@ -21,6 +21,6 @@ const CREW=[
  {id:'satpromo',s:'spear',who:'Spec',img:'../cashews/spec.webp',job:'Toolkit Promoter',does:'Writes one ready-to-post message about the Paper Hero Toolkit each Saturday.',when:[53,[12],[6]]},
  {id:'shop',s:'bag',who:'The Cashew Jar',img:'../cashews/jar.webp',job:'Shop Manager',does:'Checks the merch shop each morning and suggests one small push.',when:[41,[9],null]},
  {id:'orders',s:'bag',who:'Parcel Pete',face:'pete',job:'Toolkit Delivery',does:'Gets Paper Hero Toolkit orders to the people who bought them.',when:[47,[19],null]},
- {id:'fund',s:'bag',who:'John the Moose',face:'moose',job:'Scorekeeper',does:'Updates the progress bars on the Book & Goal page and every sign in this HQ.',when:[17,[20],null]},
+ {id:'fund',s:'bag',who:'John the Moose',face:'moose',job:'Scorekeeper',does:'Updates the progress bars on the Book & Goal page every night.',when:[17,[20],null]},
  {id:'book',s:'fire',who:'Dot the Sloth',face:'dot',job:'Chapter Writer',does:'Slowly, slowly writes the next chapter of "Listen, Bump in the Night" each Monday.',when:[17,[13],[1]],v:['dot',['Slow... your... roll.','Rest... is a rep.','Short ones... count.']]},
  {id:'outreach',s:'mail',who:'Foxy Fax',img:'../spartan-course/foxy.png',job:'Messages & Outreach',does:'Shares the free Externalize It session with one hand-picked group each weekday.',when:[42,[13],[1,2,3,4,5]],v:['foxy',['Welcome back to the Paper Hero Club!','Tell me more about that. Let\'s give that feeling a name.','And how did that make you feel?','That took courage. To be continued!']]}];
