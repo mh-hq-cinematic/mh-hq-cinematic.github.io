@@ -6,7 +6,9 @@ const WHO={
  drop:{line:'Iron sharpens iron.',clip:'eric4',by:'Muscle Hero'},
  lines:{line:'Progress, not perfection. I\'m proud of you.',clip:'marigold3',by:'Eric'},
  book:{line:'Slow... your... roll.',clip:'dot1',by:'Marigold'},
- mine:{line:'I did it scared. I still did it.',by:'Muscle Hero'}};
+ mine:{line:'I did it scared. I still did it.',by:'Muscle Hero'},
+ guest:{line:'Glad you invited me!',by:'Muscle Hero'}};
+const role=id=>WHO[id]||(/^guest\d/.test(id)?WHO.guest:null);
 /* top: steps to finish. cost: effort each step uses. meter: name of the effort bar, or none */
 const OB={
  rope:{n:'Rope Climb',ask:'Who\'s climbing?',top:10,cost:20,meter:'Grip',goal:'Height',go:'Pull!',rest:'Rest',help:'Ask for a boost',hi:'Hands on the rope. Let\'s climb.',up:['Up you go!','One hand, then the other.','Strong pull!','Look at you climb!','Keep breathing.'],tired:'Arms are getting tired. Rest is a rep.',slip:'Whoa! A little slip. Still on the rope.',floor:'Back on the mat. Dust off. That still counts.',back:2,calm:'Wrap your feet, breathe, shake it out.',boost:'gives a boost! Asking for help counts.',win:'Ding ding!',gain:{training:20,courage:18,connection:18}},
@@ -20,7 +22,7 @@ let X=null,G=null,A=null;const hud=document.createElement('section');hud.id='cli
 let ac=null;function tone(f,d,to,v){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v||.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const bell=()=>[1318,1760,2637].forEach((f,i)=>setTimeout(()=>tone(f,1.3,0,.14),i*70));
 const clip=new Audio();
-function crew(){return['hero','drop','lines','book'].map(X.person).concat(LIFE.mine()||[])}
+function crew(){return['hero','drop','lines','book'].map(X.person).concat(LIFE.mine()||[],LOBBY.list())}
 function open(html){hud.innerHTML=html;hud.classList.add('on');document.body.classList.add('climbing');hud.querySelector('[data-x]').onclick=()=>stop()}
 /* an obstacle was tapped: who goes? */
 function pick(ob){if(!X)return;const o=OB[ob];HQUI.close();stop(true);X.go(ob);A={ob};open(`<header><h2 class="bang" id="clName">${o.ask}</h2><button class="w" data-x>Close</button></header><div class="row">${crew().map(c=>`<button data-c="${c.id}">${esc(c.who)}</button>`).join('')}</div><p>${LIFE.mine()?'':'Tap "Make a hero" up top and yours can play too. '}No timer. Rest as much as you need.</p>`);
@@ -40,12 +42,12 @@ function act(a){if(!G||G.done||G.fly)return;const o=G.o,f=LIFE.feeling(G.id);
  if(a=='pull'){if(G.grip<o.cost){G.slips++;G.h=Math.max(0,G.h-o.back);G.grip=50;G.sway=1;tone(420,.35,150);say(G.h?o.slip:o.floor)}
   else{G.h++;G.grip-=o.cost;G.sway=.5;if(G.ob=='fire')tone(G.h%2?262:220,.9,G.h%2?330:196,.09);else tone(240+G.h*38,.16,330+G.h*42);say(o.cost&&G.grip<o.cost?o.tired:G.h==Math.ceil(o.top/2)&&f?'Halfway! '+f+' feels lighter already.':o.up[(G.h-1)%o.up.length])}}
  if(a=='rest'){G.grip=Math.min(100,G.grip+(G.ob=='spear'?30:45));tone(330,.4,300,.09);say(G.grip>=100?(G.ob=='spear'?'Steady as a rock. Throw when you\'re ready.':'Fully rested. Ready when you are.'):o.calm)}
- if(a=='boost'&&G.boost){G.boost=false;if(G.ob=='spear')G.grip=100;else{G.h=Math.min(o.top,G.h+(G.ob=='fire'?1:2));G.grip=Math.min(100,G.grip+30)}G.sway=.6;tone(392,.18,520);setTimeout(()=>tone(523,.25,700),120);say(WHO[G.id].by+' '+o.boost)}
+ if(a=='boost'&&G.boost){G.boost=false;if(G.ob=='spear')G.grip=100;else{G.h=Math.min(o.top,G.h+(G.ob=='fire'?1:2));G.grip=Math.min(100,G.grip+30)}G.sway=.6;tone(392,.18,520);setTimeout(()=>tone(523,.25,700),120);say(role(G.id).by+' '+o.boost)}
  G.down=a=='rest';bars();if(G.h>=o.top)win()}
 /* focus is the chance of a hit, and a full breath makes it certain */
 function throwIt(){const me=G,hit=Math.random()*100<G.grip||G.grip>=95;G.fly={t:0,hit,n:G.h,x:hit?[-2.6,0,2.6][G.h]:[-1.3,1.3][Math.random()*2|0]};tone(500,.3,200,.1);
  setTimeout(()=>{if(G!==me)return;G.fly=null;if(hit){spears[G.h].visible=true;G.h++;tone(140,.16,80,.3);say(G.o.up[G.h-1])}else{G.slips++;tone(180,.25,120,.1);say(G.o.miss[Math.random()*G.o.miss.length|0])}G.grip=40;bars();if(G.h>=G.o.top)win()},X.calm?250:750)}
-function win(){const w=WHO[G.id],me=G,o=G.o,was=LIFE.big(G.id);G.done=true;G.ring=1;if(G.ob!='fire')setTimeout(bell,X.calm?0:350);LIFE.reward(G.id,o.gain,3);
+function win(){const w=role(G.id),me=G,o=G.o,was=LIFE.big(G.id);G.done=true;G.ring=1;if(G.ob!='fire')setTimeout(bell,X.calm?0:350);LIFE.reward(G.id,o.gain,3);
  const f=LIFE.feeling(G.id),less=LIFE.big(G.id)<was;hud.querySelector('.row').innerHTML='<button data-again>Go again</button><button class="w" data-who>Pick someone else</button>';say(`${o.win} “${w.line}” ${f&&less?f+' is smaller now. ':''}+3 paper coins`);
  if(w.clip)setTimeout(()=>{if(G!==me)return;clip.src='../spartan-course/crew/'+w.clip+'.mp3';clip.play().catch(()=>{})},1100);
  if(G.ob=='rope')setTimeout(()=>{if(G===me)G.h=0},2600);hud.querySelector('[data-again]').onclick=()=>start(me.id,me.ob);hud.querySelector('[data-who]').onclick=()=>pick(me.ob);hud.querySelector('[data-again]').focus({preventScroll:true})}
@@ -75,4 +77,4 @@ function step(dt,t){if(!G)return null;const s=X.calm?1:Math.min(1,dt*(G.done?2.6
  else if(G.ob=='bag'){const q=f<.5?f*2:2-f*2;x=-3.2+6.4*q;z=1.1;y=hop;if(bagM){const dn=G.down?1:0;bagM.position.y+=((dn?.62:3.35+hop)-bagM.position.y)*Math.min(1,dt*9);bagM.position.x=x;bagM.position.z=z+(dn?1:.25)};cam={p:at(wide?.9:x*.6,wide?9.4:10.6,3.2),l:at(wide?1.9:x*.6,0,wide?2.1:.6)}}
  else{x=.1;z=1.3;y=-.35;cam={p:at(wide?.6:0,8.2,2.5),l:at(wide?1.7:.4,0,wide?1.7:.3)}}
  const w=at(x,z,B+y);if(G.ob=='rope')w.x+=sw*.14;G.m.position.copy(w);LIFE.climb(G.id,{y,f});cam.m=G.m;cam.ob=G.ob;return cam}
-return{init:x=>{X=x},build,fit,pick,menu,start,stop,step,act,can:id=>!!X&&!!WHO[id],get on(){return!!G},_G:()=>G}})();
+return{init:x=>{X=x},build,fit,pick,menu,start,stop,step,act,can:id=>!!X&&!!role(id),get on(){return!!G},_G:()=>G}})();

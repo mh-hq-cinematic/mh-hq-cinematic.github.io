@@ -31,9 +31,9 @@ function mood(c){const i=info(c.id),l=lowest(c.id),v=need(c.id)[l];
  if(v>=60)return `${c.who} is doing well. ${i.feel} is still around, but it\'s small right now.`;
  return i.mine?`${c.who} ${MINELOW[l]}. ${i.feel} is ${v<35?'big':'around'} right now.`:i.low[l]}
 function meters(id){return NEEDS.map(([k,n,col])=>{const v=Math.round(need(id)[k]);return `<div class="need"><span>${n}</span><div class="mt" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><i style="width:${v}%;background:${col}"></i></div></div>`}).join('')}
-function block(c){const i=info(c.id);if(!i)return'';return `<div class="life"><p class="mood">${esc(mood(c))}</p><div class="needs">${meters(c.id)}</div><p class="reply" role="status"></p><h3 class="bang">How will you help?</h3><div class="row">${i.act.map((a,n)=>`<button data-act="${n}">${esc(a[0])}</button>`).join('')}</div></div>`}
+function block(c){if(c.guest)return LOBBY.block(c);const i=info(c.id);if(!i)return'';return `<div class="life"><p class="mood">${esc(mood(c))}</p><div class="needs">${meters(c.id)}</div><p class="reply" role="status"></p><h3 class="bang">How will you help?</h3><div class="row">${i.act.map((a,n)=>`<button data-act="${n}">${esc(a[0])}</button>`).join('')}</div></div>`}
 const player=new Audio();let playing=null;
-function wire(c,card){const i=info(c.id);hold=c.id;if(!i)return;card.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=i.act[+b.dataset.act],n=need(c.id);let up=0;
+function wire(c,card){const i=info(c.id);hold=c.id;if(c.guest)return LOBBY.wire(c,card);if(!i)return;card.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=i.act[+b.dataset.act],n=need(c.id);let up=0;
   for(const k in a[1]){const was=n[k];n[k]=Math.max(12,Math.min(100,was+a[1][k]));if(a[1][k]>0)up+=n[k]-was}
   const got=up>=8;if(got)D.coins++;save();coins();
   const line=up<8?'I\'m good on that one for now. Try something else?':i.mine?a[2][Math.random()*a[2].length|0]:a[2];
@@ -73,7 +73,7 @@ function maker(){const m=Object.assign({who:'',shape:'Hero',skin:SKIN[1],cape:CA
  <fieldset><legend>What feeling does your hero carry?</legend><div class="row">${FEELS.map(f=>`<button type="button" class="w" data-k="kind" data-v="${f[0]}">${f[0]}</button>`).join('')}</div></fieldset>
  <label>Give that feeling a name of its own<input id="mFeel" maxlength="20" autocomplete="off" value="${esc(m.feel)}"></label>
  <p class="err" role="alert"></p><div class="row"><button class="r" id="mGo">${D.mine?'Save changes':'Move in'}</button>${D.mine?'<button class="w" id="mDel">Say goodbye to this hero</button>':''}</div>
- <p class="fine">Your hero is saved only on this device. Nobody else sees it, not even Kyle. This is a story game, not therapy. If things feel heavy, talk with someone you trust. In the US you can call or text 988 any time.</p>`);
+ <p class="fine">Your hero is saved only on this device. If you send an invite, it shares your hero\'s name and look, never the feeling. This is a story game, not therapy. If things feel heavy, talk with someone you trust. In the US you can call or text 988 any time.</p>`);
  const paint=()=>{const g=$('mk').getContext('2d');g.clearRect(0,0,320,320);drawMine(g,m,10,10,300);pan.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',m[b.dataset.k]==b.dataset.v));$('fSkin').style.display=m.shape=='Hero'?'':'none';$('mFeel').placeholder=FEELS.find(f=>f[0]==m.kind)[1]};
  pan.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{m[b.dataset.k]=b.dataset.v;paint()});$('mWho').oninput=e=>{m.who=e.target.value;pan.querySelector('.err').textContent='';paint()};$('mFeel').oninput=e=>m.feel=e.target.value;paint();
  $('mGo').onclick=()=>{m.who=m.who.trim();if(!m.who){pan.querySelector('.err').textContent='Give your hero a name first.';$('mWho').focus();return}m.feel=m.feel.trim()||FEELS.find(f=>f[0]==m.kind)[1];const fresh=!D.mine;D.mine=m;need('mine');if(fresh)D.coins+=2;save();coins();hide();addMine();HQUI.visit(mineC())};
@@ -111,6 +111,11 @@ function bubble(id,e){const w=walkers[id];if(!w)return;let b=bubbles[id];if(b)X.
 function join(id,m){X.S.attach(m);m.rotation.set(0,0,0);walkers[id]={m,home:m.position.clone(),path:[],wait:4+Math.random()*14,away:false,hop:0,y:m.position.y}}
 function dropMine(){if(!mineMesh)return;X.S.remove(mineMesh);[X.taps,X.bills].forEach(l=>{const i=l.indexOf(mineMesh);if(i>=0)l.splice(i,1)});['mine'].forEach(k=>{if(blobs[k])X.S.remove(blobs[k]);if(bubbles[k])X.S.remove(bubbles[k]);delete blobs[k];delete bubbles[k];delete walkers[k]});mineMesh=null}
 function addMine(){if(!X||!D.mine)return;dropMine();mineMesh=X.sprite(mineC(),2.35,3.12,3.1,6.6);join('mine',mineMesh);walkers.mine.wait=16;blob('mine')}
+/* friends' heroes: they wander like the crew, but carry no meters or feelings here */
+function bring(c,x,z){const m=X.sprite(c,2.35,3.12,x,z);join(c.id,m);walkers[c.id].wait=25+Math.random()*30}
+function leave(id){const w=walkers[id];if(!w)return;X.S.remove(w.m);[X.taps,X.bills].forEach(l=>{const i=l.indexOf(w.m);if(i>=0)l.splice(i,1)});if(bubbles[id])X.S.remove(bubbles[id]);delete bubbles[id];delete walkers[id]}
+function put(id,x,z){const w=walkers[id];if(!w)return;w.m.position.x=x;w.m.position.z=z;w.path=[];w.away=true;w.wait=90}
+function cheer(id,e){const w=walkers[id];if(!X||!w)return;w.hop=1;bubble(id,e)}
 function start(ctx){X=ctx;ctx.bills.slice().forEach(m=>{const c=m.userData.c;if(c.when)join(c.id,m)});Object.keys(HEROES).forEach(blob);addMine();D.items.forEach(place)}
 /* walk to the inner ring, around it, then out again, so nobody cuts through a station */
 function route(w,tx,tz){const p=w.m.position,R=8.6,a=Math.atan2(p.x,p.z),b=Math.atan2(tx,tz);let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));w.path=[];if(Math.hypot(tx-p.x,tz-p.z)<5){w.path.push([tx,tz]);return}const n=Math.max(1,Math.ceil(Math.abs(d)/.3));for(let i=0;i<=n;i++){const q=a+d*i/n;w.path.push([Math.sin(q)*R,Math.cos(q)*R])}w.path.push([tx,tz])}
@@ -136,5 +141,5 @@ function tick(dt,t,cam,planView,busy){if(!X)return;const talking=busy?hold:null;
  for(const id in blobs){const b=blobs[id],w=walkers[id];if(!w)continue;const u=w.climb,s=size(id)*(u?1-.45*u.f:1);b.userData.k+=(s-b.userData.k)*Math.min(1,dt*3);const z=b.userData.k*k,p=w.m.position;b.scale.setScalar(z);b.visible=w.m.visible;const o=(1.3+.72*b.userData.k)*k*(u?.62:1);b.position.set(p.x+rx*o,.88*z+.1+(u?u.y+.7:0)+(X.calm?0:Math.sin(t/400)*.06),p.z+rz*o);b.quaternion.copy(w.m.quaternion)}
  for(const id in bubbles){const b=bubbles[id],w=walkers[id];if((b.userData.t-=dt)<0||!w){X.S.remove(b);delete bubbles[id];continue}const p=w.m.position;b.scale.setScalar(k);b.position.set(p.x+rx*.7*k,3.5*k,p.z+rz*.7*k);b.quaternion.copy(w.m.quaternion)}}
 /* where someone is, when they are not at their own station */
-function where(id){const w=walkers[id];if(!w||w.climb)return null;const p=w.m.position;return id=='mine'||Math.hypot(p.x-w.home.x,p.z-w.home.z)>1.5?p:null}
-return{climb,reward,freeze:v=>{still=v},feeling:id=>{const i=info(id);return i&&i.feel},big:id=>info(id)?size(id):0,mesh:id=>walkers[id]&&walkers[id].m,block,wire,start,tick,where,hide,tapItem,mine:mineC,has:id=>!!info(id),keep:id=>{hold=id;const w=walkers[id];if(w){w.path=[];w.wait=12}},_D:D}})();
+function where(id){const w=walkers[id];if(!w||w.climb)return null;const p=w.m.position;return id=='mine'||id.startsWith('guest')||Math.hypot(p.x-w.home.x,p.z-w.home.z)>1.5?p:null}
+return{show,HEAD,maker,drawMine,LOOK:{SHAPES,SKIN,CAPE},bring,leave,put,cheer,climb,reward,freeze:v=>{still=v},feeling:id=>{const i=info(id);return i&&i.feel},big:id=>info(id)?size(id):0,mesh:id=>walkers[id]&&walkers[id].m,block,wire,start,tick,where,hide,tapItem,mine:mineC,has:id=>!!info(id),keep:id=>{hold=id;const w=walkers[id];if(w){w.path=[];w.wait=12}},_D:D}})();
