@@ -22,6 +22,7 @@ const CH=[
   ['mrvlKuWuOHo','Adaptive athlete wins the Spartan Spirit Award','Spartan'],
   ['Sm37_0quMik','A young Spartan finishes his fourth race','Spartan']]},
  {id:'money',n:'Money Smarts',note:'ABLE accounts help people with disabilities save. New since January 2026: your disability can have started any time before age 46. Older videos may still say 26. This is general information, not financial advice.',v:[
+  ['ro2fIwPb_IQ','Scared to Save? ABLE accounts explained','Kyle and the Cashew Jar'],
   ['skyOpXL0MLc','The Power-Up Button: PA ABLE gifts','Paper Hero Club'],
   ['i9DvhVCSwTA','Benefits of PA ABLE accounts','PA Treasury'],
   ['D72x-kxFFg8','Full PA ABLE details','PA Treasury'],
