@@ -5,6 +5,7 @@ const DRIVE=(()=>{
 const CH=[
  {id:'club',n:'Paper Hero Club',note:'Made by Kyle Keech, brain injury survivor and adaptive athlete.',v:[
   ['list:UULFJzLVEqQia5CciALEuGXlUw','Newest episodes','Always the latest from Kyle'],
+  ['zASmi_FOHcU','The Last Empty Shop','Starring Main Street. Sponsor: Charlestown Paving'],
   ['yePckNJzkps','Welcome to Silo Mode','Kyle says hello'],
   ['Grt8MedtOrI','Muscle Hero Gets Sucked Into His Own Video Game','Paper Hero Club'],
   ['-CBeKTvNTY8','Externalize It, Part 1: My Story','Paper Hero Club'],
