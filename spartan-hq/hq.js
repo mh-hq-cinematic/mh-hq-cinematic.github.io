@@ -45,8 +45,8 @@ const redraw=[];
 const RAD=18.2,FLOOR=30;
 /* ground: the same checker floor as the course */
 {const[c,g]=canvas(512,512);for(let i=0;i<8;i++)for(let j=0;j<8;j++){g.fillStyle=(i+j)%2?'#e9d8a6':'#dcc88f';g.fillRect(i*64,j*64,64,64)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(5.5,5.5);t.anisotropy=8;
- const f=mesh(new THREE.CircleGeometry(FLOOR,64),new THREE.MeshLambertMaterial({map:t}),0,0,0);f.rotation.x=-Math.PI/2;const gr=mesh(new THREE.CircleGeometry(120,48),lam(0x9cc56e),0,-.06,0);gr.rotation.x=-Math.PI/2}
-S.fog=new THREE.Fog(0x87b6ff,60,130);
+ const f=mesh(new THREE.CircleGeometry(FLOOR,64),new THREE.MeshLambertMaterial({map:t}),0,0,0);f.rotation.x=-Math.PI/2;const gr=mesh(new THREE.CircleGeometry(170,64),lam(0x9cc56e),0,-.06,0);gr.rotation.x=-Math.PI/2}
+C.far=420;S.fog=new THREE.Fog(0x87b6ff,60,130);
 const taps=[],bills=[],spots={},signs=[];
 function sprite(c,w,h,x,z,p,small){const[cv,g]=canvas(512,680),t=new THREE.CanvasTexture(cv);t.minFilter=THREE.LinearFilter;
  const col=c.s?st[c.s].c:'#b3131f';const plate=()=>{g.clearRect(0,500,512,180);g.fillStyle='#1d1d1d';g.fillRect(6,504,500,170);g.fillStyle=col;g.fillRect(14,512,484,84);g.fillStyle='#fff8e6';g.fillRect(14,596,484,70);
@@ -101,6 +101,9 @@ STATIONS.forEach((s,i)=>{const a=ang(i),g=new THREE.Group();g.position.set(Math.
   const[q,h]=canvas(512,160);h.fillStyle='#1d1d1d';h.fillRect(0,0,512,160);h.fillStyle='#fff';h.textAlign='center';h.textBaseline='middle';fit(h,'PHONE DESK',74,480);h.fillText('PHONE DESK',256,52);h.fillStyle='#ffd23f';fit(h,'Opening later',48,480);h.fillText('Opening later',256,118);const m=mesh(new THREE.PlaneGeometry(1.7,.53),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(q)}),0,2.75,.77,b);
   b.traverse(o=>{if(o.isMesh){o.userData.c=PHONE;taps.push(o)}})}
  const b=document.createElement('button');b.style.setProperty('--c',s.c);b.innerHTML=`<b>${esc(s.n)}</b><span>${s.ad?'Ad: learn or join':s.tag?esc(s.tag):'<i>'+list.length+(list.length==1?' worker':' workers')+'</i>'}</span>${sp?`<span class="sp">Sponsor: ${esc(sp.who)}</span>`:''}`;b.setAttribute('aria-label',`Go to ${s.n}, ${s.dept}`);b.onclick=()=>go(s);$('labels').append(b);s.btn=b});
+/* mountains, trail and Rock Wall, out past the floor */
+st.wall=LAND.build({S,box,cyl,mesh,lam,signs,taps,redraw});
+{const b=document.createElement('button');b.style.setProperty('--c',st.wall.c);b.innerHTML='<b>Rock Wall</b><span>Try it!</span>';b.setAttribute('aria-label','Go to the Rock Wall');b.onclick=()=>go(st.wall);$('labels').append(b);st.wall.btn=b}
 /* the Lobby fills the middle */
 LOBBY.build({S,box,cyl,mesh,signs,taps,redraw});
 {const b=document.createElement('button');b.style.setProperty('--c','#b3131f');b.innerHTML='<b>The Lobby</b><span></span>';b.onclick=()=>goTo('lobby',LOBBY.open);$('labels').append(b);LOBBY.label(b.lastChild);LOBBY.btn=b}
@@ -119,7 +122,7 @@ function size(){C.aspect=innerWidth/innerHeight;C.fov=C.aspect<.8?80:62;C.update
 function fly(pos,q,then){if(calm){C.position.copy(pos);C.quaternion.copy(q);trip=null;then&&then();return}trip={a:C.position.clone(),b:pos.clone(),qa:C.quaternion.clone(),qb:q.clone(),t:0,then}}
 function setMode(m){mode=m;document.body.className=m;$('plan').textContent=m=='plan'?'Walk the floor':'Floor plan';$('tip').textContent=m=='plan'?'Tap a station to visit the crew.':'Tap a worker to meet them. Drag to look around.'}
 function walkTo(x,z,y,then,tilt){if(CLIMB.on)CLIMB.stop(true);close();setMode('walk');P.set(x,1.7,z);yaw=y;pitch=tilt===undefined?.05:tilt;mv={x:0,y:0};eul.set(pitch,yaw,0);fly(P,new THREE.Quaternion().setFromEuler(eul),then)}
-function go(s,then){const d=RAD-(C.aspect<.8?11.6:7);walkTo(Math.sin(s.a)*d,-Math.cos(s.a)*d,-s.a,then)}
+function go(s,then){const d=s.back?Math.hypot(s.pos.x,s.pos.z)-s.back[C.aspect<.8?1:0]+3:RAD-(C.aspect<.8?11.6:7);walkTo(Math.sin(s.a)*d,-Math.cos(s.a)*d,-s.a,then,s.tilt&&s.tilt[C.aspect<.8?1:0])}
 visit=c=>{const w=LIFE.where(c.id);if(w){LIFE.keep(c.id);const r=Math.hypot(w.x,w.z)||1,tall=C.aspect<.8,back=tall?8:5,q=r>back+3.9?(r-back)/r:0;let x=w.x*q,z=w.z*q;if(!q){x=w.x+w.x/r*back;z=w.z+w.z/r*back}walkTo(x,z,Math.atan2(x-w.x,z-w.z),()=>openCard(c),tall?-.36:.05);return}LIFE.keep(c.id);home(c)};
 goTo=(id,then)=>st[id]?go(st[id],then):walkTo(0,12.5,0,then);
 const home=c=>c.s?go(st[c.s],()=>openCard(c)):openCard(c);
@@ -139,16 +142,16 @@ const v=new THREE.Vector3(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let was=
 function step(t){const dt=Math.min(.05,(t-was)/1000);was=t;
  if(trip){trip.t+=dt/1.1;const k=ease(Math.min(1,trip.t));C.position.lerpVectors(trip.a,trip.b,k);C.quaternion.copy(trip.qa).slerp(trip.qb,k);if(trip.t>=1){const f=trip.then;trip=null;f&&f()}}
  else if(mode=='walk'){let f=-mv.y,s=mv.x;if(keys.w||keys.arrowup)f=1;if(keys.s||keys.arrowdown)f=-1;if(keys.a)s=-1;if(keys.d)s=1;if(keys.arrowleft)yaw+=dt*1.8;if(keys.arrowright)yaw-=dt*1.8;
-  P.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*6*dt;P.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*6*dt;let r=Math.hypot(P.x,P.z);if(r>FLOOR-1){P.x*=(FLOOR-1)/r;P.z*=(FLOOR-1)/r}else if(r<3.8){r=r||1;P.x*=3.8/r;P.z*=3.8/r}
+  P.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*6*dt;P.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*6*dt;LAND.keep(P,FLOOR-1);let r=Math.hypot(P.x,P.z);if(r<3.8){r=r||1;P.x*=3.8/r;P.z*=3.8/r}
   eul.set(pitch,yaw,0);C.quaternion.setFromEuler(eul);C.position.copy(P)}
  {const k=CLIMB.step(dt,t);if(k){const e=calm?1:Math.min(1,dt*3.2);trip=null;C.position.lerp(k.p,e);cl.lerp(k.l,e);C.lookAt(cl);bills.forEach(b=>{const c=b.userData.c;if(b!==k.m)b.visible=!(c&&c.s==k.ob&&k.ob!='rope'&&k.ob!='fire')&&b.getWorldPosition(v).distanceTo(C.position)>5})}else{C.getWorldDirection(v);cl.copy(C.position).addScaledVector(v,8)}}
  C.updateMatrixWorld();
  {const p=mode=='plan'&&!trip;signs.forEach(o=>o.visible=!p);bills.forEach(b=>b.scale.setScalar(p?1.45:1))}
  bills.forEach(b=>{if(mode=='plan'&&!trip)b.quaternion.copy(b.parent===S?C.quaternion:b.parent.quaternion.clone().invert().multiply(C.quaternion));else{b.getWorldPosition(v);b.rotation.set(0,Math.atan2(C.position.x-v.x,C.position.z-v.z)-(b.parent===S?0:b.parent.rotation.y),0)}});
  if(!calm)flames.forEach((f,i)=>f.scale.y=1+Math.sin(t/110+i*2)*.16);
- LIFE.tick(dt,t,{yaw:mode=='plan'&&!trip?0:Math.atan2(-C.getWorldDirection(v).x,-v.z)},mode=='plan'&&!trip,$('card').classList.contains('on'));
+ LAND.tick(t,calm);LIFE.tick(dt,t,{yaw:mode=='plan'&&!trip?0:Math.atan2(-C.getWorldDirection(v).x,-v.z)},mode=='plan'&&!trip,$('card').classList.contains('on'));
  planes.forEach(p=>{const k=calm?.5:(t/7000+p.k)%1;v.lerpVectors(p.a,p.b,k);v.y=4+Math.sin(k*Math.PI)*3;p.m.position.copy(v);p.m.visible=v.distanceTo(C.position)>6;p.m.lookAt(p.b.x,4+Math.sin(Math.min(1,k+.05)*Math.PI)*3-k,p.b.z)});
- const show=mode=='plan'&&!trip;$('labels').style.display=show?'':'none';if(show){const L=STATIONS.map(s=>{lab(s,v).project(C);return{s,x:(v.x+1)*innerWidth/2,y:(1-v.y)*innerHeight/2,w:s.btn.offsetWidth/2+2,h:s.btn.offsetHeight/2+2}});{const s={btn:LOBBY.btn};v.set(0,0,3.6).project(C);L.push({s,x:(v.x+1)*innerWidth/2,y:(1-v.y)*innerHeight/2,w:s.btn.offsetWidth/2+2,h:s.btn.offsetHeight/2+2})}
+ const show=mode=='plan'&&!trip;$('labels').style.display=show?'':'none';if(show){const L=STATIONS.map(s=>{lab(s,v).project(C);return{s,x:(v.x+1)*innerWidth/2,y:(1-v.y)*innerHeight/2,w:s.btn.offsetWidth/2+2,h:s.btn.offsetHeight/2+2}});[[LOBBY.btn,0,0,3.6],[st.wall.btn,st.wall.pos.x,2,st.wall.pos.z]].forEach(([btn,x,y,z])=>{v.set(x,y,z).project(C);L.push({s:{btn},x:(v.x+1)*innerWidth/2,y:Math.max(146,(1-v.y)*innerHeight/2),w:btn.offsetWidth/2+2,h:btn.offsetHeight/2+2})});
   /* nudge station names apart so none covers another */
   for(let n=0;n<14;n++){for(let i=0;i<L.length;i++)for(let j=0;j<i;j++){const a=L[i],b=L[j],ox=a.w+b.w-Math.abs(a.x-b.x),oy=a.h+b.h-Math.abs(a.y-b.y);if(ox>0&&oy>0){if(ox<oy){const k=(a.x<b.x?-1:1)*ox/2;a.x+=k;b.x-=k}else{const k=(a.y<b.y?-1:1)*oy/2;a.y+=k;b.y-=k}}}L.forEach(a=>a.x=Math.min(innerWidth-a.w-2,Math.max(a.w+2,a.x)))}
   L.forEach(a=>a.s.btn.style.transform=`translate(${a.x}px,${a.y}px) translate(-50%,-50%)`)}
