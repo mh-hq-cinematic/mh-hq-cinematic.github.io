@@ -1,7 +1,7 @@
 /* The land past the floor: a ring of paper mountains, the Big Mountain, a trail and the Rock Wall.
    The Rock Wall's rules live in obstacles.js with the other obstacles. This file builds the place and says where visitors may walk. */
 const LAND=(()=>{
-const A=-Math.PI/11,R=43,H=11.4,RISE=7.7,DIR=[Math.sin(A),-Math.cos(A)],SIDE=[Math.cos(A),Math.sin(A)],PLAZA=8.5,TRAIL=2.6;
+const A=-Math.PI/STATIONS.length,R=43,H=11.4,RISE=7.7,DIR=[Math.sin(A),-Math.cos(A)],SIDE=[Math.cos(A),Math.sin(A)],PLAZA=8.5,TRAIL=2.6;
 const site={id:'wall',n:'The Rock Wall',a:A,c:'#5b6470',pos:null,back:[17,17],tilt:[.2,.12]};
 /* same random numbers every visit, so the valley never changes shape */
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -30,10 +30,10 @@ function build(k){const{S,box,cyl,mesh,lam,signs,redraw}=k,col=h=>new THREE.Colo
   const q=new THREE.Object3D(),add=(geo,c,y)=>{const m=new THREE.InstancedMesh(geo,lam(c),spots.length);spots.forEach(([x,z,s],i)=>{q.position.set(x,y*s,z);q.scale.setScalar(s);q.rotation.y=i;q.updateMatrix();m.setMatrixAt(i,q.matrix)});m.frustumCulled=false;S.add(m)};add(new THREE.CylinderGeometry(.26,.32,1.6,6),0x7a4f2c,.8);add(new THREE.ConeGeometry(1.9,2.8,7),0x3a9561,2.7);add(new THREE.ConeGeometry(1.4,2.4,7),0x2e7d4f,4.3)}
  /* the trail */
  const len=R-34,tr=mesh(new THREE.PlaneGeometry(4.4,len+8),lam(0xd9b98a),DIR[0]*(28+len/2),.004,DIR[1]*(28+len/2));tr.rotation.set(-Math.PI/2,0,-A);
- for(let d=30;d<R-10;d+=2.6)[-1,1].forEach(q=>{const s=.34+rnd()*.3,m=mesh(new THREE.DodecahedronGeometry(s,0),lam(0x9aa0a8),DIR[0]*d+SIDE[0]*q*2.7,s*.5,DIR[1]*d+SIDE[1]*q*2.7);m.rotation.set(d,d*2,0)});
+ for(let d=32.4;d<R-10;d+=2.6)[-1,1].forEach(q=>{const s=.34+rnd()*.3,m=mesh(new THREE.DodecahedronGeometry(s,0),lam(0x9aa0a8),DIR[0]*d+SIDE[0]*q*2.7,s*.5,DIR[1]*d+SIDE[1]*q*2.7);m.rotation.set(d,d*2,0)});
  const board=(p,w,h,W,HH,x,y,z,paint)=>{const c=document.createElement('canvas');c.width=W;c.height=HH;const g=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.anisotropy=8;const d=()=>{g.textAlign='center';g.textBaseline='middle';paint(g,W,HH);t.needsUpdate=true};d();redraw.push(d);const m=mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}),x,y,z,p);const b=box(p,w+.12,h+.12,.1,0x1d1d1d,x,y,z-.07);signs.push(m,b);return m};
  const F='Bangers,Impact,sans-serif';
- {const g=new THREE.Group();g.position.set(DIR[0]*28.6+SIDE[0]*-3.3,0,DIR[1]*28.6+SIDE[1]*-3.3);g.rotation.y=-A;S.add(g);cyl(g,.09,2.5,0x5d3a1a,0,1.25,-.1);const m=board(g,3,1,480,160,0,2.6,.05,(k,W,h)=>{k.fillStyle='#8a5a2b';k.fillRect(0,0,W,h);k.fillStyle='#ffd23f';k.font='84px '+F;k.fillText('ROCK WALL',W/2,62);k.fillStyle='#fff';k.font='700 32px system-ui,sans-serif';k.fillText('Follow the trail',W/2,126)});m.userData.climb='wall';k.taps.push(m)}
+ {const g=new THREE.Group();g.position.set(DIR[0]*30.2+SIDE[0]*-3.4,0,DIR[1]*30.2+SIDE[1]*-3.4);g.rotation.y=-A;S.add(g);cyl(g,.09,2.5,0x5d3a1a,0,1.25,-.1);const m=board(g,3,1,480,160,0,2.6,.05,(k,W,h)=>{k.fillStyle='#8a5a2b';k.fillRect(0,0,W,h);k.fillStyle='#ffd23f';k.font='84px '+F;k.fillText('ROCK WALL',W/2,62);k.fillStyle='#fff';k.font='700 32px system-ui,sans-serif';k.fillText('Follow the trail',W/2,126)});m.userData.climb='wall';k.taps.push(m)}
  /* the Rock Wall */
  const g=new THREE.Group();g.position.set(DIR[0]*R,0,DIR[1]*R);g.rotation.y=-A;S.add(g);site.pos=g.position;
  const pad=cyl(g,PLAZA+1,.1,0xc9a878,0,.03,4.5);pad.scale.z=.82;const from=g.children.length;
