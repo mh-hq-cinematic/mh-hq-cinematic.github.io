@@ -1,7 +1,7 @@
 /* Who works at Spartan Course HQ. To add a worker: add a row to CREW and give it a station.
    when: [minute, [hours], [days 0=Sun] or null for every day], times are Eastern unless tz is UTC. */
-/* Crutches.com: when Kyle's own affiliate link arrives, paste it here and every crutch link in Silo Mode uses it. */
-const CRUTCH='https://crutches.com/products/in-motion-pro-forearm-crutch?variant=46858535567559';
+/* Crutches.com: Kyle's own affiliate link. Every crutch link in Silo Mode uses it. His 10% off code is MUSCLEHERO. */
+const CRUTCH='https://crutches.com/MUSCLEHERO';
 /* Kyle's DJ sets for Outgrown. When he shares a set, its link has a six-digit code after "dj=". Add a line like:
    {dj:'DJ Muscle Hero',code:'113101'} and it shows up at the booth for everybody. */
 const KYLE_SETS=[];
@@ -71,11 +71,11 @@ const CREW=[
   shelf:{note:'Kyle wears the X39. LifeWave sells more:',items:[['Browse the LifeWave store','https://www.lifewave.com/2380234']]},
   fine:'Ad. Kyle is a LifeWave member and may earn if you buy or join through his links. The lower price can come with a monthly order or a fee, so check the terms on LifeWave first. The research is still early. No promises about results or income. Not medical advice: ask your doctor before you start anything new.',
   links:[['Read the research, graded honestly','../blueprint/#science',''],['See the X39 patches','https://www.lifewave.com/2380234/store/product/39000.022.009','noopener sponsored'],['Join Kyle\'s LifeWave team','https://www.lifewave.com/2380234','noopener sponsored'],['Ask Kyle a question first','../blueprint/#roster','']]},
- {id:'pair',s:'cr',who:'Lefty and Righty',face:'crutch',play:['cr','Play The Four Grounds'],job:'Learn or buy',does:'Kyle ordered a pair of in-Motion Pro forearm crutches with his own money, and they\'re on the way. There\'s a spring built into each one. He\'ll film his first walk with them and tell you what he really thinks.',
+ {id:'pair',s:'cr',who:'Lefty and Righty',face:'crutch',play:['cr','Play The Four Grounds'],job:'Learn or buy',does:'Kyle ordered a pair of in-Motion Pro forearm crutches with his own money, and they\'re on the way. There\'s a spring built into each one. He\'ll film his first walk with them and tell you what he really thinks. Use code MUSCLEHERO at checkout for 10% off In-Motion crutch sets, one use per customer.',
   pics:{url:CRUTCH,items:[['hero','The pair','A pair of black in-Motion Pro forearm crutches, crossed'],['spring','Built-in spring','Cutaway of the spring inside the crutch post: absorbs each step and returns energy'],['grips','Left and right grips','Ergonomic grips shaped for the left and right hand'],['adjust','Adjusts without tools','Press the button, slide to your height, set the cuff. Comes apart in two pieces for travel'],['traction','Tips that tilt','Articulating tips shown on rock, floor, pavement and grass'],['trail','Out on the trail','A racer on a dirt trail using in-Motion Pro forearm crutches'],['adventure','Built for adventure','A climber on a rock face using in-Motion Pro crutches'],['compare','Pro vs. standard','Comparison chart: spring assist, ergonomic grips, articulating tips, 350 pound capacity'],['box','What\'s in the box','One pair, small and large cuffs, ergonomic grips, spring assist, articulating tips, 1-year warranty'],['no-tools','Up to 350 lbs','Easily adjustable without tools, weight capacity 350 pounds'],['heights','Short size chart','Short size fits users from 4 foot 2 to 5 foot 5, floor to handle 23.5 to 33.5 inches']]},
   tip:'They come in Short and Tall. Measure floor to hip before you pick.',
-  fine:'Ad. Kyle bought this pair himself. He has also signed up for the Crutches.com affiliate program, which includes a free second pair, and he may earn if you buy through his links. Photos are from Crutches.com. Not medical advice. Ask your doctor or PT which crutches and size fit you.',
-  links:[['See the crutches',CRUTCH,'noopener sponsored']]}];
+  fine:'Ad. Kyle bought his first pair himself. He is in the Crutches.com affiliate program, which includes a free second pair, and he earns a commission if you buy through his link or code. Photos are from Crutches.com. Not medical advice. Ask your doctor or PT which crutches and size fit you.',
+  links:[['Get 10% off: code MUSCLEHERO',CRUTCH,'noopener sponsored']]}];
 /* Station sponsors. Add one line per sponsor; the key is the station id above.
    road:true paves the path to that station. Only add a sponsor after they have seen it and said yes. */
 const SPONSORS={
