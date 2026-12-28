@@ -43,7 +43,7 @@ function build(k){const{S,box,cyl,mesh,lam,signs,taps,redraw,sprite,ramp}=k,g=ne
   box(q,1.7,2.55,.08,0x2b2e36,1.15,1.3,2.0);box(q,1.5,2.4,.05,0xffe9a8,1.15,1.22,2.03);const door=at(.4,0,2.08,q),dm=box(door,1.5,2.35,.08,s.door,.75,1.2,0);box(door,.9,1,.03,0xcfe3ff,.75,1.55,.05);mesh(new THREE.SphereGeometry(.07,10,8),lam(0xffd23f),1.32,1.1,.1,door);
   for(let j=0;j<8;j++){const a=box(q,w/8,.06,1.15,j%2?0xfff8e6:s.trim,-w/2+w/16+j*w/8,2.95,2.5);a.rotation.x=.42}
   board(q,w-.3,.86,576,112,0,3.75,2.07,(d,W,H)=>{d.fillStyle=s.sign;d.fillRect(0,0,W,H);d.strokeStyle='#ffd23f';d.lineWidth=6;d.strokeRect(6,6,W-12,H-12);d.fillStyle='#fff';d.fillText(fit(d,s.n.toUpperCase(),78,W-50),W/2,H/2+4)},i);
-  tapOn(q,i);const m=sprite({id:'st-'+s.id,who:s.who,job:s.job,face:s.face},1.55,2.06,x+(s.open?-.85:-.55),-1.55,g);m.userData.street=i;return{door,k:0}});
+  tapOn(q,i);const m=sprite({id:'st-'+s.id,who:s.who,job:s.job,face:s.face},1.55,2.06,x+(s.logo?.62:s.open?-.85:-.55),-1.55,g);m.userData.street=i;return{door,k:0}});
  /* lamps, benches with room for a chair beside them, trees */
  [-1,1].forEach(q=>[1,2].forEach(n=>{const x=q*(n*W0-W0/2);cyl(g,.07,3.6,0x2b2e36,x,1.8,5.2);mesh(new THREE.SphereGeometry(.24,12,10),new THREE.MeshBasicMaterial({color:0xfff0b8}),x,3.7,5.2,g)}));
  [-1,1].forEach(q=>{const x=q*W0*1.95;box(g,1.7,.1,.5,0x8a5a2b,x,.55,5.5);box(g,1.7,.5,.08,0x8a5a2b,x,.9,5.76);[-.7,.7].forEach(o=>box(g,.1,.5,.4,0x33363d,x+o,.28,5.5));cyl(g,.16,1.4,0x7a4f2c,q*(L/2+1.7),.7,-1.4);mesh(new THREE.ConeGeometry(1.1,2.2,8),lam(0x3a9561),q*(L/2+1.7),2.3,-1.4,g)});
