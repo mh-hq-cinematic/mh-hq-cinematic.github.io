@@ -1,7 +1,7 @@
 /* Welcome screen and guided tour. Each stop has a big-picture view and a close-up.
    WELCOME.clip (crew-data.js): Kyle's hello video. TOUR_VOICE: a folder holding 1.mp3, 2.mp3 ... one per stop. Both can stay empty. */
 const TOUR=(()=>{
-const KEY='mhWelcome1',$=i=>document.getElementById(i);
+const KEY='mhWelcome2',$=i=>document.getElementById(i);
 /* t: title, s: words on screen, go: place, near: [x,z] close-up spot at that place */
 const STOPS=[
  {t:'The big picture',s:'This is all of Silo Mode. Every sign is a place you can visit. Walk it, roll it or crutch it. Every door is level or has a ramp.',go:'plan'},
@@ -23,9 +23,9 @@ const hud=document.createElement('section');hud.id='tour';hud.setAttribute('aria
 const seen=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
 const invited=/[?&](h|at|dj)=/.test(location.search);
 /* ---------- welcome ---------- */
-function welcome(){const c=WELCOME.clip;seen();LIFE.show(LIFE.HEAD('Welcome to Silo Mode')+`${c?`<video id="toClip" controls playsinline preload="metadata" ${WELCOME.poster?`poster="${WELCOME.poster}"`:''} src="${c}" aria-label="Kyle says welcome"></video>`:''}<div class="hello">${c?'':'<img src="muscle-hero.png" alt="Muscle Hero">'}<div><p>${c?'':'<b>Hey, I\'m Kyle.</b> '}This is my own little paper world, and you're invited. I'm a brain injury survivor and an adaptive athlete, and I build all of it from an iPad.</p><p>Play a game, meet the crew or just look around. It's free, there's no sign-up, and every hero belongs here.</p></div></div>
- <div class="row"><button class="r" id="toGo">Take the tour</button><button id="toFree">Just explore</button><button class="w" id="toHelp">Support the game</button></div>
- <p class="fine">Special thanks to Charlestown Paving, our first sponsor.</p>`);
+function welcome(){const c=WELCOME.clip;seen();LIFE.show(LIFE.HEAD('Welcome to Silo Mode')+`<div class="${c?'clip':''}">${c?`<video id="toClip" controls playsinline preload="metadata" ${WELCOME.poster?`poster="${WELCOME.poster}"`:''} src="${c}" aria-label="Kyle says welcome"></video>`:''}<div class="hello">${c?'':'<img src="muscle-hero.png" alt="Muscle Hero">'}<div>${c?'<p class="big">Press play, and I\'ll say hello!</p>':'<p><b>Hey, I\'m Kyle.</b> This is my own little paper world, and you\'re invited. I\'m a brain injury survivor and an adaptive athlete, and I build all of it from an iPad.</p>'}<p>Play a game, meet the crew or just look around. It's free, there's no sign-up, and every hero belongs here.</p>${c?'':'</div></div>'}<div class="row"><button class="r" id="toGo">Take the tour</button><button id="toFree">Just explore</button><button class="w" id="toHelp">Support the game</button></div>
+ <p class="fine">Special thanks to Charlestown Paving, our first sponsor.</p>${c?'</div></div>':''}</div>`);
+ if(c){const v=$('toClip'),p=$('lifePanel');p.classList.add('wide');const m=new MutationObserver(()=>{if(!p.classList.contains('on')||!v.isConnected){v.pause();p.classList.remove('wide');m.disconnect()}});m.observe(p,{attributes:true,attributeFilter:['class'],childList:true})}
  $('toGo').onclick=()=>begin();$('toFree').onclick=LIFE.hide;$('toHelp').onclick=()=>WALL.join();$('toGo').focus({preventScroll:true});window.MHC&&MHC('welcome','Welcome shown')}
 /* ---------- the tour ---------- */
 function begin(n){LIFE.hide();on=true;i=n||0;play=false;window.MHC&&MHC('tour-start','Tour started');draw()}

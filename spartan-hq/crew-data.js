@@ -8,7 +8,7 @@ const KYLE_SETS=[];
 /* Monthly friends on the Shield Wall, one hero code each, copied from the note on their payment: '010~2Rolling Thunder'. Oldest first. */
 const FRIENDS=[];
 /* Kyle's hello video for the welcome screen, and a folder of tour lines (1.mp3, 2.mp3 ...). Leave empty until he records them. */
-const WELCOME={clip:'',poster:''},TOUR_VOICE='';
+const WELCOME={clip:'welcome/hello.mp4?v=1',poster:'welcome/hello.jpg?v=1'},TOUR_VOICE='';
 const STATIONS=[
  {id:'start',n:'Start Line',dept:'Planning',c:'#b3131f'},
  {id:'drive',n:'The Drive-In',dept:'Movies and money smarts',c:'#2b3a8f',tag:'Watch a video'},
