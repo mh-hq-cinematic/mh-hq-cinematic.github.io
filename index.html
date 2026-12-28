@@ -163,8 +163,15 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
 <h1 class="bang">Kyle Keech <span>presents</span> <a href="https://muscleherohq.fit" style="color:inherit;text-decoration:none;white-space:nowrap">MuscleHeroHQ.fit</a></h1>
 <p>Adaptive athlete · Brain injury survivor · Creator of the Paper Hero Club</p>
 </div>
-<div class="tool-row"><a class="btn" href="https://venmo.com/u/Kyle-keech-3">Tip w/ Venmo</a><a class="btn tool-green" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">Shop merch</a><a class="btn" style="background:#ffd440;color:#7a0f12" href="spartan-course/">⚔️ Play MH Spartan Course</a><a class="btn" style="background:#2b3a8f;color:#fff" href="spartan-hq/">🏟️ Walk the HQ</a></div>
+<div class="tool-row"><a class="btn" href="https://venmo.com/u/Kyle-keech-3">Tip w/ Venmo</a><a class="btn tool-green" href="https://paperheroclub-shop.fourthwall.com" target="_blank" rel="noopener">Shop merch</a><a class="btn" style="background:#ffd440;color:#7a0f12" href="spartan-course/">⚔️ Play MH Spartan Course</a><a class="btn" style="background:#2b3a8f;color:#fff" href="spartan-hq/">▶ Play Silo Mode</a></div>
 </header>
+<section class="silo" aria-labelledby="silo-h">
+<video id="siloV" muted loop playsinline preload="metadata" poster="img/silo-loop.jpg" aria-hidden="true" tabindex="-1"><source src="img/silo-loop.mp4" type="video/mp4"></video>
+<div class="silo-in"><h2 class="bang" id="silo-h">Silo Mode</h2><p>My free paper world. Walk it, roll it, or bring your crutches.</p><a class="btn" href="spartan-hq/">▶ Play Silo Mode</a></div>
+<button type="button" id="siloP" aria-label="Pause the background video">Pause</button>
+</section>
+<style>.silo{position:relative;overflow:hidden;background:#111;color:#fff;border-bottom:4px solid #111;min-height:min(62vh,520px);display:flex;align-items:flex-end}.silo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.silo:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000d 0,#0009 38%,#0000 74%);pointer-events:none}.silo-in{position:relative;z-index:1;padding:24px max(5vw,16px) 26px;max-width:760px}.silo h2{margin:0;font-size:clamp(46px,8vw,84px);line-height:1;color:#ffd440;text-shadow:3px 3px 0 #111}.silo p{margin:6px 0 16px;font-size:clamp(18px,2.4vw,23px);font-weight:700}.silo .btn{font-size:clamp(25px,3.4vw,32px);border-color:#111}#siloP{position:absolute;z-index:2;top:12px;right:12px;min-width:48px;min-height:44px;padding:8px 16px;font:700 16px system-ui,sans-serif;color:#fff;background:#111d;border:2px solid #fff;border-radius:10px;cursor:pointer}</style>
+<script>(function(){var v=document.getElementById("siloV"),b=document.getElementById("siloP"),off=matchMedia("(prefers-reduced-motion: reduce)").matches,seen=false;function show(){b.textContent=v.paused?"Play":"Pause";b.setAttribute("aria-label",(v.paused?"Play":"Pause")+" the background video")}function go(){if(seen&&!off){var p=v.play();if(p)p.catch(function(){})}else v.pause()}b.onclick=function(){off=!v.paused;seen=true;go()};v.addEventListener("play",show);v.addEventListener("pause",show);show();if("IntersectionObserver"in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;go()}).observe(v);else{seen=true;go()}})();</script>
 <p class="tag bang">Hard stories. Paper heroes. Real comebacks.</p>
 <div class="doors"><a href="#watch" style="--c:#C0392B"><i aria-hidden="true">📺</i><b class="bang">Watch</b><span>Cartoons, songs, podcast</span></a><a href="#read" style="--c:#2F6FD0"><i aria-hidden="true">📚</i><b class="bang">Read</b><span>The whole bookshelf</span></a><a href="#tools" style="--c:#2A7F74"><i aria-hidden="true">✂️</i><b class="bang">Free Tools</b><span>Printables and helpers</span></a><a href="#shop" style="--c:#2E7D32"><i aria-hidden="true">🛍️</i><b class="bang">Shop</b><span>Merch and what I use</span></a><a href="#hire" style="--c:#7A4BB5"><i aria-hidden="true">📣</i><b class="bang">For Business</b><span>Get your own cartoon</span></a><a href="#support" style="--c:#8A5A1E"><i aria-hidden="true">🛡️</i><b class="bang">Support</b><span>Tips, ranks and gifts</span></a></div>
 <style>
@@ -504,7 +511,7 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
 .mhs-how ol{margin:0;padding-left:22px;line-height:1.6;font-size:16px}
 .mhs-how b{color:var(--crimson)}
 .mhs-qr{text-align:center}
-.mhs-qr img{width:190px;height:190px;image-rendering:pixelated;background:#fff;padding:10px;border-radius:12px;border:3px solid var(--bronze-d)}
+.mhs-qr img{width:min(260px,70vw);height:auto;background:#fff;padding:10px;border-radius:12px;border:3px solid var(--bronze-d)}
 .mhs-qr p{margin:8px 0 0;font-weight:800}
 .mhs-note{font-size:13.5px;color:var(--parch-d);text-align:center;margin:18px auto 0;max-width:720px;line-height:1.5}
 .mhs-player{display:block;width:100%;max-width:760px;margin:28px auto 0;aspect-ratio:16/9;background:#000;border:3px solid var(--bronze);border-radius:16px}
@@ -612,7 +619,7 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
         </ol>
       </div>
       <div class="mhs-qr">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAACaUlEQVR42u2bP+6bWBSFv2OIsDTFczcl3kGWgLMyHjvDS5gdQDkd7kACTgp+mSRdNJGRRnNf9Sx/1ZHfvef+scwvnueFXz6BBhpooIH+59CXjvMYb4suSHqM0nGTpDLEejta2bYzvK7FDq27O5V3aG17DrFOQDdJQD2xXXCG2q8S4CndQqzfRcdbtVp0ap83tkuIdQZa/vSpnv4s9gu0X+6JYg2xTkQL2wBp3grLetTjdbsAjT2FWCegiyQpM96WapPlHqoV6CTpGmK9E8U/niF5BTsDoJ++60Osd5r963Y4+2ai2FGmGZK9o8x4e4XZf/8rmCrbpvVAdSSFZjgCEdT2XMQrOCEXlEcSnhZdPuotjspreCmtIda70WQvheXunuZik/M/lZd0Tx+VV4j1/kDkTO0ZcKYZ0lzs2B5IkY5PQbcLcj/qWuxA2zUTW2Fl6inS8WmmFBp7LnZoM6QZsPt6Ogq3eAX/FrV7qJbClvt6qlaQ2iFNVeTY9wd4KOzDVnrHmcZTddxIH+E/ftrvtjmS3Y+6boWh7e5p3gpDM7yirXyOzflodaZvl9pewZl6Cptzxis4JlitPYEMNE+p2pE9hFjnlLxlsWM9eKnagbaHarlA9328FWKd0/6Eo8qyp2qV7R7CaXLirgNpRqbLT92WEnQ4ojClnLjrkFZLmeYYgDkDKRo/nDAQ3kow1AYwMH72Vgqo/1K8As5ciwBZuXvAUoIzYx3tzzPXImD5Y8XwuKdq/bRD079uf4dY/N6uQz2BBV17BHi5H+sxhitn7jooLYXpMrxUWiHWCahM/MMi0EADDfR/jn4FMZKgDEgbFU8AAAAASUVORK5CYII=" alt="QR code for Kyle Keech's Venmo, @Kyle-keech-3">
+        <img src="img/venmo-qr.webp" width="760" height="760" loading="lazy" alt="Venmo QR code for Kyle Keech, @Kyle-Keech-3">
         <p>Venmo @Kyle-keech-3</p>
       </div>
     </div>
