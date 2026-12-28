@@ -62,7 +62,11 @@ const PAL=[
  {id:'fizz',who:'Fizz',job:'Juice and water, always free',face:'fizz',at:[-5.7,-2.6],
   talk:[['Welcome to Outgrown! What can I pour you?',[['Water, please.','Smart. Dancers drink water.'],['Surprise me.','One Rainbow Fizz, coming up!'],['Nothing, thanks.','Easy. "No, thanks" is a full sentence.']]],
    ['First time here? How\'s it feel?',[['A little loud.','The Quiet Corner is right outside. Use it any time.'],['Better than I expected.','That\'s how it usually goes.'],['Ask me later.','Deal. I\'m not going anywhere.']]]],
-  bye:'Good talk! You just practiced meeting someone new.'}];
+  bye:'Good talk! You just practiced meeting someone new.'},
+ {id:'alyssa',who:'Alyssa',job:'Saves you a spot',face:'alyssa',at:[7.1,-1],
+  talk:[['There you are! I saved you a spot.',[['You did? Thank you!','Of course. Nobody stands alone on my watch.'],['Is there room for my crutches?','Room for you, your crutches and a friend.'],['I might not stay long.','Ten minutes counts. I\'m just glad you came.']]],
+   ['Okay, tell me one good thing from today.',[['I showed up here.','That\'s a great one. I\'m writing it down.'],['Still looking for it.','Then let\'s look together.'],['You go first!','Easy. You walked in and said hi.']]]],
+  bye:'See you next time. Same spot!'}];
 /* ---------- panels ---------- */
 let X=null,DJ=null,met={},paid=false,busy=false;const hud=document.createElement('section');hud.id='club';hud.setAttribute('aria-labelledby','cbName');document.body.append(hud);
 const pillB=document.createElement('button');pillB.id='clubStop';pillB.textContent='Stop music';pillB.onclick=()=>music(false);document.body.append(pillB);
