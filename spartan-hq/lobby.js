@@ -54,4 +54,4 @@ function build(k){const{S,box,cyl,mesh,signs,taps,redraw,ramp}=k,plane=(w,h,W,H,
 function start(k){X=k;seat()}
 {const b=document.createElement('button');b.id='bInvite';b.className='r';b.textContent='Invite';b.setAttribute('aria-label','Invite a friend');b.onclick=()=>open();$('dock').append(b)}
 addEventListener('load',()=>setTimeout(arrive,0));
-return{tidy,open,list,who,block,extra,wire,build,start,label:e=>{tag=e;label()},_link:link,_read:read}})();
+return{_mine:mine,tidy,open,list,who,block,extra,wire,build,start,label:e=>{tag=e;label()},_link:link,_read:read}})();
