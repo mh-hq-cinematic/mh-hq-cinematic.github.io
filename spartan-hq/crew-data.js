@@ -2,6 +2,9 @@
    when: [minute, [hours], [days 0=Sun] or null for every day], times are Eastern unless tz is UTC. */
 /* Crutches.com: when Kyle's own affiliate link arrives, paste it here and every crutch link in Silo Mode uses it. */
 const CRUTCH='https://crutches.com/products/in-motion-pro-forearm-crutch?variant=46858535567559';
+/* Kyle's DJ sets for Outgrown. When he shares a set, its link has a six-digit code after "dj=". Add a line like:
+   {dj:'DJ Muscle Hero',code:'113101'} and it shows up at the booth for everybody. */
+const KYLE_SETS=[];
 const STATIONS=[
  {id:'start',n:'Start Line',dept:'Planning',c:'#b3131f'},
  {id:'drive',n:'The Drive-In',dept:'Movies and money smarts',c:'#2b3a8f',tag:'Watch a video'},

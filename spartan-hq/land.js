@@ -7,11 +7,14 @@ const site={id:'wall',n:'The Rock Wall',a:A,c:'#5b6470',pos:null,back:[17,17],ti
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 /* the way up: left and right in long, lazy zigzags */
 const way=f=>Math.sin(f*Math.PI*2.4)*1.45;
-/* keep walkers on the floor, on the trail, or at the wall: whichever is closest */
-function keep(P,floor){const x=P.x,z=P.z,r=Math.hypot(x,z);if(r<=floor)return;const d=x*DIR[0]+z*DIR[1],l=x*SIDE[0]+z*SIDE[1],cx=DIR[0]*(R-7),cz=DIR[1]*(R-7),q=Math.hypot(x-cx,z-cz);if(q<=PLAZA-1||d>0&&d<=R-7&&Math.abs(l)<=TRAIL)return;
- const td=Math.min(R-7,Math.max(0,d)),tl=Math.max(-TRAIL,Math.min(TRAIL,l)),o=[[x/r*floor,z/r*floor],[DIR[0]*td+SIDE[0]*tl,DIR[1]*td+SIDE[1]*tl],[cx+(x-cx)/q*(PLAZA-1),cz+(z-cz)/q*(PLAZA-1)]].sort((a,b)=>Math.hypot(a[0]-x,a[1]-z)-Math.hypot(b[0]-x,b[1]-z))[0];P.x=o[0];P.z=o[1]}
+/* keep walkers on the floor, on a trail, or at the place a trail leads to: whichever is closest */
+const TRAILS=[{dir:DIR,side:SIDE,end:R-7,mid:R-7,r:PLAZA-1},CLUB.trail];
+function keep(P,floor){const x=P.x,z=P.z,r=Math.hypot(x,z);if(r<=floor)return;const o=[[x/r*floor,z/r*floor]];
+ for(const q of TRAILS){const d=x*q.dir[0]+z*q.dir[1],l=x*q.side[0]+z*q.side[1],cx=q.dir[0]*q.mid,cz=q.dir[1]*q.mid,c=Math.hypot(x-cx,z-cz);if(c<=q.r||d>0&&d<=q.end&&Math.abs(l)<=TRAIL)return;
+  const td=Math.min(q.end,Math.max(0,d)),tl=Math.max(-TRAIL,Math.min(TRAIL,l));o.push([q.dir[0]*td+q.side[0]*tl,q.dir[1]*td+q.side[1]*tl],[cx+(x-cx)/c*q.r,cz+(z-cz)/c*q.r])}
+ const b=o.sort((a,b)=>Math.hypot(a[0]-x,a[1]-z)-Math.hypot(b[0]-x,b[1]-z))[0];P.x=b[0];P.z=b[1]}
 let bell=null,clouds=[];
-function build(k){const{S,box,cyl,mesh,lam,signs,redraw}=k,col=h=>new THREE.Color(h);
+function build(k){const{S,box,cyl,mesh,lam,signs,redraw,ramp}=k,col=h=>new THREE.Color(h);
  /* one folded-paper mountain: a cone with every fold nudged, painted by height */
  function peak(x,z,r,h,paint,seg,snow){const rows=6,g=new THREE.ConeGeometry(r,h,seg,rows,true).toNonIndexed(),p=g.attributes.position,c=[],memo={};
   for(let i=0;i<p.count;i++){const key=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>Math.round(v*50)||0).join(),t=(p.getY(i)+h/2)/h;if(!memo[key])memo[key]=t>.98?[0,0,0]:t<.02?[(rnd()-.5)*r*.2,0,(rnd()-.5)*r*.2]:[(rnd()-.5)*r*.24*(1.1-t),(rnd()-.5)*h*.09,(rnd()-.5)*r*.24*(1.1-t)];const m=memo[key];p.setXYZ(i,p.getX(i)+m[0],p.getY(i)+m[1],p.getZ(i)+m[2])}
@@ -26,7 +29,7 @@ function build(k){const{S,box,cyl,mesh,lam,signs,redraw}=k,col=h=>new THREE.Colo
  /* paper clouds */
  [[-46,34,.9],[30,43,1.15],[2,27,.7],[150,38,1],[215,33,.9],[95,36,1.1],[275,40,1]].forEach(([d,y,s])=>{const a=B+d*Math.PI/180,g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:0xffffff,fog:false});[[0,0,5],[5,-1,3.8],[-5.2,-1,3.6],[9,-2,2.4]].forEach(([x,yy,r])=>{const c=mesh(new THREE.CircleGeometry(r,20),m,x,yy,0,g);c.scale.y=.72});g.position.set(Math.sin(a)*92,y,-Math.cos(a)*92);g.rotation.y=-a;g.scale.setScalar(s);S.add(g);clouds.push({g,a,y})});
  /* forest: one shape, many copies, so it stays light on a tablet */
- {const spots=[];while(spots.length<110){const a=rnd()*Math.PI*2,r=36+rnd()*46,x=Math.sin(a)*r,z=-Math.cos(a)*r,d=x*DIR[0]+z*DIR[1],l=Math.abs(x*SIDE[0]+z*SIDE[1]);if(d>0&&l<(d>30&&d<52?12:5)||d>0&&d>52&&l<13)continue;spots.push([x,z,.8+rnd()*.9])}
+ {const spots=[];while(spots.length<110){const a=rnd()*Math.PI*2,r=36+rnd()*46,x=Math.sin(a)*r,z=-Math.cos(a)*r,d=x*DIR[0]+z*DIR[1],l=Math.abs(x*SIDE[0]+z*SIDE[1]);if(d>0&&l<(d>30&&d<52?12:5)||d>0&&d>52&&l<13||!CLUB.clear(x,z))continue;spots.push([x,z,.8+rnd()*.9])}
   const q=new THREE.Object3D(),add=(geo,c,y)=>{const m=new THREE.InstancedMesh(geo,lam(c),spots.length);spots.forEach(([x,z,s],i)=>{q.position.set(x,y*s,z);q.scale.setScalar(s);q.rotation.y=i;q.updateMatrix();m.setMatrixAt(i,q.matrix)});m.frustumCulled=false;S.add(m)};add(new THREE.CylinderGeometry(.26,.32,1.6,6),0x7a4f2c,.8);add(new THREE.ConeGeometry(1.9,2.8,7),0x3a9561,2.7);add(new THREE.ConeGeometry(1.4,2.4,7),0x2e7d4f,4.3)}
  /* the trail */
  const len=R-34,tr=mesh(new THREE.PlaneGeometry(4.4,len+8),lam(0xd9b98a),DIR[0]*(28+len/2),.004,DIR[1]*(28+len/2));tr.rotation.set(-Math.PI/2,0,-A);
@@ -36,7 +39,7 @@ function build(k){const{S,box,cyl,mesh,lam,signs,redraw}=k,col=h=>new THREE.Colo
  {const g=new THREE.Group();g.position.set(DIR[0]*30.2+SIDE[0]*-3.4,0,DIR[1]*30.2+SIDE[1]*-3.4);g.rotation.y=-A;S.add(g);cyl(g,.09,2.5,0x5d3a1a,0,1.25,-.1);const m=board(g,3,1,480,160,0,2.6,.05,(k,W,h)=>{k.fillStyle='#8a5a2b';k.fillRect(0,0,W,h);k.fillStyle='#ffd23f';k.font='84px '+F;k.fillText('ROCK WALL',W/2,62);k.fillStyle='#fff';k.font='700 32px system-ui,sans-serif';k.fillText('Follow the trail',W/2,126)});m.userData.climb='wall';k.taps.push(m)}
  /* the Rock Wall */
  const g=new THREE.Group();g.position.set(DIR[0]*R,0,DIR[1]*R);g.rotation.y=-A;S.add(g);site.pos=g.position;
- const pad=cyl(g,PLAZA+1,.1,0xc9a878,0,.03,4.5);pad.scale.z=.82;const from=g.children.length;
+ const pad=cyl(g,PLAZA+1,.1,0xc9a878,0,.03,4.5);pad.scale.z=.82;ramp(g,0,11.8,4.4,.085,1.5,0xc9a878);const from=g.children.length;
  {const w=8,geo=new THREE.PlaneGeometry(w,H,7,10).toNonIndexed(),p=geo.attributes.position,memo={},c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),kk=x.toFixed(2)+y.toFixed(2);if(memo[kk]===undefined)memo[kk]=[(rnd()-.5)*.5*(Math.abs(x)>3.9?2:1),(rnd()-.5)*.4,(rnd()-.5)*.55];const m=memo[kk];p.setXYZ(i,x*(1.12-(y+H/2)/H*.3)+m[0],y+(y<-H/2+.1?0:m[1]),m[2]-(y+H/2)/H*.5)}
   for(let i=0;i<p.count;i+=3){const b=col([0x7d8792,0x8a939d,0x737c88,0x929086][rnd()*4|0]);for(let j=0;j<3;j++)c.push(b.r,b.g,b.b)}geo.setAttribute('color',new THREE.Float32BufferAttribute(c,3));geo.computeVertexNormals();mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}),0,H/2,-1.5,g)}
  {const b=mesh(new THREE.CylinderGeometry(3.1,4.6,H,8),new THREE.MeshLambertMaterial({color:0x6b7480,flatShading:true}),0,H/2-.1,-4,g);b.scale.z=.55}

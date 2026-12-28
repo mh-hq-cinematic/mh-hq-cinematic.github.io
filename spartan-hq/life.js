@@ -52,11 +52,20 @@ addEventListener('keydown',e=>{if(e.key=='Escape')hide()});
 const HEAD=(t)=>`<header><h2 class="bang" id="lpName">${t}</h2><button class="w" data-x>Close</button></header>`;
 /* ---------- hero maker ---------- */
 const SHAPES=['Hero','Bear','Cat','Robot'],SKIN=['#f1c9a5','#d9a06b','#a86f43','#6e4527'],CAPE=['#b3131f','#1d4fa8','#2e6b2f','#6a3fa0','#c2570c'];
+/* how a hero gets around. Every hero can do every activity. */
+const RIDES=['walk','crutch','push','power'],RIDE=['Walks','Crutches','Wheelchair','Power chair'];
 const FEELS=[['Worry','The Worry Cloud'],['Anger','The Hothead'],['Sadness','The Rain Boot'],['Shyness','The Hide-Away'],['Frustration','The Knot'],['Something else','The Thing']];
 function drawMine(g,m,x,y,s){g.save();g.translate(x,y);g.scale(s/256,s/256);const E=(x,y,a,b,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()},k=m.shape,sk=k=='Robot'?'#b9c2cc':k=='Bear'?'#8a5a34':k=='Cat'?'#e0a04c':m.skin;
- g.fillStyle=m.cape;g.beginPath();g.moveTo(84,140);g.lineTo(172,140);g.lineTo(214,250);g.lineTo(42,250);g.fill();
- g.fillStyle='#1d1d1d';g.fillRect(98,206,24,46);g.fillRect(134,206,24,46);g.fillStyle='#ffd23f';g.beginPath();g.moveTo(80,142);g.lineTo(176,142);g.lineTo(164,214);g.lineTo(92,214);g.fill();
- g.strokeStyle=sk;g.lineWidth=20;g.lineCap='round';[-1,1].forEach(q=>{g.beginPath();g.moveTo(128+q*46,154);g.lineTo(128+q*66,184);g.lineTo(128+q*48,206);g.stroke()});
+ const sit=m.ride=='push'||m.ride=='power';if(sit)g.translate(0,-10);
+ if(m.ride=='power'){g.fillStyle='#2b2e36';g.fillRect(76,120,104,96)}
+ g.fillStyle=m.cape;g.beginPath();g.moveTo(84,140);g.lineTo(172,140);g.lineTo(sit?196:214,sit?214:250);g.lineTo(sit?60:42,sit?214:250);g.fill();
+ if(!sit){g.fillStyle='#1d1d1d';g.fillRect(98,206,24,46);g.fillRect(134,206,24,46)}g.fillStyle='#ffd23f';g.beginPath();g.moveTo(80,142);g.lineTo(176,142);g.lineTo(164,214);g.lineTo(92,214);g.fill();
+ if(m.ride=='push'){[-1,1].forEach(q=>{g.strokeStyle='#1d1d1d';g.lineWidth=9;g.fillStyle='#c9ced6';g.beginPath();g.ellipse(128+q*76,208,13,50,0,0,7);g.fill();g.stroke();g.strokeStyle='#8a919c';g.lineWidth=4;g.beginPath();g.ellipse(128+q*76,208,5,36,0,0,7);g.stroke()});g.fillStyle='#4a505b';g.fillRect(68,214,120,8)}
+ if(m.ride=='power'){g.fillStyle=m.cape;g.fillRect(84,222,88,26);g.fillStyle='#1d1d1d';[-1,1].forEach(q=>g.fillRect(128+q*58-14,214,28,46));g.fillStyle='#8a919c';[-1,1].forEach(q=>g.fillRect(128+q*58-5,226,10,22))}
+ if(sit){g.fillStyle='#2f3b57';g.fillRect(90,202,76,20);g.fillRect(96,216,26,30);g.fillRect(134,216,26,30);g.fillStyle='#1d1d1d';g.fillRect(90,242,34,13);g.fillRect(132,242,34,13)}
+ if(m.ride=='power'){g.fillStyle='#2b2e36';[-1,1].forEach(q=>g.fillRect(128+q*68-15,196,30,12));g.fillRect(190,176,7,22);E(193,174,8,8,'#e63946')}
+ if(m.ride=='crutch')[-1,1].forEach(q=>{g.strokeStyle='#33363d';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(128+q*76,146);g.lineTo(128+q*84,250);g.stroke();g.lineWidth=7;g.beginPath();g.ellipse(128+q*75,146,15,7,0,0,7);g.stroke();g.lineWidth=10;g.beginPath();g.moveTo(128+q*80,196);g.lineTo(128+q*62,198);g.stroke()});
+ {const hx=m.ride=='push'?74:m.ride=='power'?66:m.ride=='crutch'?70:48,hy=m.ride=='push'?182:m.ride=='power'?190:m.ride=='crutch'?194:206;g.strokeStyle=sk;g.lineWidth=20;g.lineCap='round';[-1,1].forEach(q=>{g.beginPath();g.moveTo(128+q*46,154);g.lineTo(128+q*66,m.ride&&m.ride!='walk'?170:184);g.lineTo(128+q*hx,hy);g.stroke()})}
  E(128,176,20,20,'#b3131f');g.fillStyle='#fff';g.font='bold 24px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText((m.who||'H')[0].toUpperCase(),128,178);
  if(k=='Bear'){E(86,48,20,20,sk);E(170,48,20,20,sk);E(86,48,10,10,'#c99a6d');E(170,48,10,10,'#c99a6d')}
  if(k=='Cat'){g.fillStyle=sk;[[76,72,82,14,118,44],[180,72,174,14,138,44]].forEach(p=>{g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[2],p[3]);g.lineTo(p[4],p[5]);g.fill()})}
@@ -65,11 +74,12 @@ function drawMine(g,m,x,y,s){g.save();g.translate(x,y);g.scale(s/256,s/256);cons
  E(108,82,10,12,'#fff');E(148,82,10,12,'#fff');E(110,84,5,6,'#111');E(146,84,5,6,'#111');g.fillStyle=m.cape;g.fillRect(70,50,116,14);
  g.strokeStyle='#4a2413';g.lineWidth=5;g.beginPath();g.arc(128,98,20,.35,2.8);g.stroke();g.restore()}
 const mineC=()=>D.mine&&{id:'mine',who:D.mine.who,job:'Your hero',does:`${D.mine.who} carries a feeling named ${D.mine.feel}. The feeling is not ${D.mine.who}. It's just visiting.`,draw:(g,x,y,s)=>drawMine(g,D.mine,x,y,s)};
-function maker(){const m=Object.assign({who:'',shape:'Hero',skin:SKIN[1],cape:CAPE[0],kind:'Worry',feel:''},D.mine||{});
+function maker(){const m=Object.assign({who:'',shape:'Hero',skin:SKIN[1],cape:CAPE[0],ride:'walk',kind:'Worry',feel:''},D.mine||{});
  show(HEAD(D.mine?'Your hero':'Make a hero')+`<div class="maker"><canvas id="mk" width="320" height="320" role="img" aria-label="Your hero"></canvas><div><label>Hero name<input id="mWho" maxlength="16" autocomplete="off" value="${esc(m.who)}" placeholder="Captain Try-Again"></label>
  <fieldset><legend>Shape</legend><div class="row">${SHAPES.map(s=>`<button type="button" class="w" data-k="shape" data-v="${s}">${s}</button>`).join('')}</div></fieldset>
  <fieldset id="fSkin"><legend>Skin</legend><div class="row">${SKIN.map((s,i)=>`<button type="button" class="sw" data-k="skin" data-v="${s}" style="background:${s}" aria-label="Skin tone ${i+1}"></button>`).join('')}</div></fieldset>
- <fieldset><legend>Cape</legend><div class="row">${CAPE.map((s,i)=>`<button type="button" class="sw" data-k="cape" data-v="${s}" style="background:${s}" aria-label="${['Red','Blue','Green','Purple','Orange'][i]} cape"></button>`).join('')}</div></fieldset></div></div>
+ <fieldset><legend>Cape</legend><div class="row">${CAPE.map((s,i)=>`<button type="button" class="sw" data-k="cape" data-v="${s}" style="background:${s}" aria-label="${['Red','Blue','Green','Purple','Orange'][i]} cape"></button>`).join('')}</div></fieldset>
+ <fieldset><legend>How does your hero get around?</legend><div class="row">${RIDES.map((r,i)=>`<button type="button" class="w" data-k="ride" data-v="${r}">${RIDE[i]}</button>`).join('')}</div></fieldset></div></div>
  <fieldset><legend>What feeling does your hero carry?</legend><div class="row">${FEELS.map(f=>`<button type="button" class="w" data-k="kind" data-v="${f[0]}">${f[0]}</button>`).join('')}</div></fieldset>
  <label>Give that feeling a name of its own<input id="mFeel" maxlength="20" autocomplete="off" value="${esc(m.feel)}"></label>
  <p class="err" role="alert"></p><div class="row"><button class="r" id="mGo">${D.mine?'Save changes':'Move in'}</button>${D.mine?'<button class="w" id="mDel">Say goodbye to this hero</button>':''}</div>
@@ -142,4 +152,4 @@ function tick(dt,t,cam,planView,busy){if(!X)return;const talking=busy?hold:null;
  for(const id in bubbles){const b=bubbles[id],w=walkers[id];if((b.userData.t-=dt)<0||!w){X.S.remove(b);delete bubbles[id];continue}const p=w.m.position;b.scale.setScalar(k);b.position.set(p.x+rx*.7*k,3.5*k,p.z+rz*.7*k);b.quaternion.copy(w.m.quaternion)}}
 /* where someone is, when they are not at their own station */
 function where(id){const w=walkers[id];if(!w||w.climb)return null;const p=w.m.position;return id=='mine'||id.startsWith('guest')||Math.hypot(p.x-w.home.x,p.z-w.home.z)>1.5?p:null}
-return{show,HEAD,maker,drawMine,LOOK:{SHAPES,SKIN,CAPE},bring,leave,put,cheer,climb,reward,freeze:v=>{still=v},feeling:id=>{const i=info(id);return i&&i.feel},big:id=>info(id)?size(id):0,mesh:id=>walkers[id]&&walkers[id].m,block,wire,start,tick,where,hide,tapItem,mine:mineC,has:id=>!!info(id),keep:id=>{hold=id;const w=walkers[id];if(w){w.path=[];w.wait=12}},_D:D}})();
+return{show,HEAD,maker,drawMine,LOOK:{SHAPES,SKIN,CAPE,RIDES},bring,leave,put,cheer,climb,reward,freeze:v=>{still=v},feeling:id=>{const i=info(id);return i&&i.feel},big:id=>info(id)?size(id):0,mesh:id=>walkers[id]&&walkers[id].m,block,wire,start,tick,where,hide,tapItem,mine:mineC,has:id=>!!info(id),keep:id=>{hold=id;const w=walkers[id];if(w){w.path=[];w.wait=12}},_D:D}})();

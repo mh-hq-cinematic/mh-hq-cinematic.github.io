@@ -3,16 +3,16 @@
    This is a hello, not live play: a friend's hero here is a paper copy. */
 const LOBBY=(()=>{
 const KEY='mhLobby1',MAX=6,BASE='https://muscleherohq.fit/invite/',$=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const MEET={lobby:['The Lobby','in the Lobby'],drive:['The Drive-In','at the Drive-In'],rope:['Rope Climb','at the Rope Climb'],fire:['Campfire','by the Campfire'],wall:['The Rock Wall','at the Rock Wall']};
+const MEET={lobby:['The Lobby','in the Lobby'],drive:['The Drive-In','at the Drive-In'],rope:['Rope Climb','at the Rope Climb'],fire:['Campfire','by the Campfire'],wall:['The Rock Wall','at the Rock Wall'],club:['Outgrown','at Outgrown, the club']};
 /* where friends stand: angle around Muscle Hero, in degrees from the front */
 const SEAT=[-32,-60,60,-88,88,-116].map(d=>[Math.sin(d*Math.PI/180)*5.4,Math.cos(d*Math.PI/180)*5.4]);
-const NEAR={drive:[2.7,2.2],rope:[-3.8,2],fire:[2.4,3.1],wall:[-2.6,3.4]};
+const NEAR={drive:[2.7,2.2],rope:[-3.8,2],fire:[2.4,3.1],wall:[-2.6,3.4],club:[-2.2,1.4]};
 let L=[],X=null,meet='lobby';try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))L=s.map(g=>read(g.code)).filter(Boolean).slice(0,MAX)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L.map(g=>({code:g.code}))))}catch(e){}};
-/* ---------- the code in a link: three digits for the look, then the name ---------- */
+/* ---------- the code in a link: three digits for the look, "~" and a digit for how they get around, then the name ---------- */
 function tidy(t){return String(t||'').normalize('NFC').replace(/[^\p{L}\p{N} .,'’!&-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16).trim()}
-function read(code){const m=/^([0-3])([0-3])([0-4])(.*)$/s.exec(String(code||'').slice(0,80));if(!m)return null;const who=tidy(m[4])||'A Paper Hero',{SHAPES,SKIN,CAPE}=LIFE.LOOK;return{code:m[1]+m[2]+m[3]+who,who,shape:SHAPES[+m[1]],skin:SKIN[+m[2]],cape:CAPE[+m[3]]}}
-function mine(){const m=LIFE._D.mine;if(!m)return'';const{SHAPES,SKIN,CAPE}=LIFE.LOOK,n=(a,v)=>Math.max(0,a.indexOf(v)),who=tidy(m.who);return''+n(SHAPES,m.shape)+n(SKIN,m.skin)+n(CAPE,m.cape)+who}
+function read(code){const m=/^([0-3])([0-3])([0-4])(?:~([0-3]))?(.*)$/s.exec(String(code||'').slice(0,80));if(!m)return null;const who=tidy(m[5])||'A Paper Hero',r=+m[4]||0,{SHAPES,SKIN,CAPE,RIDES}=LIFE.LOOK;return{code:m[1]+m[2]+m[3]+(r?'~'+r:'')+who,who,ride:RIDES[r],shape:SHAPES[+m[1]],skin:SKIN[+m[2]],cape:CAPE[+m[3]]}}
+function mine(){const m=LIFE._D.mine;if(!m)return'';const{SHAPES,SKIN,CAPE,RIDES}=LIFE.LOOK,n=(a,v)=>Math.max(0,a.indexOf(v)),who=tidy(m.who);return''+n(SHAPES,m.shape)+n(SKIN,m.skin)+n(CAPE,m.cape)+(n(RIDES,m.ride)?'~'+n(RIDES,m.ride):'')+who}
 function link(){const q=new URLSearchParams(),c=mine();if(c)q.set('h',c);if(meet!='lobby')q.set('at',meet);const s=q.toString().replace(/\+/g,'%20');return BASE+(s?'?'+s:'')}
 /* ---------- friends as people on the floor ---------- */
 const card=(g,i)=>({id:'guest'+i,guest:g,who:g.who,job:'Visiting friend',does:`${g.who} came with an invite. This is a paper copy of your friend's hero, so you're not playing live together yet.`,draw:(k,x,y,s)=>LIFE.drawMine(k,g,x,y,s)});
@@ -45,12 +45,13 @@ function arrive(){const q=new URLSearchParams(location.search);if(!q.has('h')&&!
  $('lbGo').onclick=()=>{LIFE.hide();if(c)HQUI.visit(c);else HQUI.goTo(at)};if($('lbMine'))$('lbMine').onclick=LIFE.maker}
 /* ---------- the 3D bits: a sign, a welcome mat and two couches ---------- */
 let tag=null;function label(){if(tag)tag.textContent=L.length?L.length+(L.length==1?' friend here':' friends here'):'Invite a friend'}
-function build(k){const{S,box,cyl,mesh,signs,taps,redraw}=k,plane=(w,h,W,H,paint)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.anisotropy=8;const d=()=>{g.textAlign='center';g.textBaseline='middle';paint(g,W,H);t.needsUpdate=true};d();redraw.push(d);const m=mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}),0,0,0);m.userData.lobby=1;taps.push(m);return m};
+function build(k){const{S,box,cyl,mesh,signs,taps,redraw,ramp}=k,plane=(w,h,W,H,paint)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.anisotropy=8;const d=()=>{g.textAlign='center';g.textBaseline='middle';paint(g,W,H);t.needsUpdate=true};d();redraw.push(d);const m=mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}),0,0,0);m.userData.lobby=1;taps.push(m);return m};
  const face=(g,W,H)=>{g.fillStyle='#1d1d1d';g.fillRect(0,0,W,H);g.fillStyle='#b3131f';g.fillRect(12,12,W-24,H-24);g.fillStyle='#ffd23f';g.font='150px Bangers,Impact,sans-serif';g.fillText('THE LOBBY',W/2,106);g.fillStyle='#fff';g.font='700 56px system-ui,sans-serif';g.fillText('Tap to invite a friend',W/2,212)};
  [1,-1].forEach(q=>{const m=plane(5.6,1.5,1024,274,face);m.position.set(0,5.35,-1.1+q*.07);m.rotation.y=q>0?0:Math.PI;signs.push(m)});signs.push(box(S,5.7,1.6,.1,0x1d1d1d,0,5.35,-1.1),...[-2.7,2.7].map(x=>cyl(S,.09,6,0xc9a227,x,3,-1.1)));
- const mat=plane(3.2,1.3,640,260,(g,W,H)=>{g.fillStyle='#5d3a1a';g.fillRect(0,0,W,H);g.strokeStyle='#ffd23f';g.lineWidth=10;g.strokeRect(18,18,W-36,H-36);g.fillStyle='#fff8e6';g.font='130px Bangers,Impact,sans-serif';g.fillText('WELCOME',W/2,H/2+6)});mat.rotation.x=-Math.PI/2;mat.position.set(0,.03,4.1);
+ const mat=plane(3.2,1.3,640,260,(g,W,H)=>{g.fillStyle='#5d3a1a';g.fillRect(0,0,W,H);g.strokeStyle='#ffd23f';g.lineWidth=10;g.strokeRect(18,18,W-36,H-36);g.fillStyle='#fff8e6';g.font='130px Bangers,Impact,sans-serif';g.fillText('WELCOME',W/2,H/2+6)});/* the mat lies on a gentle ramp, so everybody comes in the same way */
+ ramp(S,0,2.75,4.2,.33,4.2,0x7a0f12);mat.rotation.x=-Math.PI/2+Math.atan(.33/4.2);mat.position.set(0,.2,4.75);
  [-1,1].forEach(q=>{const g=new THREE.Group(),a=q*2.55;g.position.set(Math.sin(a)*5.7,0,Math.cos(a)*5.7);g.rotation.y=a+Math.PI;S.add(g);const c=q<0?0x1d4fa8:0x0f7f72;box(g,2.6,.5,1,c,0,.4,0);box(g,2.6,.8,.3,c,0,.95,-.4);[-1.3,1.3].forEach(x=>box(g,.28,.85,1,c,x,.5,0))})}
 function start(k){X=k;seat()}
 {const b=document.createElement('button');b.id='bInvite';b.className='r';b.textContent='Invite';b.setAttribute('aria-label','Invite a friend');b.onclick=()=>open();$('dock').append(b)}
 addEventListener('load',()=>setTimeout(arrive,0));
-return{open,list,who,block,extra,wire,build,start,label:e=>{tag=e;label()},_link:link,_read:read}})();
+return{tidy,open,list,who,block,extra,wire,build,start,label:e=>{tag=e;label()},_link:link,_read:read}})();
