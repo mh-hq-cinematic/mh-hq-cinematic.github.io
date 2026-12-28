@@ -30,7 +30,7 @@ const STATIONS=[
  /* member areas: ad is the notice painted on the station, and it must stay on */
  {id:'lg',n:'LiveGood',dept:'Kyle\'s training scoop',c:'#1f7a4d',ad:'AD: KYLE IS A MEMBER AND MAY EARN'},
  {id:'lw',n:'LifeWave',dept:'Kyle\'s training patch',c:'#20618f',ad:'AD: KYLE IS A MEMBER AND MAY EARN'},
- {id:'cr',n:'Crutch Corner',dept:'Kyle\'s new crutches',c:'#1f5fbf',ad:'AD: KYLE MAY EARN IF YOU BUY',tag:'Ad: learn or buy'}];
+ {id:'cr',n:'Crutch Corner',dept:'Featuring Crutches.com',c:'#1f5fbf',ad:'AD: KYLE MAY EARN IF YOU BUY',tag:'Ad: learn or buy'}];
 const CREW=[
  {id:'morning',s:'start',who:'Coach Madden',face:'madden',job:'Morning Coach',does:'Picks up to three small steps for Kyle each morning, always as tolerated. Unfinished projects come first.',when:[42,[7],null],v:['madden',['What\'s the plan, Keech? Pick one thing. Finish it.','All right, team, bring it in! Hands in! Paper Heroes on three!','That\'s what I\'m talking about!']]},
  {id:'lookout',s:'start',who:'Sergeant Gring',face:'gring',job:'The Lookout',does:'Checks in through the day and flags anything Kyle should know about.',when:[25,[0,12,18],null],tz:'UTC',v:['gring',['Attention! Is that a cape, soldier?','At ease, hero.','Outstanding work today.']]},
