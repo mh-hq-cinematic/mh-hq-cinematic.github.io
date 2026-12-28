@@ -8,7 +8,7 @@ const pals=FRIENDS.map(LOBBY._read).filter(Boolean).map((g,i)=>({id:'pal'+i,pal:
 const open=()=>Math.max(0,SPOTS-pals.length),who=id=>pals.find(p=>p.id==id);
 /* ---------- how to join ---------- */
 function join(){const code=LOBBY._mine(),m=LIFE._D.mine,note='Silo hero '+code;
- LIFE.show(LIFE.HEAD('Join the Shield Wall')+`<p><b>For $5 or $10 a month, your own hero moves into Silo Mode.</b> You get a shield on this wall, and your hero takes turns walking the floor where every visitor can meet them.</p>
+ LIFE.show(LIFE.HEAD('Join the Shield Wall')+`<p><b>For $5 or $10 a month, your own hero moves into Silo Mode.</b> You get a shield on this wall and an apartment in Paper Towers, and your hero takes turns walking the floor where every visitor can meet them.</p>
  <ol class="steps"><li><b>Make your hero.</b> ${m?`${esc(m.who)} is ready!`:'Pick a look, a name and how they get around.'}<div class="row"><button class="${m?'w':'r'}" id="wlMake">${m?'Change my hero':'Make my hero'}</button></div></li>
  <li><b>Copy your hero's note.</b> ${m?`<span class="note">${esc(note)}</span>`:'It tells Kyle what your hero looks like. Make a hero first.'}${m?'<div class="row"><button id="wlCopy">Copy the note</button></div>':''}</li>
  <li><b>Send it on Venmo.</b> Pay $5 or $10, paste the note, and set it to repeat <b>Monthly</b>.<div class="row"><a class="b" href="${VENMO}" target="_blank" rel="noopener">Open Venmo</a></div><figure class="qr"><img src="../img/venmo-qr.webp" width="760" height="760" alt="Venmo QR code for Kyle Keech, @Kyle-Keech-3"><figcaption>On a computer or tablet? Scan this with your phone. You should see <b>Kyle Keech, @Kyle-Keech-3</b>.</figcaption></figure></li></ol>

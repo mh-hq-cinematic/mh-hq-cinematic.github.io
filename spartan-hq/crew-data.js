@@ -15,6 +15,15 @@ const SHOPS=[
  {id:'books',n:'The Bookshelf',tag:'Kyle\'s books, free to read',who:'Paige Turner',job:'Knows every story',face:'paige',kind:'books',show:[0xb3131f,0x2f6fd0,0x2e7d32,0xffd23f,0x7a4bb5,0xe8743b],h:5.6,up:2,col:0x3f7f78,trim:0x14504a,door:0x8a3d12,sign:'#14504a',hi:'"Shhh. Just kidding, talk all you want. Which story sounds like you today?"',links:[['Open the bookshelf','../#read'],['Finding Peace','../finding-peace/'],['Don\'t Worry, I\'ll Adapt','../dont-worry-ill-adapt/']],ask:[3,5]},
  Object.assign({},OPEN,{id:'open2',n:'Your Business Here',h:4.6,hi:'"Psst. It\'s me, Blank Bill. I\'m in both empty shops. That\'s how badly I want a neighbor! $100 for three months, one payment."',ask:[0,4]}),
  {id:'studio',n:'The Cartoon Studio',tag:'Kyle\'s cartoons for local businesses',who:'Clapper Kate',job:'Calls the shots',face:'kate',kind:'reels',show:[0x1d1d1d,0xffd23f,0x1d1d1d],h:5,up:2,col:0x6a5aa8,trim:0x3b2f78,door:0xb3131f,sign:'#2f2562',hi:'"Take one! Want to see your shop, your crew or your dog in a paper cartoon?"',links:[['Put my business in a cartoon','../your-business/'],['Watch one Kyle made','https://www.youtube.com/watch?v=IQNbr0rNC6A']],ask:[2,3]}];
+/* Paper Towers. HOMES: people Kyle invites to live here. Add someone only after they say yes, first name only.
+   Use face (drawn in faces.js), img, or a hero code: look:LOBBY-style is handled for monthly friends automatically. */
+const HOMES=[];
+const NEIGHBORS=[
+ {id:'n-eric',who:'Eric the Bull',face:'eric',thing:'bed',hi:'"Shh. Nap Zone. ...Fine. Five minutes. I put the porch light on for you."',knock:[3,0,1]},
+ {id:'n-mari',who:'Marigold',img:'../spartan-course/marigold.png',thing:'garden',hi:'"Oh, hello! Smell this one. It only opens for visitors."',knock:[0,2,1]},
+ {id:'n-foxy',who:'Foxy Fax',img:'../spartan-course/foxy.png',thing:'mail',hi:'"Special delivery! It\'s a hello, and it\'s for you."',knock:[0,3,2]},
+ {id:'n-dot',who:'Dot the Sloth',face:'dot',thing:'books',hi:'"I heard you knock... an hour ago... Come... in."',knock:[2,3,0]},
+ {id:'n-pete',who:'Parcel Pete',face:'pete',thing:'mail',hi:'"I live in a box, inside a building. It\'s boxes all the way down."',knock:[1,0,2]}];
 /* Kyle's hello video for the welcome screen, and a folder of tour lines (1.mp3, 2.mp3 ...). Leave empty until he records them. */
 const WELCOME={clip:'welcome/hello.mp4?v=1',poster:'welcome/hello.jpg?v=1'},TOUR_VOICE='';
 const STATIONS=[

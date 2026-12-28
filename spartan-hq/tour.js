@@ -16,6 +16,7 @@ const STOPS=[
  {t:'Outgrown',s:'My night club. Anybody can DJ. Practice saying hi, or find the Quiet Corner. That counts, too.',go:'club'},
  {t:'The Weight Room',s:'Learn eleven lifts with Coach Belle, from a seated deadlift to pulling a car. Every lift has a wheelchair way.',go:'gym'},
  {t:'Main Street',s:'Peek in the shops, see my books and shirts, and practice asking for what you need. Two shops are waiting for a local business.',go:'street'},
+ {t:'Paper Towers',s:'The apartments. Tap a window to see who\'s home, then knock and say hi. Make a hero, and one of these is yours.',go:'homes'},
  {t:'Our first sponsor',s:'Charlestown Paving paved this path. Your local business can have a sign here, too.',go:'bars',near:[1.4,5.6,.3]},
  {t:'The Shield Wall',s:'For $5 or $10 a month, your own hero moves in and gets a shield here. Playing is always free.',go:'shields'}];
 let i=0,on=false,me=false,near=false,play=false,tm=0;const voice=new Audio();
