@@ -89,6 +89,7 @@ footer{background:#111;color:#FFF8E7;padding:24px 18px;text-align:center}footer 
 
 <h2 id="silo">Put your sign in Silo Mode</h2>
 <p>Silo Mode is my free paper world. Visitors walk around, meet the crew and play Spartan obstacles. Two obstacles have an open sign spot right now: the <b>Rope Climb</b> and the <b>Spear Throw</b>. A sign is <b>$100 for three months</b>. It's one payment, and it doesn't renew by itself.</p>
+<p><b>New: Main Street.</b> Two shops are open for a local business, at the same price. You'd get your name over the door, a paper shopkeeper who greets visitors, and a button that goes to your website. You see it first, and it goes up only after you say yes.</p>
 <div class="big"><div><h3>What Charlestown Paving got</h3><p>Their logo over the Monkey Bars, a paved road leading right to it, a card that links to their website, and a moment in the Silo Mode promo on YouTube and TikTok.</p><p data-count-note hidden></p><p>It's a brand-new world, so I can't promise a number of visitors. Every sign says "sponsor."</p></div><a class="btn" href="../spartan-hq/">Walk around it</a><a class="btn" href="#ask" data-pick="A sign in Silo Mode, $100 for three months">Ask about a spot</a></div>
 
 <h2>How it works</h2>
@@ -111,7 +112,7 @@ footer{background:#111;color:#FFF8E7;padding:24px 18px;text-align:center}footer 
 <div><label for="town">Town</label><input id="town" name="town" autocomplete="address-level2"></div>
 <div><label for="nm">Your name</label><input id="nm" name="name" required autocomplete="name"></div>
 <div><label for="em">Email</label><input type="email" id="em" name="email" required autocomplete="email"></div>
-<div class="full"><label for="opt">What are you interested in?</label><select id="opt" name="option"><option>Not sure yet, let's talk</option><option>Bronze Shield, $25</option><option>Iron Shield, $50</option><option>Gold Shield, $100</option><option>My own cartoon, please send a price</option><option>A sign in Silo Mode, $100 for three months</option></select></div>
+<div class="full"><label for="opt">What are you interested in?</label><select id="opt" name="option"><option>Not sure yet, let's talk</option><option>Bronze Shield, $25</option><option>Iron Shield, $50</option><option>Gold Shield, $100</option><option>My own cartoon, please send a price</option><option>A sign in Silo Mode, $100 for three months</option><option>A shop on Main Street in Silo Mode, $100 for three months</option></select></div>
 <div class="full"><label for="msg">What makes your place special? (optional)</label><textarea id="msg" name="message" rows="4"></textarea></div>
 <div class="full"><button class="btn" type="submit" style="background:var(--red);color:#fff">Send it to Kyle</button></div>
 </form>
@@ -133,6 +134,7 @@ function close(){o.style.display='none';b.innerHTML=''}
 document.querySelectorAll('[data-v]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Sample cartoon"></iframe>';o.style.display='flex';document.getElementById('ytx').focus()})});
 document.getElementById('ytx').onclick=close;o.addEventListener('click',function(e){if(e.target===o)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('opt').value=a.dataset.pick})});
+if(/[?&]spot=shop/.test(location.search))document.getElementById('opt').value='A shop on Main Street in Silo Mode, $100 for three months';
 if(/[?&]spot=silo/.test(location.search))document.getElementById('opt').value='A sign in Silo Mode, $100 for three months';
 if(/[?&]sent=1/.test(location.search))document.getElementById('ok').style.display='block';
 })();

@@ -7,6 +7,14 @@ const CRUTCH='https://crutches.com/products/in-motion-pro-forearm-crutch?variant
 const KYLE_SETS=[];
 /* Monthly friends on the Shield Wall, one hero code each, copied from the note on their payment: '010~2Rolling Thunder'. Oldest first. */
 const FRIENDS=[];
+/* Main Street. open:true means the shop is waiting for a business. For a real one: only after they have seen it and said yes; start its tag with "Sponsor". */
+const OPEN={open:true,tag:'Open spot for a local business',who:'Blank Bill',job:'Waiting for a neighbor',face:'bill',col:0xb9b3a5,trim:0x7d776a,door:0x6d6350,sign:'#5b5548',links:[['Ask Kyle about this shop','../your-business/?spot=shop#ask'],['See how it works','../your-business/#silo']]};
+const SHOPS=[
+ {id:'merch',n:'Paper Hero Shop',tag:'Kyle\'s own merch',who:'Stitch',job:'Runs the shop',face:'stitch',kind:'tees',show:[0xb3131f,0xffd23f,0x1d4fa8],h:5,up:2,col:0xc8574a,trim:0xb3131f,door:0x1d4fa8,sign:'#7a0f12',hi:'"Come on in! Every shirt and sticker helps make the next episode."',links:[['Visit the real shop','https://paperheroclub-shop.fourthwall.com'],['Muscle Hero Way tee','https://paperheroclub-shop.fourthwall.com/products/do-it-the-muscle-hero-way-tee'],['Flex sticker','https://paperheroclub-shop.fourthwall.com/products/muscle-hero-flex-sticker']],ask:[1,4]},
+ Object.assign({},OPEN,{id:'open1',n:'Your Business Here',h:4.6,hi:'"I\'m Blank Bill. This shop is empty, and so am I! It could be yours: $100 for three months, one payment."',ask:[0,2]}),
+ {id:'books',n:'The Bookshelf',tag:'Kyle\'s books, free to read',who:'Paige Turner',job:'Knows every story',face:'paige',kind:'books',show:[0xb3131f,0x2f6fd0,0x2e7d32,0xffd23f,0x7a4bb5,0xe8743b],h:5.6,up:2,col:0x3f7f78,trim:0x14504a,door:0x8a3d12,sign:'#14504a',hi:'"Shhh. Just kidding, talk all you want. Which story sounds like you today?"',links:[['Open the bookshelf','../#read'],['Finding Peace','../finding-peace/'],['Don\'t Worry, I\'ll Adapt','../dont-worry-ill-adapt/']],ask:[3,5]},
+ Object.assign({},OPEN,{id:'open2',n:'Your Business Here',h:4.6,hi:'"Psst. It\'s me, Blank Bill. I\'m in both empty shops. That\'s how badly I want a neighbor! $100 for three months, one payment."',ask:[0,4]}),
+ {id:'studio',n:'The Cartoon Studio',tag:'Kyle\'s cartoons for local businesses',who:'Clapper Kate',job:'Calls the shots',face:'kate',kind:'reels',show:[0x1d1d1d,0xffd23f,0x1d1d1d],h:5,up:2,col:0x6a5aa8,trim:0x3b2f78,door:0xb3131f,sign:'#2f2562',hi:'"Take one! Want to see your shop, your crew or your dog in a paper cartoon?"',links:[['Put my business in a cartoon','../your-business/'],['Watch one Kyle made','https://www.youtube.com/watch?v=IQNbr0rNC6A']],ask:[2,3]}];
 /* Kyle's hello video for the welcome screen, and a folder of tour lines (1.mp3, 2.mp3 ...). Leave empty until he records them. */
 const WELCOME={clip:'welcome/hello.mp4?v=1',poster:'welcome/hello.jpg?v=1'},TOUR_VOICE='';
 const STATIONS=[

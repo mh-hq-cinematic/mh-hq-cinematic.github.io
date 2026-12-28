@@ -3,10 +3,10 @@
    This is a hello, not live play: a friend's hero here is a paper copy. */
 const LOBBY=(()=>{
 const KEY='mhLobby1',MAX=6,BASE='https://muscleherohq.fit/invite/',$=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const MEET={lobby:['The Lobby','in the Lobby'],drive:['The Drive-In','at the Drive-In'],rope:['Rope Climb','at the Rope Climb'],fire:['Campfire','by the Campfire'],wall:['The Rock Wall','at the Rock Wall'],club:['Outgrown','at Outgrown, the club'],gym:['The Weight Room','at the Weight Room, the gym']};
+const MEET={lobby:['The Lobby','in the Lobby'],drive:['The Drive-In','at the Drive-In'],rope:['Rope Climb','at the Rope Climb'],fire:['Campfire','by the Campfire'],wall:['The Rock Wall','at the Rock Wall'],club:['Outgrown','at Outgrown, the club'],gym:['The Weight Room','at the Weight Room, the gym'],street:['Main Street','on Main Street']};
 /* where friends stand: angle around Muscle Hero, in degrees from the front */
 const SEAT=[-32,-60,60,-88,88,-116].map(d=>[Math.sin(d*Math.PI/180)*5.4,Math.cos(d*Math.PI/180)*5.4]);
-const NEAR={drive:[2.7,2.2],rope:[-3.8,2],fire:[2.4,3.1],wall:[-2.6,3.4],club:[-2.2,1.4],gym:[-2.6,2]};
+const NEAR={drive:[2.7,2.2],rope:[-3.8,2],fire:[2.4,3.1],wall:[-2.6,3.4],club:[-2.2,1.4],gym:[-2.6,2],street:[0,2.6]};
 let L=[],X=null,meet='lobby';try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))L=s.map(g=>read(g.code)).filter(Boolean).slice(0,MAX)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L.map(g=>({code:g.code}))))}catch(e){}};
 /* ---------- the code in a link: three digits for the look, "~" and a digit for how they get around, then the name ---------- */
