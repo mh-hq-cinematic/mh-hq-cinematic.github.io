@@ -1,7 +1,7 @@
 /* Welcome screen and guided tour. Each stop has a big-picture view and a close-up.
    WELCOME.clip (crew-data.js): Kyle's hello video. TOUR_VOICE: a folder holding 1.mp3, 2.mp3 ... one per stop. Both can stay empty. */
 const TOUR=(()=>{
-const KEY='mhWelcome2',$=i=>document.getElementById(i);
+const $=i=>document.getElementById(i);
 /* t: title, s: words on screen, go: place, near: [x,z] close-up spot at that place */
 const STOPS=[
  {t:'The big picture',s:'This is all of Silo Mode. Every sign is a place you can visit. Walk it, roll it or crutch it. Every door is level or has a ramp.',go:'plan'},
@@ -17,13 +17,11 @@ const STOPS=[
  {t:'The Weight Room',s:'Learn eleven lifts with Coach Belle, from a seated deadlift to pulling a car. Every lift has a wheelchair way.',go:'gym'},
  {t:'Our first sponsor',s:'Charlestown Paving paved this path. Your local business can have a sign here, too.',go:'bars',near:[1.4,5.6,.3]},
  {t:'The Shield Wall',s:'For $5 or $10 a month, your own hero moves in and gets a shield here. Playing is always free.',go:'shields'}];
-let i=0,on=false,me=false,near=false,play=false,tm=0,fresh=false;const voice=new Audio();
-try{fresh=!localStorage.getItem(KEY)}catch(e){}
+let i=0,on=false,me=false,near=false,play=false,tm=0;const voice=new Audio();
 const hud=document.createElement('section');hud.id='tour';hud.setAttribute('aria-labelledby','toName');document.body.append(hud);
-const seen=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
 const invited=/[?&](h|at|dj)=/.test(location.search);
 /* ---------- welcome ---------- */
-function welcome(){const c=WELCOME.clip;seen();LIFE.show(LIFE.HEAD('Welcome to Silo Mode')+`<div class="${c?'clip':''}">${c?`<video id="toClip" controls playsinline preload="metadata" ${WELCOME.poster?`poster="${WELCOME.poster}"`:''} src="${c}" aria-label="Kyle says welcome"></video>`:''}<div class="hello">${c?'':'<img src="muscle-hero.png" alt="Muscle Hero">'}<div>${c?'<p class="big">Press play, and I\'ll say hello!</p>':'<p><b>Hey, I\'m Kyle.</b> This is my own little paper world, and you\'re invited. I\'m a brain injury survivor and an adaptive athlete, and I build all of it from an iPad.</p>'}<p>Play a game, meet the crew or just look around. It's free, there's no sign-up, and every hero belongs here.</p>${c?'':'</div></div>'}<div class="row"><button class="r" id="toGo">Take the tour</button><button id="toFree">Just explore</button><button class="w" id="toHelp">Support the game</button></div>
+function welcome(){const c=WELCOME.clip;LIFE.show(LIFE.HEAD('Welcome to Silo Mode')+`<div class="${c?'clip':''}">${c?`<video id="toClip" controls playsinline preload="metadata" ${WELCOME.poster?`poster="${WELCOME.poster}"`:''} src="${c}" aria-label="Kyle says welcome"></video>`:''}<div class="hello">${c?'':'<img src="muscle-hero.png" alt="Muscle Hero">'}<div>${c?'<p class="big">Press play, and I\'ll say hello!</p>':'<p><b>Hey, I\'m Kyle.</b> This is my own little paper world, and you\'re invited. I\'m a brain injury survivor and an adaptive athlete, and I build all of it from an iPad.</p>'}<p>Play a game, meet the crew or just look around. It's free, there's no sign-up, and every hero belongs here.</p>${c?'':'</div></div>'}<div class="row"><button class="r" id="toGo">Take the tour</button><button id="toFree">Just explore</button><button class="w" id="toHelp">Support the game</button></div>
  <p class="fine">Special thanks to Charlestown Paving, our first sponsor.</p>${c?'</div></div>':''}</div>`);
  if(c){const v=$('toClip'),p=$('lifePanel');p.classList.add('wide');const m=new MutationObserver(()=>{if(!p.classList.contains('on')||!v.isConnected){v.pause();p.classList.remove('wide');m.disconnect()}});m.observe(p,{attributes:true,attributeFilter:['class'],childList:true})}
  $('toGo').onclick=()=>begin();$('toFree').onclick=LIFE.hide;$('toHelp').onclick=()=>WALL.join();$('toGo').focus({preventScroll:true});window.MHC&&MHC('welcome','Welcome shown')}
@@ -47,5 +45,5 @@ function quit(){if(!on)return;on=false;play=false;hush();hud.classList.remove('o
 /* anything else that opens or moves ends the tour, so two panels never fight */
 const bump=()=>{if(on&&!me)quit()};
 {const b=document.createElement('button');b.id='bTour';b.className='r';b.textContent='Welcome & tour';b.onclick=welcome;document.body.append(b)}
-addEventListener('load',()=>setTimeout(()=>{if(fresh&&!invited&&!document.body.classList.contains('no3d'))welcome()},400));
+addEventListener('load',()=>setTimeout(()=>{/* Kyle wants his hello every time the game opens; friends with an invite see their invite instead */if(!invited&&!document.body.classList.contains('no3d'))welcome()},400));
 return{begin,quit,bump,welcome,STOPS,get on(){return on},get at(){return i}}})();
