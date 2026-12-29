@@ -20,7 +20,8 @@ const REPS=[
  {k:'play',t:'Finish one obstacle',p:'Rope, bars, spear, sandbag or campfire. Slips are part of it, and there\'s no timer.',b:'Pick an obstacle',d3:1,go:()=>CLIMB.menu('hero')},
  {k:'find',t:'Find the golden cashew'},
  {k:'ask',t:'Ask for what you need',p:'Asking is a skill. Practice it in any shop on Main Street.',b:'Go to Main Street',d3:1,go:()=>HQUI.goTo('street')},
- {k:'help-book',t:'Visit Dot at her own speed',p:'Dot likes company that doesn\'t rush. Pick one way to help.',b:'Go see Dot',go:()=>HQUI.visit(who('book'))}];
+ {k:'help-book',t:'Visit Dot at her own speed',p:'Dot likes company that doesn\'t rush. Pick one way to help.',b:'Go see Dot',go:()=>HQUI.visit(who('book'))},
+ {k:'fair',t:'Play one fair game',p:'Head to the edge of town and finish any game at the Paper Fair. Any score counts.',b:'Go to the fair',go:()=>FAIR.menu()}];
 const SAY=['One small rep. Then go brag about it.','You don\'t have to feel ready. I never do.','Slow still counts. Ask the sloth.','I came for the rep. I stayed for the snacks.','Do it scared. Do it sleepy. Do it your way.','My muscles have muscles, and even they take days off.','Nothing goes to waste. Not even a wobbly rep.'];
 const BASE=20816/* Dec 29, 2026: the first Daily Rep */,mod=(a,n)=>((a%n)+n)%n;
 let X=null,nut=null,tm=0;
@@ -47,7 +48,7 @@ function finish(how,show){if(done())return show&&open();if(clue&&X)$('tip').text
 /* the rest of the game reports what just happened */
 window.REP=k=>{if(!done()&&today().k==k)finish(k)};
 const box=document.createElement('div');box.id='repToast';box.setAttribute('role','status');document.body.append(box);let tt=0;
-function toast(full){box.innerHTML=`<b>Daily Rep done!</b><span>+${PAY+(full?FULL:0)} paper coins${full?'. Card full!':''}</span><button class="w">See my card</button>`;box.classList.add('on');box.querySelector('button').onclick=()=>{if(typeof GYM!='undefined')GYM.quit();CLIMB.stop(true);STREET.quit();TOWERS.quit();open()};clearTimeout(tt);tt=setTimeout(hideToast,9000)}
+function toast(full){box.innerHTML=`<b>Daily Rep done!</b><span>+${PAY+(full?FULL:0)} paper coins${full?'. Card full!':''}</span><button class="w">See my card</button>`;box.classList.add('on');box.querySelector('button').onclick=()=>{if(typeof GYM!='undefined')GYM.quit();CLIMB.stop(true);STREET.quit();TOWERS.quit();FAIR.quit();open()};clearTimeout(tt);tt=setTimeout(hideToast,9000)}
 function hideToast(){box.classList.remove('on')}
 const btn=document.createElement('button');btn.id='bRep';btn.onclick=open;document.body.append(btn);
 function mark(){btn.textContent=done()?'Daily Rep ✓':'Daily Rep';btn.classList.toggle('did',done())}mark();document.addEventListener('visibilitychange',()=>{if(!document.hidden)mark()});
