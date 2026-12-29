@@ -35,7 +35,7 @@ function block(c){if(c.guest)return LOBBY.block(c);const i=info(c.id);if(!i)retu
 const player=new Audio();let playing=null;
 function wire(c,card){const i=info(c.id);hold=c.id;if(c.guest)return LOBBY.wire(c,card);if(!i)return;card.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=i.act[+b.dataset.act],n=need(c.id);let up=0;
   for(const k in a[1]){const was=n[k];n[k]=Math.max(12,Math.min(100,was+a[1][k]));if(a[1][k]>0)up+=n[k]-was}
-  const got=up>=8;if(got)D.coins++;save();coins();
+  const got=up>=8;if(got)D.coins++;save();coins();window.REP&&REP('help-'+c.id);
   const line=up<8?'I\'m good on that one for now. Try something else?':i.mine?a[2][Math.random()*a[2].length|0]:a[2];
   card.querySelector('.reply').textContent='“'+line+'”'+(got?'  +1 paper coin':'');card.querySelector('.mood').textContent=mood(c);card.querySelector('.needs').innerHTML=meters(c.id);
   player.pause();if(up>=8&&a[3]){player.src='../spartan-course/crew/'+a[3]+'.mp3';player.play().catch(()=>{})}

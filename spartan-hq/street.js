@@ -21,7 +21,7 @@ function enter(i){const s=SHOPS[i];if(!X||!s)return;const tall=innerWidth/innerH
  hud.classList.add('on');hud.scrollTop=0;document.body.classList.add('climbing');hud.querySelector('[data-x]').onclick=()=>{quit();HQUI.goTo('street')};
  hud.querySelectorAll('a.b').forEach(a=>a.addEventListener('click',()=>window.MHC&&MHC('shoplink-'+s.id,'Shop link followed: '+s.n)));
  hud.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{quit();PAVING.send(b.dataset.pv)});
- hud.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const n=b.dataset.a,k=s.id+n,f=!done[k];if(f){done[k]=1;save();LIFE.reward(LIFE.mine()?'mine':'hero',{connection:8,courage:8},1)}hud.querySelector('.say').textContent=ASK[n][1]+(f?'  You asked! +1 paper coin':'');b.setAttribute('aria-pressed','true')});hud.querySelector('[data-x]').focus({preventScroll:true})}
+ hud.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const n=b.dataset.a,k=s.id+n,f=!done[k];if(f){done[k]=1;save();LIFE.reward(LIFE.mine()?'mine':'hero',{connection:8,courage:8},1)}hud.querySelector('.say').textContent=ASK[n][1]+(f?'  You asked! +1 paper coin':'');b.setAttribute('aria-pressed','true');window.REP&&REP('ask')});hud.querySelector('[data-x]').focus({preventScroll:true})}
 function quit(){if(!busy)return;busy=false;cur=-1;hud.classList.remove('on');hud.innerHTML='';document.body.classList.remove('climbing')}
 function build(k){const{S,box,cyl,mesh,lam,signs,taps,redraw,sprite,ramp}=k,g=new THREE.Group(),F='Bangers,Impact,sans-serif';g.position.set(DIR[0]*R,0,DIR[1]*R);g.rotation.y=-A;S.add(g);site.pos=g.position;
  const at=(x,y,z,p)=>{const q=new THREE.Group();q.position.set(x,y,z);(p||g).add(q);return q},tapOn=(m,v)=>{m.traverse(o=>{if(o.isMesh){o.userData.street=v;taps.push(o)}});return m};

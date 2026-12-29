@@ -58,7 +58,7 @@ function act(a){if(!G||G.done||G.fly)return;const o=G.o,f=LIFE.feeling(G.id);
 /* focus is the chance of a hit, and a full breath makes it certain */
 function throwIt(){const me=G,hit=Math.random()*100<G.grip||G.grip>=95;G.fly={t:0,hit,n:G.h,x:hit?[-2.6,0,2.6][G.h]:[-1.3,1.3][Math.random()*2|0]};tone(500,.3,200,.1);
  setTimeout(()=>{if(G!==me)return;G.fly=null;if(hit){spears[G.h].visible=true;G.h++;tone(140,.16,80,.3);say(G.o.up[G.h-1])}else{G.slips++;tone(180,.25,120,.1);say(G.o.miss[Math.random()*G.o.miss.length|0])}G.grip=40;bars();if(G.h>=G.o.top)win()},X.calm?250:750)}
-function win(){const w=role(G.id),me=G,o=G.o,was=LIFE.big(G.id);G.done=true;G.ring=1;if(G.ob!='fire')setTimeout(bell,X.calm?0:350);LIFE.reward(G.id,o.gain,3);
+function win(){const w=role(G.id),me=G,o=G.o,was=LIFE.big(G.id);G.done=true;G.ring=1;if(G.ob!='fire')setTimeout(bell,X.calm?0:350);LIFE.reward(G.id,o.gain,3);window.REP&&REP('play');
  const f=LIFE.feeling(G.id),less=LIFE.big(G.id)<was;hud.querySelector('.row').innerHTML='<button data-again>Go again</button><button class="w" data-who>Pick someone else</button>';say(`${o.win} “${w.line}” ${f&&less?f+' is smaller now. ':''}+3 paper coins`);
  if(w.clip)setTimeout(()=>{if(G!==me)return;clip.src='../spartan-course/crew/'+w.clip+'.mp3';clip.play().catch(()=>{})},1100);
  if(G.ob=='rope'||G.ob=='wall')setTimeout(()=>{if(G===me)G.h=0},2600);hud.querySelector('[data-again]').onclick=()=>start(me.id,me.ob);hud.querySelector('[data-who]').onclick=()=>pick(me.ob);hud.querySelector('[data-again]').focus({preventScroll:true})}
