@@ -5,6 +5,7 @@ const DRIVE=(()=>{
 const CH=[
  {id:'club',n:'Paper Hero Club',note:'Made by Kyle Keech, brain injury survivor and adaptive athlete.',v:[
   ['list:UULFJzLVEqQia5CciALEuGXlUw','Newest episodes','Always the latest from Kyle'],
+  ['YNDK39YbGQI','Waiting by the Mailbox','Ad: Crutches.com. Kyle may earn if you buy'],
   ['Au2z-RVNGwM','Lefty and Righty Come to Town','Ad: Crutches.com. Kyle may earn if you buy'],
   ['zASmi_FOHcU','The Last Empty Shop','Starring Main Street. Sponsor: Charlestown Paving'],
   ['yePckNJzkps','Welcome to Silo Mode','Kyle says hello'],
