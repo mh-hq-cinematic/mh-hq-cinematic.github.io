@@ -48,14 +48,14 @@ function tune(id){ch=CH.find(c=>c.id==id)||CH[0];pan.querySelectorAll('[data-ch]
  pan.querySelector('.about').textContent=ch.note;pan.querySelector('.list').innerHTML=ch.v.map((v,i)=>`<li><button data-v="${i}">${thumb(v)}<span><b>${esc(v[1])}</b><i>${esc(v[2])}</i></span></button></li>`).join('');
  pan.querySelector('.more').innerHTML=ch.more?`<a class="b" href="${ch.more[1]}" ${/^http/.test(ch.more[1])?'target="_blank" rel="noopener"':''}>${esc(ch.more[0])}</a>`:'';
  pan.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{play(+b.dataset.v,true);pan.scrollTo({top:0})});play(0)}
-function open(id){HQUI.close();from=document.activeElement;pan.innerHTML=`<header><h2 class="bang" id="dName">The Drive-In</h2><button class="w" data-x>Close</button></header><div class="screen"></div><p class="now" role="status"></p><div class="row chs" role="group" aria-label="Channels">${CH.map(c=>`<button class="w" data-ch="${c.id}">${esc(c.n)}</button>`).join('')}</div><p class="about"></p><ul class="list"></ul><div class="row more"></div>`;
+function open(id){if(window.REHAB)return HQUI.visit(CREW.find(c=>c.id=='pop'));HQUI.close();from=document.activeElement;pan.innerHTML=`<header><h2 class="bang" id="dName">The Drive-In</h2><button class="w" data-x>Close</button></header><div class="screen"></div><p class="now" role="status"></p><div class="row chs" role="group" aria-label="Channels">${CH.map(c=>`<button class="w" data-ch="${c.id}">${esc(c.n)}</button>`).join('')}</div><p class="about"></p><ul class="list"></ul><div class="row more"></div>`;
  pan.classList.add('on');pan.scrollTop=0;pan.querySelector('[data-x]').onclick=hide;pan.querySelector('[data-x]').focus({preventScroll:true});pan.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>tune(b.dataset.ch));tune(id||'club')}
 /* emptying the panel is what stops the sound */
 function hide(){if(!pan.classList.contains('on'))return;pan.classList.remove('on');pan.innerHTML='';if(from&&from.isConnected)from.focus()}
 addEventListener('keydown',e=>{if(e.key=='Escape')hide()});
 /* what the big screen shows on the floor */
 let slide=0;
-function poster(g,w,h){const c=CH[slide%CH.length];g.fillStyle='#10143c';g.fillRect(0,0,w,h);g.fillStyle='#fff8e6';for(let i=0;i<46;i++)g.fillRect((i*197)%w,(i*83)%(h*.8),4,4);
+function poster(g,w,h){if(window.REHAB){g.fillStyle='#10143c';g.fillRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ffd23f';g.font='110px Bangers,Impact,sans-serif';g.fillText('IF THIS WEEK',w/2,h*.32);g.fillText('WERE A MOVIE...',w/2,h*.55);g.fillStyle='#fff';g.font='700 46px system-ui,sans-serif';g.fillText('What would you call it?',w/2,h*.78);return}const c=CH[slide%CH.length];g.fillStyle='#10143c';g.fillRect(0,0,w,h);g.fillStyle='#fff8e6';for(let i=0;i<46;i++)g.fillRect((i*197)%w,(i*83)%(h*.8),4,4);
  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ffd23f';g.font='64px Bangers,Impact,sans-serif';g.fillText('NOW SHOWING',w/2,h*.11);let s=150;do g.font=s+'px Bangers,Impact,sans-serif';while(g.measureText(c.n).width>w*.88&&--s>40);g.fillStyle='#fff';g.fillText(c.n,w/2,h*.3);
  g.fillStyle='#b3131f';g.fillRect(w*.24,h*.44,w*.52,h*.15);g.fillStyle='#fff';g.font='700 50px system-ui,sans-serif';g.fillText('Tap to watch',w/2,h*.518)}
 return{open,hide,poster,next:()=>slide++,channels:CH}})();
