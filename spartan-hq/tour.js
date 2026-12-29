@@ -20,11 +20,12 @@ const STOPS=[
  {t:'The Paper Fair',s:'Out on the edge of town. Toss a cashew, bop The Stuck, beat Eric\'s claw and ride the Big Wheel. It\'s all free, and there\'s no gambling.',go:'fair'},
  {t:'The Trout Pond',s:'I grew up trout fishing. Start with a bobber, work up to a fly rod, or just sit. The dock is level all the way out.',go:'pond'},
  {t:'Build-a-Coaster',s:'Pick the hills, the loops and the Breathers, then ride what you made. My life has had some drops, too. It comes back up.',go:'coaster'},
+ {t:'The Wild Side',s:'Zebras, giraffes, a river to raft, a log flume and a hang glider. I love it when a chair or a pair of crutches gets to fly.',go:'wild'},
  {t:'Our first sponsor',s:'Charlestown Paving paved this path. Your local business can have a sign here, too.',go:'bars',near:[1.4,5.6,.3]},
  {t:'The Shield Wall',s:'For $5 or $10 a month, your own hero moves in and gets a shield here. Playing is always free.',go:'shields'}];
 let i=0,on=false,me=false,near=false,play=false,tm=0;const voice=new Audio();
 const hud=document.createElement('section');hud.id='tour';hud.setAttribute('aria-labelledby','toName');document.body.append(hud);
-const invited=/[?&](h|at|dj|rep|fair|pond|coaster)(=|&|$)/.test(location.search);
+const invited=/[?&](h|at|dj|rep|fair|pond|coaster|wild)(=|&|$)/.test(location.search);
 /* ---------- welcome ---------- */
 function welcome(){const c=WELCOME.clip;LIFE.show(LIFE.HEAD('Welcome to Silo Mode')+`<div class="${c?'clip':''}">${c?`<video id="toClip" controls playsinline preload="metadata" ${WELCOME.poster?`poster="${WELCOME.poster}"`:''} src="${c}" aria-label="Kyle says welcome"></video>`:''}<div class="hello">${c?'':'<img src="muscle-hero.png" alt="Muscle Hero">'}<div>${c?'<p class="big">Press play, and I\'ll say hello!</p>':'<p><b>Hey, I\'m Kyle.</b> This is my own little paper world, and you\'re invited. I\'m a brain injury survivor and an adaptive athlete, and I build all of it from an iPad.</p>'}<p>Play a game, meet the crew or just look around. It's free, there's no sign-up, and every hero belongs here.</p>${c?'':'</div></div>'}<div class="row"><button class="r" id="toGo">Take the tour</button><button id="toRep">Today's Daily Rep</button><button id="toFree">Just explore</button><button class="w" id="toHelp">Support the game</button></div>
  <p class="fine">Special thanks to Charlestown Paving, our first sponsor.</p>${c?'</div></div>':''}</div>`);
