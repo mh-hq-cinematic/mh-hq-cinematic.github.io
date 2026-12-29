@@ -5,6 +5,7 @@ const DRIVE=(()=>{
 const CH=[
  {id:'club',n:'Paper Hero Club',note:'Made by Kyle Keech, brain injury survivor and adaptive athlete.',v:[
   ['list:UUJzLVEqQia5CciALEuGXlUw','Newest episodes','Always the latest from Kyle'],
+  ['4buqsbTu6xM','Muscle Hero TV: The Commercial','Ad: LiveGood, LifeWave and crutches. Kyle may earn'],
   ['QgWS6WIv34M','Training Day','Ad: Kyle is a LiveGood + LifeWave member and may earn'],
   ['YNDK39YbGQI','Waiting by the Mailbox','Ad: Crutches.com. Kyle may earn if you buy'],
   ['Au2z-RVNGwM','Lefty and Righty Come to Town','Ad: Crutches.com. Kyle may earn if you buy'],
