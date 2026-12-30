@@ -51,7 +51,7 @@ function finish(how,show){if(done())return show&&open();if(clue&&X)$('tip').text
 /* the rest of the game reports what just happened */
 window.REP=k=>{if(!done()&&today().k==k)finish(k)};
 const box=document.createElement('div');box.id='repToast';box.setAttribute('role','status');document.body.append(box);let tt=0;
-function toast(full){box.innerHTML=`<b>Daily Rep done!</b><span>+${PAY+(full?FULL:0)} paper coins${full?'. Card full!':''}</span><button class="w">See my card</button>`;box.classList.add('on');box.querySelector('button').onclick=()=>{if(typeof GYM!='undefined')GYM.quit();CLIMB.stop(true);STREET.quit();TOWERS.quit();FAIR.quit();POND.quit();COASTER.quit();WILD.quit();open()};clearTimeout(tt);tt=setTimeout(hideToast,9000)}
+function toast(full){box.innerHTML=`<b>Daily Rep done!</b><span>+${PAY+(full?FULL:0)} paper coins${full?'. Card full!':''}</span><button class="w">See my card</button>`;box.classList.add('on');box.querySelector('button').onclick=()=>{if(typeof GYM!='undefined')GYM.quit();CLIMB.stop(true);STREET.quit();TOWERS.quit();FAIR.quit();POND.quit();COASTER.quit();WILD.quit();BOARD.quit();open()};clearTimeout(tt);tt=setTimeout(hideToast,9000)}
 function hideToast(){box.classList.remove('on')}
 const btn=document.createElement('button');btn.id='bRep';btn.onclick=open;document.body.append(btn);
 function mark(){btn.textContent=done()?'Daily Rep ✓':'Daily Rep';btn.classList.toggle('did',done())}mark();document.addEventListener('visibilitychange',()=>{if(!document.hidden)mark()});
