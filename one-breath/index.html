@@ -26,6 +26,13 @@ button.go,a.go{background:var(--red);color:#fff}a.gold{background:var(--gold)}bu
 .bub.on{opacity:1;transform:none}.bub:after{content:"";position:absolute;bottom:-15px;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg) skew(12deg,12deg)}
 #say{right:max(12px,calc(50cqw - 62cqh));top:max(70px,8cqh)}#say:after{right:30%}.trio #say{max-width:min(40cqw,340px)}.trio #say[data-k=mari]{right:auto;left:max(20cqw,calc(50cqw - 24cqh))}.trio #say[data-k=mari]:after{right:auto;left:34%}#me{left:max(12px,calc(50cqw - 66cqh));top:max(70px,8cqh);background:var(--gold)}#me:after{left:32%;background:var(--gold)}
 .boat{position:absolute;z-index:0;transition:left 5s cubic-bezier(.2,.6,.3,1),top 5s cubic-bezier(.2,.6,.3,1),transform 5s;width:15cqh;margin-left:-7cqh;pointer-events:none}.boat svg{display:block;width:100%;animation:sway 3.4s infinite alternate ease-in-out}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(2px)}}
+/* the sponsor's sign. On wide screens it stands by the path; on narrow ones it moves to the panel. Never in the rehab version */
+a#sign{display:none;position:absolute;z-index:1;left:max(10px,1.4cqw);bottom:15%;width:min(calc(50cqw - 69cqh),50cqh);min-height:0;padding:0;border:4px solid var(--ink);border-radius:12px;background:#fff;flex-direction:column;align-items:stretch;text-align:center;overflow:visible;box-shadow:5px 5px 0 #14242c55}
+#sign b,#sign span{display:block;background:var(--ink);color:var(--gold);font:400 clamp(15px,4.6cqh,23px)/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em;padding:5px 6px 3px;border-radius:7px 7px 0 0}#sign span{background:var(--gold);color:var(--ink);font:700 clamp(13px,3.2cqh,16px)/1.2 system-ui,sans-serif;letter-spacing:0;padding:5px;border-radius:0 0 7px 7px}#sign img{width:88%;height:auto;margin:7px auto;display:block}
+#sign:before,#sign:after{content:"";position:absolute;top:100%;height:9cqh;width:9px;background:#33363d;left:18%}#sign:after{left:auto;right:18%}
+@container (min-aspect-ratio:18/10){a#sign{display:flex}}
+@container (max-aspect-ratio:1799/1000){.film a#sign{display:flex;left:10px;top:max(10px,env(safe-area-inset-top));bottom:auto;width:min(38cqw,200px)}.film #sign:before,.film #sign:after{display:none}.film .bub{top:calc(min(20cqw,106px) + 78px)!important}}.film .sp{display:none!important}
+.sp{display:none;margin-top:12px;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:7px 14px 7px 10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;line-height:1.25;max-width:max-content}.sp img{width:104px;height:auto;flex:none}.sp u{font-weight:500}.nosign .sp{display:flex}
 #top{position:absolute;z-index:6;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:8px;align-items:center;pointer-events:none}#top>*{pointer-events:auto}#top h1{margin-right:auto;color:var(--gold);font-size:32px;background:var(--ink);border-radius:12px;padding:8px 14px 5px}#top h1,#top button{white-space:nowrap}#top button,#top a{min-height:46px;padding:8px 14px;font-size:17px}
 /* ---- the panel ---- */
 #panel{background:var(--paper);border-top:5px solid var(--ink);padding:14px max(16px,env(safe-area-inset-left)) calc(14px + env(safe-area-inset-bottom));max-height:60vh;overflow-y:auto}
@@ -47,6 +54,7 @@ dialog{border:4px solid var(--ink);border-radius:20px;background:var(--paper);co
 <div id="app"><main id="stage" class="trio">
 <svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="bg"></svg>
 <div id="boats"></div>
+<a id="sign" class="ext" href="https://charlestownpaving.com" target="_blank" rel="noopener sponsored" aria-label="Sponsor: Charlestown Paving. Opens their website."><b>This path paved by</b><img src="../spartan-hq/sponsors/charlestown-paving.png" alt="" width="780" height="410"><span>Our sponsor · Visit them</span></a>
 <div class="who" id="mh"><img src="../spartan-hq/muscle-hero.png" alt="Muscle Hero, a paper hero on two crutches"></div>
 <div class="who" id="mari" role="img" aria-label="Marigold, a paper friend with a flower crown"></div>
 <div class="who" id="bull" role="img" aria-label="Bull, a paper bull in teal scrubs and red gloves"></div>
@@ -56,5 +64,5 @@ dialog{border:4px solid var(--ink);border-radius:20px;background:var(--paper);co
 </main><section id="panel"><div id="in"></div></section></div>
 <p id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p>
 <dialog id="dlg"></dialog>
-<script src="rehab.js?v=1"></script><script src="../count.js?v=2"></script><script src="scene.js?v=1"></script><script src="cast.js?v=1"></script><script src="voices.js?v=1"></script><script src="game.js?v=4"></script>
+<script src="rehab.js?v=1"></script><script src="../count.js?v=2"></script><script src="scene.js?v=2"></script><script src="cast.js?v=1"></script><script src="voices.js?v=1"></script><script src="game.js?v=5"></script>
 </body></html>

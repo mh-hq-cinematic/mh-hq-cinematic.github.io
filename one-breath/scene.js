@@ -14,5 +14,5 @@ document.getElementById('bg').innerHTML=`<defs><linearGradient id="sk" x2="0" y2
 <g fill="none" stroke="#fff4da" stroke-opacity=".38" stroke-width="3" stroke-linecap="round">${rip}</g>
 <g fill="#4f8f5f"><ellipse cx="1390" cy="620" rx="46" ry="12"/><ellipse cx="1470" cy="590" rx="32" ry="9"/><ellipse cx="180" cy="600" rx="40" ry="11"/><ellipse cx="96" cy="640" rx="34" ry="10"/></g><circle cx="1396" cy="610" r="10" fill="#ff9fb8"/><circle cx="186" cy="590" r="9" fill="#ff9fb8"/>
 <path d="M-6 118C180 180 380 180 558 112S940 180 1116 112s380 60 490 6" fill="none" stroke="#17303b" stroke-width="3"/>${bulbs}
-<path d="M0 708q400 -26 800 -8t800 4V900H0z" fill="#fff4da"/><path d="M0 717q400 -26 800 -8t800 4V900H0z" fill="#3f7a4f"/><g fill="#5b9a63">${grass}</g><path d="M0 792q800 -44 1600 0V900H0z" fill="#d8bd8c"/>`;
+<path d="M0 708q400 -26 800 -8t800 4V900H0z" fill="#fff4da"/><path d="M0 717q400 -26 800 -8t800 4V900H0z" fill="#3f7a4f"/><g fill="#5b9a63">${grass}</g>${window.REHAB?'<path d="M0 792q800 -44 1600 0V900H0z" fill="#d8bd8c"/>':'<path d="M0 784q800 -44 1600 0V900H0z" fill="#fff4da"/><path d="M0 792q800 -44 1600 0V900H0z" fill="#4a4e57"/><path d="M0 862q800 -44 1600 0" fill="none" stroke="#ffc94a" stroke-width="9" stroke-dasharray="62 40"/>'}`;
 /* phones crop the sides, so this scene keeps its campus and clock in the middle */})();
