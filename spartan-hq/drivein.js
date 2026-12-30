@@ -5,6 +5,7 @@ const DRIVE=(()=>{
 const CH=[
  {id:'club',n:'Paper Hero Club',note:'Made by Kyle Keech, brain injury survivor and adaptive athlete.',v:[
   ['list:UUJzLVEqQia5CciALEuGXlUw','Newest episodes','Always the latest from Kyle'],
+  ['iBQtfAOQrT8','Rehab Staff: This Ride Is for You','Silo Mode for therapists and their clients'],
   ['16QHZwHhlt0','A Million Pieces','Ad: Crutches.com. Kyle may earn if you buy'],
   ['ouClo6VABCI','Stuck in Silo Mode','Full cartoon. Includes ads. Kyle may earn'],
   ['4buqsbTu6xM','Muscle Hero TV: The Commercial','Ad: LiveGood, LifeWave and crutches. Kyle may earn'],
