@@ -41,6 +41,9 @@ const ASKS=[['Take me to the campfire, please.','Show me the deals.','I\'m lost.
 let set=0,tip=0,ask=null,rec=null,words='',quiet=0,limit=0,misses=0,lastSay='',on=false,tapped=false;
 const hud=document.createElement('section');hud.id='radio';hud.setAttribute('aria-labelledby','raName');document.body.append(hud);
 const btn=document.createElement('button');btn.id='bRadio';btn.innerHTML='<svg width="20" height="26" viewBox="0 0 20 26" aria-hidden="true"><path d="M4 1v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="1.5" y="8" width="17" height="16.5" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 13h8M6 17h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Talk';btn.setAttribute('aria-label','Talk on the radio');document.body.append(btn);
+/* a finger can tap or hold: either way it counts when the finger lifts, so a long press never turns into selecting text */
+function press(b,f){let x=0,y=0;b.addEventListener('touchstart',e=>{const t=e.changedTouches[0];x=t.clientX;y=t.clientY;b.classList.add('dn')},{passive:true});b.addEventListener('touchcancel',()=>b.classList.remove('dn'));
+ b.addEventListener('touchend',e=>{b.classList.remove('dn');e.preventDefault();const t=e.changedTouches[0];if(Math.hypot(t.clientX-x,t.clientY-y)<60)f()});b.addEventListener('contextmenu',e=>e.preventDefault());b.onclick=f}
 /* ---------- his voice: Kyle's crew clips where we have them, the device's own voice for the rest ---------- */
 const clip=new Audio(),CLIP={'Attention! Is that a cape, soldier?':1,'At ease, hero.':2,'Outstanding work today.':3};let vo=null;
 const pickV=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));vo=v.find(x=>/en.US/i.test(x.lang)&&/(alex|aaron|fred|tom|evan|reed|guy|david|mark|male)/i.test(x.name)&&!/female/i.test(x.name))||v.find(x=>/en.US/i.test(x.lang))||v[0]||null}catch(e){}};
@@ -56,16 +59,17 @@ function paint(line,chips,extra){on=true;lastSay=line;hud.classList.add('on');hu
  <div class="row">${SR?`<button class="r" data-t>${ask?'Answer':'Talk'}</button>`:''}<button class="w" data-m>More</button><button class="w" data-k>Type it</button><button class="w" data-v aria-pressed="${D.mute}">${D.mute?'Voice off':'Voice on'}</button></div><form hidden><label>Type what you'd say<input maxlength="90" autocomplete="off" enterkeyhint="send"></label><button>Send</button></form>${SR?'':'<p class="tiny">This browser can\'t listen, so tap a line or type one.</p>'}`;
  const g=$('canvas',hud).getContext('2d');portrait(g,CREW.find(c=>c.id=='lookout'),0,0,112);
  $('[data-x]',hud).onclick=()=>quit(true);hud.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>heard(b.textContent));
- const t=$('[data-t]',hud);if(t){t.onclick=listen;t.focus({preventScroll:true})}
+ const t=$('[data-t]',hud);if(t){press(t,listen);t.focus({preventScroll:true})}
  $('[data-m]',hud).onclick=()=>{const keep=ask;paint(lastSay,(keep?chips.slice(0,2):[]).concat(ASKS[++set%ASKS.length]).slice(0,5))};
  $('[data-k]',hud).onclick=()=>{const f=$('form',hud);f.hidden=!f.hidden;if(!f.hidden)$('input',f).focus()};
  $('[data-v]',hud).onclick=e=>{D.mute=!D.mute;save();if(D.mute)hush();e.target.textContent=D.mute?'Voice off':'Voice on';e.target.setAttribute('aria-pressed',D.mute)};
  $('form',hud).onsubmit=e=>{e.preventDefault();const v=$('input',hud).value.trim();if(v)heard(v)}}
 const reply=(line,chips,extra)=>{paint(line,chips||ASKS[set++%ASKS.length],extra);speak(line)};
-function open(){window.MHC&&MHC('radio-open','Radio opened');ask=null;misses=0;if($('#lifePanel').classList.contains('on')||$('#card').classList.contains('on')||$('#roster').classList.contains('on'))HQUI.close();
+function open(go){window.MHC&&MHC('radio-open','Radio opened');ask=null;misses=0;if($('#lifePanel').classList.contains('on')||$('#card').classList.contains('on')||$('#roster').classList.contains('on'))HQUI.close();
  if(!D.ok&&SR){on=true;btn.style.display='none';hud.classList.add('on');hud.innerHTML=`<header><canvas width="112" height="112" aria-hidden="true"></canvas><h2 class="bang" id="raName">The Radio</h2><button class="w" data-x>Close</button></header><p class="say">Say where you want to go, and Sergeant Gring takes you there.</p><p class="tiny">When you press Talk, your device may send your voice to Apple, Google or another company to turn it into words. Kyle never gets it, and the game doesn't save it. You can also tap or type.</p><div class="row"><button class="r" data-ok>Got it, let's go</button></div>`;
   portrait($('canvas',hud).getContext('2d'),CREW.find(c=>c.id=='lookout'),0,0,112);$('[data-x]',hud).onclick=()=>quit(true);$('[data-ok]',hud).onclick=()=>{D.ok=true;save();hello()};$('[data-ok]',hud).focus({preventScroll:true});return}
- hello()}
+ /* once they know how it works, the green button starts listening right away */
+ if(go===true&&SR){paint('Where to, hero?',ASKS[set++%ASKS.length]);return listen()}hello()}
 const hello=()=>reply('Attention! Is that a cape, soldier? Where to?',ASKS[set++%ASKS.length]);
 function quit(back){stopRec(true);hush();ask=null;on=false;hud.classList.remove('on','live');hud.innerHTML='';btn.style.display='';if(back)btn.focus({preventScroll:true})}
 /* ---------- listening: patient. It waits through long pauses and only stops after a real quiet spell ---------- */
@@ -75,7 +79,7 @@ function finish(){if(!rec)return;rec=null;clearTimeout(quiet);clearTimeout(limit
 let shown=[];const chipsNow=()=>ask?ask.chips:shown.length?shown:ASKS[set%ASKS.length];
 function listen(){hush();stopRec(true);shown=[...hud.querySelectorAll('[data-c]')].map(b=>b.textContent);words='';let kept='';
  hud.classList.add('live');$('.say',hud).textContent='I\'m listening. Take your time.';$('[data-tip]',hud).innerHTML='<b class="got">&nbsp;</b>';
- $('.row',hud).innerHTML='<button class="r" data-d>I\'m done</button><button class="w" data-n>Cancel</button>';$('form',hud).hidden=true;$('[data-d]',hud).onclick=()=>stopRec();$('[data-n]',hud).onclick=()=>{stopRec(true);paint(ask?ask.q:'No rush. Where to?',chipsNow())};$('[data-d]',hud).focus({preventScroll:true});
+ $('.row',hud).innerHTML='<button class="r" data-d>I\'m done</button><button class="w" data-n>Cancel</button>';$('form',hud).hidden=true;press($('[data-d]',hud),()=>stopRec());$('[data-n]',hud).onclick=()=>{stopRec(true);paint(ask?ask.q:'No rush. Where to?',chipsNow())};$('[data-d]',hud).focus({preventScroll:true});
  let r;try{r=rec=new SR();r.lang='en-US';r.continuous=true;r.interimResults=true;r.maxAlternatives=1}catch(e){rec=null;return paint('My radio is acting up. Tap a line instead.',chipsNow())}
  const nudge=ms=>{clearTimeout(quiet);quiet=setTimeout(()=>stopRec(),ms)};
  r.onresult=e=>{if(rec!==r)return;let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';words=(kept+' '+t).trim();const g=$('.got',hud);if(g)g.textContent='"'+words+'"';nudge(D.slow?WAIT*1.5:WAIT*.6+(words.split(' ').length<2?1400:0))};
@@ -129,7 +133,7 @@ function heard(raw){stopRec(true);if(!on)on=true;const t=clean(raw);misses=misse
  if(has(t,/ (hello|hi|hey|good morning|good evening|good afternoon) /))return reply('Good to hear you, hero. Where to?');
  if(has(t,/ (yes|yeah|okay|ok|ready|i'm good|i'm okay|let's go|stay here) /)){ask=null;return reply('Copy that. I\'m right here if you need me.')}
  misses++;reply(misses>1?'I missed it again. That\'s on me, not you. You can tap a line below.':'My paper ears missed that one. Could you try it another way?',ask?ask.chips:ASKS[set++%ASKS.length],`<p class="tiny">I heard: "${esc(raw.slice(0,90))}"</p>`)}
-btn.onclick=open;
+press(btn,()=>open(true));
 addEventListener('keydown',e=>{if(e.key=='Escape'&&e.isTrusted&&on)quit(true)});document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();if(rec){stopRec(true);if(on)paint('Where to, hero?',chipsNow())}}});
 addEventListener('load',()=>setTimeout(()=>{if(/[?&]radio(=|&|$)/.test(location.search))open()},900));
 return{open,quit,heard,listen,PLACES,_:()=>({ask,on,D,listening:!!rec,words})}})();
