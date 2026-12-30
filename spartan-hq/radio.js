@@ -15,6 +15,7 @@ const PLACES=[
  ['pond','the Trout Pond',['trout pond','pond','fishing','fish','trout','water'],'Trout Pond. Keep it quiet.','Want to fish, or just sit?','I want to fish, please.',()=>POND.menu(),'I just want to sit.',()=>POND.sit()],
  ['fair','the Paper Fair',['paper fair','fair','carnival','games','big wheel','ferris wheel'],'Paper Fair. The games are free.','Want to play one?','Yes, I want to play.',()=>FAIR.menu()],
  ['board','the Deal Board',['deal board','deals','deal','corkboard','cork board','offers','flyers','bulletin board'],'Deal Board, straight ahead. Those are ads, so look before you leap.','Want Muscle Hero to point one out?','Yes, show me the deals.',()=>BOARD.menu()],
+ ['golf','Paper Pines',['paper pines','golf','golf course','golfing','mini golf','putt putt','putt-putt','putting','driving range','tee off'],'Paper Pines. Step into the balloon.','Want to play?','Yes, I want to play golf.',()=>GOLF.menu()],
  ['wall','the Rock Wall',['rock wall','rock climbing','mountain','mountains'],'Rock Wall. Look up.','Want to climb it?','I want to try climbing.',()=>CLIMB.pick('wall')],
  ['club','Outgrown',['outgrown','night club','nightclub','club','dance','dancing','dj','music'],'Outgrown. I don\'t dance, but you go ahead.'],
  ['gym','the Weight Room',['weight room','gym','weights','lift weights','lifting','lift','exercise','work out','workout'],'Weight Room. Chalk up.','Want to pick a lift?','Yes, I want to pick a lift.',()=>GYM.menu()],
@@ -96,6 +97,8 @@ function heard(raw){stopRec(true);if(!on)on=true;const t=clean(raw);misses=misse
  if(has(t,/ (kill (myself|me)|suicid\w*|want to die|wanna die|end my life|hurt(ing)? myself|harm(ing)? myself|don'?t want to (live|be alive)|better off dead) /)){ask=null;hush();return paint('I\'m only a game, but that matters, and you matter. Please talk to a real person right now. In the US, you can call or text 988 any time. If you\'re in danger, call 911 or your local emergency number.',['I\'m going to call someone.','Take me to the campfire.'],'<div class="row"><a class="b" href="tel:988">Call 988</a><a class="b w" href="sms:988">Text 988</a></div>')}
  if(has(t,/ (911|emergency|ambulance|i fell|i've fallen|i have fallen|can't breathe|cannot breathe|chest pain|having a (seizure|stroke)|i'?m bleeding|call (a|my) doctor) /)){ask=null;hush();return paint('I\'m only a game, so I can\'t call anyone for you. If this is real, please call 911 or your local emergency number, or get someone near you.',['I\'m okay. I was playing.','Take me to the Lobby.'],'<div class="row"><a class="b" href="tel:911">Call 911</a></div>')}
  const no=has(t,/ (no|nope|nah|not right now|not now|not yet|no thanks|no thank you|just looking|maybe later|don't want|do not want|i'm good) /),place=find(t,PLACES),who=find(t,FOLK),d=place&&(!who||place.s>=who.s)?place.o:null;
+ /* golf by voice, once they're on the course */
+ if(typeof GOLF!='undefined'&&GOLF.open&&!(d&&d.id!='golf')){const v=GOLF.voice(t);if(v){ask=null;return reply(v,GOLF.chips())}}
  /* answering his question */
  if(ask){const p=ask.p,same=!d||d==p;
   if(p.alt&&!has(t,/ (don't|not) /)&&has(t,/ (sit|just sit|rest|quiet) /))return act(p.act2,'Copy that. Take all the time you need.');
