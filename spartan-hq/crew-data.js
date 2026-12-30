@@ -15,11 +15,11 @@ const SHOPS=[
  {id:'books',n:'The Bookshelf',tag:'Kyle\'s books, free to read',who:'Paige Turner',job:'Knows every story',face:'paige',kind:'books',show:[0xb3131f,0x2f6fd0,0x2e7d32,0xffd23f,0x7a4bb5,0xe8743b],h:5.6,up:2,col:0x3f7f78,trim:0x14504a,door:0x8a3d12,sign:'#14504a',hi:'"Shhh. Just kidding, talk all you want. Which story sounds like you today?"',links:[['Open the bookshelf','../#read'],['Finding Peace','../finding-peace/'],['Don\'t Worry, I\'ll Adapt','../dont-worry-ill-adapt/']],ask:[3,5]},
  Object.assign({},OPEN,{id:'open2',n:'Your Business Here',h:4.6,hi:'"I\'m Blank Bill. Everybody else on this street has a shop, and I\'m the last empty one! It could be yours: $100 for three months, one payment."',ask:[0,4]}),
  {id:'studio',n:'The Cartoon Studio',tag:'Kyle\'s cartoons for local businesses',who:'Clapper Kate',job:'Calls the shots',face:'kate',kind:'reels',show:[0x1d1d1d,0xffd23f,0x1d1d1d],h:5,up:2,col:0x6a5aa8,trim:0x3b2f78,door:0xb3131f,sign:'#2f2562',hi:'"Take one! Want to see your shop, your crew or your dog in a paper cartoon?"',links:[['Put my business in a cartoon','../your-business/'],['Watch one Kyle made','https://www.youtube.com/watch?v=IQNbr0rNC6A']],ask:[2,3]}];
-/* Trage's art shop. Only people with the ?street=trage link see it, until he says it's ready.
+/* Trage's art shop. It takes the open2 spot in the regular game; the rehab version keeps its Quiet Shop. ?street=trage walks right up to it.
    To hang a piece: add {src:'trage/name.jpg',t:'Title',url:'where to buy it',b:'Buy a digital copy, $5'} to art (use small, watermarked pictures). url and b can be left out.
-   To open it for everybody: put TRAGE in SHOPS in place of open2, and delete the if line. hi holds plain facts until he gives his own words. */
+   hi holds plain facts until he gives his own words. */
 const TRAGE={id:'trage',n:'Trage\'s Art Shop',tag:'Original art by Trage',who:'Trage',job:'Artist',img:'trage/trage.png',art:[],h:5.4,up:2,col:0x33475a,trim:0xf0a43a,door:0xe0634f,sign:'#1d2b36',show:[],hi:'Trage is choosing which pieces to hang first. The frames are ready!',links:[],ask:[]};
-if(!window.REHAB&&/[?&]street=trage(&|$)/.test(location.search))SHOPS[SHOPS.findIndex(s=>s.id=='open2')]=TRAGE;
+if(!window.REHAB)SHOPS[SHOPS.findIndex(s=>s.id=='open2')]=TRAGE;
 /* Paper Towers. HOMES: people Kyle invites to live here. Add someone only after they say yes, first name only.
    Use face (drawn in faces.js), img, or a hero code: look:LOBBY-style is handled for monthly friends automatically. */
 const HOMES=[{id:'alyssa',who:'Alyssa',face:'alyssa',thing:'records',hi:'"Come in, come in! I saved you a spot on the couch, too."',knock:[0,2,1]}];
