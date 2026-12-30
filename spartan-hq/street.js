@@ -51,4 +51,6 @@ function build(k){const{S,box,cyl,mesh,lam,signs,taps,redraw,sprite,ramp}=k,g=ne
  [-3.2,3.2].forEach(x=>cyl(g,.12,4.6,0x2b2e36,x,2.3,7.2));const ar=[board(g,6.6,1.1,1056,176,0,4.7,7.27,(d,w,h)=>{d.fillStyle='#a8501c';d.fillRect(0,0,w,h);d.strokeStyle='#ffd23f';d.lineWidth=10;d.strokeRect(9,9,w-18,h-18);d.fillStyle='#fff';d.font='120px '+F;d.fillText('MAIN STREET',w/2,h/2+6)},'go'),box(g,6.7,1.2,.1,0x1d1d1d,0,4.7,7.2)];signs.push(...ar);return site}
 function tick(dt,calm){shops.forEach((s,i)=>{const t=i==cur?1:0;s.k+=(t-s.k)*(calm?1:Math.min(1,dt*4));s.door.rotation.y=-1.75*s.k})}
 const clear=(x,z)=>{const d=x*DIR[0]+z*DIR[1],l=Math.abs(x*SIDE[0]+z*SIDE[1]);return!(d>0&&l<(d>40&&d<68?18:5)||d>=68&&d<84&&l<14)};
+/* a direct link: ?street stands you in front of the shops, ?street=open2 walks you up to that shop */
+addEventListener('load',()=>setTimeout(()=>{const v=new URLSearchParams(location.search).get('street');if(v===null||!X)return;const i=SHOPS.findIndex(s=>s.id==v);HQUI.goTo('street');if(i>=0)setTimeout(()=>enter(i),2600)},450));
 return{site,build,tick,enter,quit,bump:quit,clear,tap:v=>v=='go'?HQUI.goTo('street'):enter(v),init:x=>X=x,trail:{dir:DIR,side:SIDE,end:R-6,mid:R-9,r:12.4},get open(){return busy},ASK}})();
