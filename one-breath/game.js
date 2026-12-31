@@ -8,7 +8,7 @@ let D={how:'',len:15,mute:false};if(!R)try{D=Object.assign(D,JSON.parse(localSto
 if(D.how=='talk'&&!SR)D.how='';const save=()=>{if(!R)try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 /* one sponsor for the whole page, so no cartoon has to say it. To change it: this line, and the sign in index.html */
 const SPON=R?'':'<a class="sp" href="https://charlestownpaving.com" target="_blank" rel="noopener sponsored"><img src="../spartan-hq/sponsors/charlestown-paving.png" alt="Charlestown Paving" width="780" height="410"><span>This path paved by our sponsor<br><u>Visit Charlestown Paving</u></span></a>';
-const EPS=[{id:'-z3qsAPi6VA',t:'How to Play One Breath'},{id:'i62AxV8_k1k',t:'Shyness Isn\'t Cute Anymore!'},{id:'FG5T7s-9JKI',t:'I Built a Pond to Say the Hard Thing'}];
+const EPS=[{id:'4Dda9x4OFq4',t:'Too Shy? Let the Paper Go First'},{id:'-z3qsAPi6VA',t:'How to Play One Breath'},{id:'i62AxV8_k1k',t:'Shyness Isn\'t Cute Anymore!'},{id:'FG5T7s-9JKI',t:'I Built a Pond to Say the Hard Thing'}];
 const inn=$('#in'),stage=$('#stage'),NAME={bull:'Bull',mari:'Marigold'},BORN={bull:'Bull',mari:'Marigold'},HERO=$('#mh').innerHTML;
 let who=['bull','mari'],mode='true',turn=0,run=0,boats=0,shorter=false,greeted=false,lastWho=0;
 /* ---------- voices ---------- */
