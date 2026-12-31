@@ -15,7 +15,7 @@ const STOPS=[
  {t:'The Rock Wall',s:'Follow the trail out to the mountains and start climbing. There\'s always a next hold.',go:'wall'},
  {t:'Outgrown',s:'My night club. Anybody can DJ. Practice saying hi, or find the Quiet Corner. That counts, too.',go:'club'},
  {t:'The Weight Room',s:'Learn eleven lifts with Coach Belle, from a seated deadlift to pulling a car. Every lift has a wheelchair way.',go:'gym'},
- {t:'Main Street',s:'Peek in the shops, see my books and shirts, and practice asking for what you need. Two shops are waiting for a local business.',go:'street'},
+ {t:'Main Street',s:'Peek in the shops, see my books and shirts, and practice asking for what you need. Stop by The Art Shop to see how your own shop could look here.',go:'street'},
  {t:'Paper Towers',s:'The apartments. Tap a window to see who\'s home, then knock and say hi. Make a hero, and one of these is yours.',go:'homes'},
  {t:'The Paper Fair',s:'Out on the edge of town. Toss a cashew, bop The Stuck, beat Eric\'s claw and ride the Big Wheel. It\'s all free, and there\'s no gambling.',go:'fair'},
  {t:'The Trout Pond',s:'I grew up trout fishing. Start with a bobber, work up to a fly rod, or just sit. The dock is level all the way out.',go:'pond'},
@@ -29,10 +29,12 @@ let i=0,on=false,me=false,near=false,play=false,tm=0;const voice=new Audio();
 const hud=document.createElement('section');hud.id='tour';hud.setAttribute('aria-labelledby','toName');document.body.append(hud);
 const invited=/[?&](h|at|dj|rep|fair|pond|coaster|wild|board|radio|golf|street)(=|&|$)/.test(location.search);
 /* ---------- welcome ---------- */
+const NEWS=[['pond','The Trout Pond'],['golf','Paper Pines golf'],['wild','The Wild Side'],['coaster','Build-a-Coaster'],['fair','The Paper Fair'],['street','Main Street']];
 function welcome(){if(window.REHAB)return REHAB.open();const c=WELCOME.clip;LIFE.show(LIFE.HEAD('Welcome to Silo Mode')+`<div class="${c?'clip':''}">${c?`<video id="toClip" controls playsinline preload="metadata" ${WELCOME.poster?`poster="${WELCOME.poster}"`:''} src="${c}" aria-label="Kyle says welcome"></video>`:''}<div class="hello">${c?'':'<img src="muscle-hero.png" alt="Muscle Hero">'}<div>${c?'<p class="big">Press play, and I\'ll say hello!</p>':'<p><b>Hey, I\'m Kyle.</b> This is my own little paper world, and you\'re invited. I\'m a brain injury survivor and an adaptive athlete, and I build all of it from an iPad.</p>'}<p>Play a game, meet the crew or just look around. It's free, there's no sign-up, and every hero belongs here.</p>${c?'':'</div></div>'}<div class="row"><button class="r" id="toGo">Take the tour</button><button id="toRep">Today's Daily Rep</button><button id="toFree">Just explore</button><button class="w" id="toHelp">Support the game</button></div>
+ <details class="wn" style="margin:12px 0 0"><summary style="font-weight:700;padding:10px 0;cursor:pointer">What's new to do here</summary><div class="row">${NEWS.map((n,j)=>`<button class="w" data-wn="${j}">${n[1]}</button>`).join('')}</div></details>
  <p class="fine">Special thanks to Charlestown Paving, our first sponsor.</p>${c?'</div></div>':''}</div>`);
  if(c){const v=$('toClip'),p=$('lifePanel');p.classList.add('wide');const m=new MutationObserver(()=>{if(!p.classList.contains('on')||!v.isConnected){v.pause();p.classList.remove('wide');m.disconnect()}});m.observe(p,{attributes:true,attributeFilter:['class'],childList:true})}
- $('toGo').onclick=()=>begin();$('toFree').onclick=LIFE.hide;$('toRep').onclick=DAILY.open;$('toHelp').onclick=()=>WALL.join();$('toGo').focus({preventScroll:true});window.MHC&&MHC('welcome','Welcome shown')}
+ $('toGo').onclick=()=>begin();$('toFree').onclick=LIFE.hide;$('toRep').onclick=DAILY.open;$('toHelp').onclick=()=>WALL.join();document.querySelectorAll('[data-wn]').forEach(b=>b.onclick=()=>{LIFE.hide();HQUI.goTo(NEWS[b.dataset.wn][0])});$('toGo').focus({preventScroll:true});window.MHC&&MHC('welcome','Welcome shown')}
 /* ---------- the tour ---------- */
 function begin(n){LIFE.hide();on=true;i=n||0;play=false;window.MHC&&MHC('tour-start','Tour started');draw()}
 function cam(){const s=STOPS[i];me=true;if(near&&s.near)HQUI.stand(s.go,s.near[0]+(innerWidth>900?.9:0),s.near[1],(innerWidth/innerHeight<.8?-.3:0)+(s.near[2]||0));else if(s.go=='plan')HQUI.plan();else HQUI.goTo(s.go);me=false;document.body.classList.add('climbing')}
