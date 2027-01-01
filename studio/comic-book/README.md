@@ -12,6 +12,7 @@ Saved Jan 1, 2027. First episode: "Forearm or Underarm Crutches? Muscle Hero Exp
 ## Kyle's panel: two choices
 - `camera`: his own video. Use it when he is looking at the camera.
 - `talk`: photo of Kyle (as/kyle-talk.jpg) with a paper-puppet jaw that moves with his voice. Use it whenever he is NOT looking at the camera. Kyle asked for this.
+- Photos of Kyle ready to use: as/kyle-talk.jpg (new crutches, mouth already set up) and as/kyle-chair.jpg (smiling in his wheelchair; Kyle likes this one, saved Jan 1, 2027; the mouth still needs its jaw outline drawn for this photo). The chair photo suits flashbacks, such as the "Brave Is a Rep" idea.
 
 ## Steps (work in a folder such as /home/claude/v; scripts have that path inside)
 1. Recording: one phone video, about 3 seconds between lines. Check it with ffprobe. Sideways video needs `transpose=1`. Pull `a.wav` (mono, 16 kHz).
