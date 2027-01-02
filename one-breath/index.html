@@ -60,6 +60,7 @@ dialog{border:4px solid var(--ink);border-radius:20px;background:var(--paper);co
 .editing .row+.row,.editing .nm+.row,.editing .tiny+.row{margin-top:10px}@container (max-aspect-ratio:1799/1000){.playing .who{height:min(60cqh,74cqw)!important}}.film.playing #panel,.film.playing #unfilm{display:none!important}
 @media(prefers-reduced-motion:reduce){.lu,.talk .own,.talk .jaw{animation:none}.who,.boat,.bub{transition:none}.boat svg,.hd,.ey,#mh.talk img{animation:none!important}.talk .mo{animation:none}}
 .rehab .ext{display:none!important}
+@media(max-width:520px){#top:has(#bBack:not([hidden])){flex-wrap:wrap}#top:has(#bBack:not([hidden])) h1{flex:1 0 100%}}
 </style></head><body>
 <div id="app"><main id="stage" class="trio">
 <svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="bg"></svg>
@@ -69,10 +70,11 @@ dialog{border:4px solid var(--ink);border-radius:20px;background:var(--paper);co
 <div class="who" id="mari" role="img" aria-label="Marigold, a paper friend with a flower crown"></div>
 <div class="who" id="bull" role="img" aria-label="Bull, a paper bull in teal scrubs and red gloves"></div>
 <div class="bub" id="me"></div><div class="bub" id="say"></div>
-<div id="top"><h1>One Breath</h1><button id="bSet">Settings</button><button id="bFilm">Film<i style="font-style:normal">&nbsp;view</i></button><button id="bAbout">About</button></div>
+<div id="top"><h1>One Breath</h1><button id="bBack" class="ext" hidden>&larr; Silo Mode</button><button id="bSet">Settings</button><button id="bFilm">Film<i style="font-style:normal">&nbsp;view</i></button><button id="bAbout">About</button></div>
 <button id="unfilm">Show buttons</button>
 </main><section id="panel"><div id="in"></div></section></div>
 <p id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p>
 <dialog id="dlg"></dialog>
+<script>/* came in from the Big Mountain? Show the way back */if(/[?&]from=silo/.test(location.search)){const b=document.getElementById("bBack");b.hidden=false;b.onclick=()=>{location.href="../spartan-hq/?towns"}}</script>
 <script src="rehab.js?v=1"></script><script src="../count.js?v=2"></script><script src="scene.js?v=2"></script><script src="cast.js?v=1"></script><script src="me.js?v=1"></script><script src="voices.js?v=1"></script><script src="game.js?v=10"></script>
 </body></html>
